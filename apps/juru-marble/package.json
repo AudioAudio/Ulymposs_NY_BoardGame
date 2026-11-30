@@ -15,7 +15,8 @@
     "build:standalone": "node tools/build-standalone.js",
     "cf:dev": "wrangler dev",
     "cf:deploy": "wrangler deploy",
-    "test:cf": "node test/cf.js"
+    "test:cf": "node test/cf.js",
+    "test:live": "node test/live.js"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

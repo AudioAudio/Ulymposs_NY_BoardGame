@@ -3,7 +3,7 @@ export class TestClient {
   constructor(url, name, opts = {}) {
     this.url = url; this.name = name; this.opts = opts;
     this.room = null; this.game = null; this.you = null; this.token = null; this.code = null;
-    this.answered = new Set(); this.errors = []; this.fx = []; this.mgMsgs = 0;
+    this.answered = new Set(); this.errors = []; this.fx = []; this.fxLog = []; this.mgMsgs = 0;
     this.handlers = [];
   }
   // room: 'new'(방 만들기) 또는 방 코드. Cloudflare 서버는 방마다 접속 주소가 다르고, Node 서버는 무시합니다.
@@ -29,7 +29,7 @@ export class TestClient {
     if (m.t === 'joined') { this.you = m.you; this.token = m.token; this.code = m.code; }
     if (m.t === 'room') this.room = m;
     if (m.t === 'game') { this.game = m; this.autoplay(); }
-    if (m.t === 'fx') this.fx.push(m.fx);
+    if (m.t === 'fx') { this.fx.push(m.fx); this.fxLog.push([m.seq, m.fx]); }
     if (m.t === 'mg') { this.mgMsgs++; this.mgPlay(m); }
     if (m.t === 'error') this.errors.push(m.msg);
     if (m.t === 'sping') this.send({ t: 'spong', st: m.st });

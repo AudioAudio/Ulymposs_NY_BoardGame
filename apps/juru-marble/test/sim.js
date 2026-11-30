@@ -70,6 +70,11 @@ async function playGame(n, settings, label) {
   check(g.players.every((p) => p.items.length <= CONFIG.maxItems), '인벤토리 3개 이하');
   const mgr = cs[0].fx.filter((f) => f.type === 'mgResult');
   check(mgr.every((f) => f.ranking[0].coins === 300 && f.ranking[1].coins === 200 && f.ranking[2].coins === 100), '미니게임 보상 300/200/100');
+  // 사람 플레이어 전원이 같은 진행을 봤는지: 이벤트(fx) 순서·내용과 최종 상태가 모든 클라이언트에서 같아야 함
+  const fxRef = JSON.stringify(cs[0].fxLog);
+  check(cs.every((c) => JSON.stringify(c.fxLog) === fxRef), `모든 플레이어가 같은 이벤트를 같은 순서로 받음 (${cs[0].fxLog.length}개)`);
+  const fin = (c) => JSON.stringify(c.game.players.map((p) => [p.id, p.coins, p.node, p.laps, p.items, p.stats]));
+  check(cs.every((c) => fin(c) === fin(cs[0])), '모든 화면의 최종 상태(코인·위치·아이템·통계) 일치');
   console.log('  최종:', st.map((s) => `${s.rank}위 ${g.players.find((p) => p.id === s.pid).nick} ${s.coins}C 완주${s.laps}`).join(' | '));
   console.log('  랩:', JSON.stringify(lapsPerPlayer), ' 미니게임 메시지 수:', cs[0].mgMsgs);
   // 결과 → 대기실 복귀

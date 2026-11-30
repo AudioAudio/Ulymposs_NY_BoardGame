@@ -32,7 +32,7 @@ const turnAt = cs[0].game.turn;
 await cs[0].wait((c) => c.game.turn >= turnAt + 2, 120000);
 check(true, '끊긴 플레이어가 있어도 턴·미니게임 자동 진행');
 const before = cs[0].game.players.find((p) => p.id === you);
-// 2) 재접속
+// 2) 재접속 (탭을 닫았다가 새 탭에서 저장된 토큰으로 다시 들어오는 경우와 같음)
 const back = new TestClient(URL_, 'R2b');
 await back.connect(code);
 back.send({ t: 'resume', code, token });
@@ -42,6 +42,12 @@ check(after.connected === true, '재접속 후 접속 상태 복구');
 check(after.coins === before.coins || Math.abs(after.coins - before.coins) < 2000, `코인 유지 (${before.coins} → ${after.coins})`);
 check(JSON.stringify(after.stats.mgPlays) !== undefined && after.stats.mgPlays >= before.stats.mgPlays, '통계 유지');
 check(after.node !== undefined && Array.isArray(after.items), '위치·아이템 복구');
+// 재접속한 사람과 계속 접속해 있던 사람이 같은 진행을 보는지 (재접속 뒤 이벤트 순서·내용 비교)
+const fxFrom = cs[1].fxLog.length;
+await cs[1].wait((c) => c.fxLog.length >= fxFrom + 5, 60000);
+await sleep(300);
+const tail = (c) => JSON.stringify(c.fxLog.filter(([seq]) => seq >= cs[1].fxLog[fxFrom][0]).slice(0, 5));
+check(tail(back) === tail(cs[1]), '재접속한 플레이어와 다른 플레이어가 같은 이벤트를 받음');
 cs[2] = back;
 
 // 3) 방장 접속 종료 → 방장 위임
