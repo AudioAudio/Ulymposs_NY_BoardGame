@@ -90,10 +90,11 @@ Ulymposs_NY_BoardGame/
 ### Cloudflare 서버 (최종 서버)
 - `apps/juru-marble/cloudflare/worker.js` — Worker 진입점. `/ws?room=new|코드` 를 방 코드별 Durable Object 로 연결, `client/`·`shared/` 정적 파일 제공
 - `apps/juru-marble/cloudflare/room-do.js` — 방 Durable Object. `server/room.js` 의 `RoomManager` 를 그대로 실행 (게임 로직은 Node 서버와 같은 코드)
-- `apps/juru-marble/wrangler.toml`, `.assetsignore` — Cloudflare 설정 (공개되는 정적 파일은 `client/`·`shared/` 뿐)
+- `apps/juru-marble/wrangler.toml` — Cloudflare 설정. 정적 파일은 `tools/build-cf-assets.js` 가 `client/`·`shared/` 만 모아 올립니다.
+- **배포: `main` push = Workers Builds 자동 배포** (https://juru-marble.jinthesurge.workers.dev). push 가 곧 실서비스 반영이니 테스트 3종을 꼭 통과시킨 뒤 push 하세요. 배포본 점검: `npm run test:live -- <주소>`
 - `apps/juru-marble/server/server.js`·`ws.js` 는 **임시 Node 서버**입니다. 기능을 늘리지 말고, 게임 로직은 Node 전용 기능 없이(`server/rand.js` 사용) 작성해 두 서버 모두에서 돌게 합니다.
 - PR #1 의 TypeScript 프로토타입(`apps/client`, `apps/server`, `packages/shared`)은 쓰지 않기로 하고 닫았습니다. Cloudflare 구조(Workers + Durable Objects, 방 단위 연결, 재접속)만 주루마블에 옮겼습니다.
-- 남은 일: Durable Object 상태 저장(지금은 메모리, 모두 나가면 방이 사라짐), 실제 배포(오디오 승인 후), 이식 완료 확인 뒤 Node 서버 정리 여부 결정.
+- 남은 일: Durable Object 상태 저장(지금은 메모리, 모두 나가면 방이 사라짐), 이식 완료 확인 뒤 Node 서버 정리 여부 결정.
 
 ---
 

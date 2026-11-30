@@ -48,7 +48,12 @@ npm run test:cf      # wrangler dev 를 띄워 풀게임·재접속 테스트를
 - 여러 명 테스트: 브라우저 창 여러 개(일반 창 + 시크릿 창, 또는 다른 브라우저)로 `http://localhost:8787` 접속 → 한 창에서 방 만들기, 나머지는 방 코드로 참가.
   같은 와이파이의 다른 기기는 `npx wrangler dev --ip 0.0.0.0` 으로 띄운 뒤 `http://<내 PC IP>:8787`.
 - 테스트용 빠른 모드: `npx wrangler dev --var JURU_FAST:0.3` (연출 시간 30%)
-- 실제 배포 `npm run cf:deploy` 는 **오디오 승인 후에만** 합니다. (`npx wrangler login` 필요)
+- **배포: `main` 에 push 하면 Cloudflare Workers Builds 가 자동으로 배포합니다** → https://juru-marble.jinthesurge.workers.dev
+  (push = 실서비스 반영이므로 테스트 3종 통과 후 push). 수동 `npm run cf:deploy` 는 쓰지 않습니다.
+- 배포본 점검: `npm run test:live -- https://juru-marble.jinthesurge.workers.dev` (실제 속도로 사람 2명+봇 2명 2턴, 동기화·재접속 확인, 몇 분 소요)
+- 정적 파일은 `tools/build-cf-assets.js` 가 `client/`·`shared/` 만 `.cf-assets/` 로 복사해 올립니다 (wrangler 가 자동 실행).
+- 재접속 정보는 탭(sessionStorage)과 브라우저(localStorage, 6시간)에 저장됩니다. 새로고침은 물론 탭을 닫았다 열어도 자리로 복귀하고,
+  같은 브라우저에서 다른 탭이 쓰고 있는 자리는 이어받지 않아 탭 2개로 서로 다른 플레이어 테스트가 가능합니다.
 - 현재 한계: 게임 상태는 Durable Object 메모리에 있습니다. 접속자가 있는 동안은 유지되고 새로고침·재접속도 되지만,
   모두 나간 뒤 Cloudflare 가 객체를 내리면 그 방은 사라집니다. (상태 저장은 다음 단계)
 
@@ -135,7 +140,7 @@ juru-marble/
 ├─ cloudflare/
 │  ├─ worker.js        Cloudflare Worker 진입점 (방 코드 → Durable Object 연결, 정적 파일)
 │  └─ room-do.js       방 Durable Object (RoomManager 를 그대로 실행)
-├─ wrangler.toml       Cloudflare 설정, .assetsignore = client/·shared/ 만 공개
+├─ wrangler.toml       Cloudflare 설정 (정적 파일은 tools/build-cf-assets.js 로 client/·shared/ 만)
 ├─ tools/gen-board.js  보드 맵 생성기
 └─ test/               자동 테스트 (풀게임 4인/5인, 재접속)
 ```
@@ -170,6 +175,7 @@ juru-marble/
 npm test                 # 4인·10턴 / 5인·15턴 / 옵션 OFF 풀게임 자동 테스트 (실제 WebSocket 클라이언트)
 npm run test:reconnect   # 접속 종료·재접속·방장 위임 테스트
 npm run test:cf          # 위 두 테스트를 Cloudflare 서버(wrangler dev)를 대상으로 실행
+npm run test:live -- <주소>  # 배포본 점검 (실제 속도, 짧은 게임)
 ```
 `server/` 의 게임 로직은 Node 전용 기능(`node:fs`, `node:crypto` 등)을 쓰지 않습니다. Cloudflare 에서도 그대로 돌아야 하므로 새 코드도 이 규칙을 지켜 주세요.
 테스트는 빠른 모드(`JURU_FAST`)로 연출 시간을 줄여 실행합니다.
