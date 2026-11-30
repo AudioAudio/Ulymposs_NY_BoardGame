@@ -2,11 +2,12 @@
 //   실행: npm test   (빠른 모드로 서버를 띄우고 전체 게임을 끝까지 진행)
 process.env.JURU_FAST ||= '0.04';
 process.env.PORT ||= '3917';
-const { server } = await import('../server/server.js');
+// JURU_URL 을 주면 이미 떠 있는 서버(예: Cloudflare wrangler dev)를 대상으로 테스트합니다. 없으면 Node 서버를 직접 띄움.
+const server = process.env.JURU_URL ? null : (await import('../server/server.js')).server;
 const { TestClient } = await import('./client.js');
 const { CONFIG } = await import('../shared/config.js');
 
-const URL_ = `ws://localhost:${process.env.PORT}/ws`;
+const URL_ = process.env.JURU_URL || `ws://localhost:${process.env.PORT}/ws`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (cond, msg) => { if (!cond) { failures++; console.log('  ❌', msg); } else console.log('  ✅', msg); };
@@ -14,9 +15,10 @@ const check = (cond, msg) => { if (!cond) { failures++; console.log('  ❌', msg
 async function playGame(n, settings, label) {
   console.log(`\n▶ ${label}`);
   const cs = Array.from({ length: n }, (_, i) => new TestClient(URL_, `T${i}`));
-  await Promise.all(cs.map((c) => c.connect()));
+  await cs[0].connect('new');
   cs[0].send({ t: 'create', nick: '방장' });
   await cs[0].wait((c) => c.code);
+  await Promise.all(cs.slice(1).map((c) => c.connect(cs[0].code)));
   for (let i = 1; i < n; i++) { cs[i].send({ t: 'join', code: cs[0].code, nick: `친구${i}` }); await cs[i].wait((c) => c.you); }
   await cs[0].wait((c) => c.room?.players.length === n);
   // 중복 캐릭터 선택 방지 확인
@@ -86,5 +88,5 @@ try {
   console.error(e);
 }
 console.log(failures ? `\n❌ 실패 ${failures}건` : '\n✅ 모든 테스트 통과');
-server.close();
+server?.close();
 process.exit(failures ? 1 : 0);

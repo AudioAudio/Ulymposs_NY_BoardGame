@@ -5,14 +5,19 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=20.10"
   },
   "scripts": {
     "start": "node server/server.js",
     "gen-board": "node tools/gen-board.js",
     "test": "node test/sim.js",
     "test:reconnect": "node test/reconnect.js",
-    "build:standalone": "node tools/build-standalone.js"
+    "build:standalone": "node tools/build-standalone.js",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy",
+    "test:cf": "node test/cf.js"
   },
-  "dependencies": {}
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }

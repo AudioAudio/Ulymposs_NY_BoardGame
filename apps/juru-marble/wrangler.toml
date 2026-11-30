@@ -1,0 +1,22 @@
+# 주루마블 Cloudflare 설정 (최종 서버)
+#   로컬 실행: npm run cf:dev   → http://localhost:8787  (Cloudflare 로그인/배포 불필요)
+#   실제 배포: npm run cf:deploy (오디오 승인 후에만)
+name = "juru-marble"
+main = "cloudflare/worker.js"
+compatibility_date = "2025-11-01"
+
+# 정적 파일: 이 폴더 전체를 올리되 .assetsignore 로 client/ 와 shared/ 만 남깁니다.
+# 경로 매핑(/ → client/, /shared/ → shared/)은 worker.js 가 합니다.
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+[[durable_objects.bindings]]
+name = "JURU_ROOM"
+class_name = "JuruRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["JuruRoom"]

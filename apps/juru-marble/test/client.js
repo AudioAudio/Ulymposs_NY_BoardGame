@@ -6,9 +6,10 @@ export class TestClient {
     this.answered = new Set(); this.errors = []; this.fx = []; this.mgMsgs = 0;
     this.handlers = [];
   }
-  connect() {
+  // room: 'new'(방 만들기) 또는 방 코드. Cloudflare 서버는 방마다 접속 주소가 다르고, Node 서버는 무시합니다.
+  connect(room = 'new') {
     return new Promise((res, rej) => {
-      this.ws = new WebSocket(this.url);
+      this.ws = new WebSocket(`${this.url}?room=${encodeURIComponent(room)}`);
       this.ws.onopen = () => res();
       this.ws.onerror = (e) => rej(e);
       this.ws.onmessage = (ev) => this.onMsg(JSON.parse(ev.data));

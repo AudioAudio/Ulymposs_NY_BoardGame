@@ -1,17 +1,19 @@
 // 재접속 / 접속 종료 테스트: 게임 도중 한 명이 끊겨도 게임이 자동 진행되고, 토큰으로 재접속하면 상태가 그대로 복구되는지 확인
 process.env.JURU_FAST ||= '0.04';
 process.env.PORT ||= '3919';
-const { server } = await import('../server/server.js');
+// JURU_URL 을 주면 이미 떠 있는 서버(예: Cloudflare wrangler dev)를 대상으로 테스트합니다. 없으면 Node 서버를 직접 띄움.
+const server = process.env.JURU_URL ? null : (await import('../server/server.js')).server;
 const { TestClient } = await import('./client.js');
-const URL_ = `ws://localhost:${process.env.PORT}/ws`;
+const URL_ = process.env.JURU_URL || `ws://localhost:${process.env.PORT}/ws`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let fail = 0;
 const check = (c, m) => { if (!c) fail++; console.log(c ? '  ✅' : '  ❌', m); };
 
 const cs = Array.from({ length: 4 }, (_, i) => new TestClient(URL_, `R${i}`));
-await Promise.all(cs.map((c) => c.connect()));
+await cs[0].connect('new');
 cs[0].send({ t: 'create', nick: '방장' });
 await cs[0].wait((c) => c.code);
+await Promise.all(cs.slice(1).map((c) => c.connect(cs[0].code)));
 for (let i = 1; i < 4; i++) { cs[i].send({ t: 'join', code: cs[0].code, nick: `친구${i}` }); await cs[i].wait((c) => c.you); }
 cs[0].send({ t: 'settings', settings: { turns: 10 } });
 for (const c of cs.slice(1)) c.send({ t: 'ready', ready: true });
@@ -32,7 +34,7 @@ check(true, '끊긴 플레이어가 있어도 턴·미니게임 자동 진행');
 const before = cs[0].game.players.find((p) => p.id === you);
 // 2) 재접속
 const back = new TestClient(URL_, 'R2b');
-await back.connect();
+await back.connect(code);
 back.send({ t: 'resume', code, token });
 await back.wait((c) => c.game && c.you === you, 10000);
 const after = back.game.players.find((p) => p.id === you);
@@ -50,7 +52,7 @@ check(cs[1].room.hostId !== host.you, `방장 위임 → ${cs[1].room.players.fi
 
 // 4) 잘못된 토큰 재접속 거부
 const bad = new TestClient(URL_, 'bad');
-await bad.connect();
+await bad.connect(code);
 bad.send({ t: 'resume', code, token: 'nope' });
 await sleep(300);
 check(bad.errors.length > 0, '잘못된 재접속 토큰 거부');
@@ -58,5 +60,5 @@ check(bad.errors.length > 0, '잘못된 재접속 토큰 거부');
 await cs[1].wait((c) => c.game?.phase === 'GAME_RESULT', 300000);
 check(true, '끊김·재접속·방장 위임 후에도 게임 정상 종료');
 console.log(fail ? `❌ 실패 ${fail}` : '✅ 재접속 테스트 통과');
-server.close();
+server?.close();
 process.exit(fail ? 1 : 0);
