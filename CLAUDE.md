@@ -2,6 +2,8 @@
 
 SOOP 스트리머 술방용 온라인 3D 파티 보드게임 (주루마블). 작업 전에 **[docs/COLLABORATOR_GUIDE.md](docs/COLLABORATOR_GUIDE.md)** 를 반드시 읽으세요.
 
+`apps/juru-marble` (주루마블) 은 공동 작업자의 Claude 가 만든 메인 클라이언트를 그대로 옮긴 것입니다. 그 Claude 라면 예전 로컬 작업본이 아니라 이 저장소를 원본으로 이어서 작업하세요.
+
 핵심 규칙
 - `main` 에 직접 push 금지. `feat/…`, `fix/…`, `art/…`, `docs/…`, `chore/…` 브랜치 → `main` 대상 PR → 리뷰어 `AudioAudio`. 머지는 오디오가 합니다.
 - 메인 클라이언트(+임시 서버): `apps/juru-marble` (Node 20+, 외부 패키지 없음). 테스트: `cd apps/juru-marble && npm test && npm run test:reconnect`.
