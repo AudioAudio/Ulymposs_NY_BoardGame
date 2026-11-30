@@ -1,25 +1,30 @@
 // 방 / 대기실 관리
-import crypto from 'node:crypto';
+import { randomInt, randomHex, ENV } from './rand.js';
 import { CONFIG } from '../shared/config.js';
 import { CHARACTER_IDS, MINIGAME_IDS } from '../shared/defs.js';
 import { Game } from './game.js';
 
-const MIN_PLAYERS = Number(process.env.JURU_MIN_PLAYERS || CONFIG.minPlayers);
+const MIN_PLAYERS = Number(ENV.JURU_MIN_PLAYERS || CONFIG.minPlayers);
 const ROOM_IDLE_MS = 15 * 60 * 1000;
 const BOT_NAMES = ['봇돌이', '봇순이', '봇냥이', '봇멍이', '봇곰이'];
 
 const clean = (s, n = 12) => String(s ?? '').replace(/[<>&"'`\n\r\t]/g, '').trim().slice(0, n);
 
 export class RoomManager {
-  constructor() {
+  // fixedCode: Cloudflare Durable Object 처럼 "방 하나 = 인스턴스 하나" 인 환경에서 쓸 방 코드.
+  //            지정하면 이 매니저는 그 코드의 방만 만들 수 있습니다. (Node 서버는 지정하지 않음)
+  constructor({ fixedCode = null } = {}) {
     this.rooms = new Map();
-    setInterval(() => this.cleanup(), 60 * 1000).unref();
+    this.fixedCode = fixedCode;
+    this.cleanupTimer = setInterval(() => this.cleanup(), 60 * 1000);
+    this.cleanupTimer?.unref?.();
   }
   newCode() {
+    if (this.fixedCode) return this.rooms.has(this.fixedCode) ? null : this.fixedCode;
     const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     for (;;) {
       let c = '';
-      for (let i = 0; i < 5; i++) c += A[crypto.randomInt(A.length)];
+      for (let i = 0; i < 5; i++) c += A[randomInt(A.length)];
       if (!this.rooms.has(c)) return c;
     }
   }
@@ -46,6 +51,7 @@ export class RoomManager {
     if (msg.t === 'create') {
       if (ctx.room) return;
       const code = this.newCode();
+      if (!code) { this.send(conn, { t: 'error', code: 'CODE_TAKEN', msg: '방 코드가 겹쳤습니다. 다시 만들어 주세요.' }); return; }
       const room = new Room(code, this);
       this.rooms.set(code, room);
       room.addHuman(ctx, msg.nick, msg.char);
@@ -100,7 +106,7 @@ export class Room {
     if (this.phase !== 'LOBBY') { this.error(ctx, '이미 게임이 진행 중입니다. 관전자로 입장하거나 재접속 정보를 사용하세요.'); return; }
     if (this.players.length >= CONFIG.maxPlayers) { this.error(ctx, '방이 가득 찼습니다. (최대 5명)'); return; }
     const p = {
-      id: 'p' + this.seq++, token: crypto.randomBytes(16).toString('hex'),
+      id: 'p' + this.seq++, token: randomHex(16),
       nick: clean(nick) || `플레이어${this.seq - 1}`, char: null, ready: false, connected: true, isBot: false,
       ctx, rtt: 80, lastPing: 0,
     };

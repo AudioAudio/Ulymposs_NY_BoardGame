@@ -1,16 +1,15 @@
 // 주루마블 게임 진행 (서버 권한) — 모든 주사위·코인·이동·이벤트·순위는 여기서 결정됩니다.
-import fs from 'node:fs';
-import crypto from 'node:crypto';
+import BOARD from '../shared/board-data.json' with { type: 'json' };
+import { randomInt, ENV } from './rand.js';
 import { CONFIG } from '../shared/config.js';
 import { TILE_TYPES, MINIGAME_IDS } from '../shared/defs.js';
 import { createMinigame } from './minigames/index.js';
 
-const BOARD = JSON.parse(fs.readFileSync(new URL('../shared/board-data.json', import.meta.url), 'utf8'));
 const NODES = new Map(BOARD.nodes.map((n) => [n.id, n]));
 const MAIN_IDS = BOARD.nodes.filter((n) => n.route === 'main').map((n) => n.id);
 
-const FAST = process.env.JURU_FAST ? Number(process.env.JURU_FAST) || 0.02 : 1; // 테스트용 시간 배율
-const rnd = (n) => crypto.randomInt(n);
+const FAST = ENV.JURU_FAST ? Number(ENV.JURU_FAST) || 0.02 : 1; // 테스트용 시간 배율
+const rnd = (n) => randomInt(n);
 const d6 = () => rnd(6) + 1;
 const pick = (arr) => arr[rnd(arr.length)];
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };

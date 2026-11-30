@@ -27,6 +27,8 @@ function transform(id) {
   mods.set(id, null);
   let src = fs.readFileSync(path.join(ROOT, id), 'utf8');
   const exportsList = [];
+  // JSON import (보드 데이터) → 페이지에 넣어 둔 값을 사용
+  src = src.replace(/^import\s+(\w+)\s+from\s+'[^']*board-data\.json'\s+with\s*\{[^}]*\};?/gm, (_, name) => `const ${name} = window.__JURU_BOARD__;`);
   src = src.replace(/^import\s+(?:\*\s+as\s+(\w+)|(\w+)|\{([^}]*)\})\s+from\s+'([^']+)';?/gm, (_, star, def, named, spec) => {
     const dep = resolve(id, spec);
     transform(dep);

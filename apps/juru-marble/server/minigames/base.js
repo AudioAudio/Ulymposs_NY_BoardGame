@@ -1,7 +1,7 @@
-import crypto from 'node:crypto';
+import { randomInt } from '../rand.js';
 
-export const rnd = (n) => crypto.randomInt(n);
-export const rf = (a = 0, b = 1) => a + (crypto.randomInt(1_000_000) / 1_000_000) * (b - a);
+export const rnd = (n) => randomInt(n);
+export const rf = (a = 0, b = 1) => a + (randomInt(1_000_000) / 1_000_000) * (b - a);
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const r2 = (v) => Math.round(v * 100) / 100;
 
