@@ -21,7 +21,7 @@
 | 플레이 | 4~5인 온라인, 방 코드로 입장, 관전자/봇 지원, 방송(OBS) 친화 UI |
 | 미니게임 | 한국 전통놀이 **약 10종** (현재 8종: 윷·투호·팽이·제기·알까기·구슬·땅따먹기·연날리기). **동점까지 정확한 순위**를 서버가 판정 |
 | 서버 | 서버 권한 방식(주사위·이동·코인·점수·순위는 전부 서버가 결정). **최종 서버는 Cloudflare Workers + Durable Objects 로 확정** (juru-marble 의 Node 서버는 이식 전까지 임시) |
-| SOOP 연동 | (나중) SOOP 후원·로그인 연동 → 후원이 게임 이벤트로 반영 |
+| SOOP 연동 | (나중) SOOP 후원·로그인 연동 → 후원이 게임 이벤트로 반영. **작업 전 [`docs/SOOP_Developers_Guide.md`](SOOP_Developers_Guide.md) 필독** |
 | 아트 | Blender 로 만든 3D 에셋(glTF/GLB)으로 현재 임시 도형을 교체 |
 
 ---
@@ -136,6 +136,11 @@ npm run smoke             # 봇 스모크 테스트
 - 모듈은 ES Modules(`import`/`export`), 외부 라이브러리 추가는 이유를 설명하고 오디오 승인을 받은 뒤 넣습니다.
 - UI 텍스트·주석은 한국어.
 - 방송 노출 주의: 방 코드·개인 정보가 화면에 그대로 나오지 않게 (설정의 "방 코드 숨기기" 유지).
+
+### SOOP 연동 작업 규칙
+- SOOP 로그인(OAuth)·Open API·Chat SDK·후원 연동을 다루는 작업은 **시작 전에 [`docs/SOOP_Developers_Guide.md`](SOOP_Developers_Guide.md) 를 먼저 끝까지 읽고** 그 내용(엔드포인트, Scope, 토큰 흐름, 주의사항)을 따릅니다.
+- **`client_secret` 은 서버 측에서만** 사용합니다 (Cloudflare Worker secret / 로컬은 `.dev.vars`). 브라우저 클라이언트 코드, 저장소, 로그, 화면에 절대 노출하지 않습니다.
+- 실제 Client ID/Secret·토큰은 커밋하지 않습니다. 예시에는 `XXXX` 같은 자리표시자만 씁니다.
 
 ---
 
