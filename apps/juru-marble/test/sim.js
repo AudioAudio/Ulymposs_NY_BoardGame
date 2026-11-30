@@ -38,6 +38,8 @@ async function playGame(n, settings, label) {
   cs[0].send({ t: 'start' });
   const t0 = Date.now();
   await Promise.all(cs.map((c) => c.wait((x) => x.game?.phase === 'GAME_RESULT', 600000)));
+  // 결과 상태 다음에 오는 마지막 이벤트(final)까지 모두 받은 뒤 비교 (Cloudflare 에서는 클라이언트마다 도착이 조금씩 늦음)
+  await Promise.all(cs.map((c) => c.wait((x) => x.fx.some((f) => f.type === 'final'), 15000)));
   const g = cs[0].game;
   console.log(`  완료: ${((Date.now() - t0) / 1000).toFixed(1)}s, ${g.maxTurns}턴`);
   check(g.maxTurns === settings.turns, `턴 수 설정 반영 (${settings.turns})`);

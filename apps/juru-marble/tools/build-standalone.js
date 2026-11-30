@@ -5,17 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SHIMS = {
-  'node:crypto': `const randomInt = (a, b) => { if (b === undefined) { b = a; a = 0; } return a + Math.floor(Math.random() * (b - a)); };
-    const randomBytes = (n) => ({ toString: () => Array.from({ length: n }, () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0')).join('') });
-    return { default: { randomInt, randomBytes }, randomInt, randomBytes };`,
-  'node:fs': `const readFileSync = () => JSON.stringify(window.__JURU_BOARD__); return { default: { readFileSync }, readFileSync };`,
-};
 const ALIAS = { 'client/js/net.js': 'client/js/net-local.js' };
 const mods = new Map();
 
 function resolve(fromId, spec) {
-  if (SHIMS[spec]) return spec;
   let id;
   if (spec.startsWith('/')) id = spec.slice(1);
   else id = path.posix.normalize(path.posix.join(path.posix.dirname(fromId), spec));
@@ -23,7 +16,7 @@ function resolve(fromId, spec) {
 }
 
 function transform(id) {
-  if (mods.has(id) || SHIMS[id]) return;
+  if (mods.has(id)) return;
   mods.set(id, null);
   let src = fs.readFileSync(path.join(ROOT, id), 'utf8');
   const exportsList = [];
@@ -39,8 +32,6 @@ function transform(id) {
   });
   src = src.replace(/^export\s+(class|function|async function|const|let)\s+([\w$]+)/gm, (_, kw, name) => { exportsList.push(name); return `${kw} ${name}`; });
   src = src.replace(/^export\s+\{([^}]*)\};?/gm, (_, names) => { names.split(',').map((x) => x.trim()).filter(Boolean).forEach((n) => exportsList.push(n)); return ''; });
-  src = src.replace(/import\.meta\.url/g, "'http://local/server/x.js'");
-  src = src.replace(/\)\.unref\(\);/g, ');');
   mods.set(id, `function(){\n${src}\nreturn { ${exportsList.join(', ')} };\n}`);
 }
 
@@ -51,10 +42,8 @@ let html = fs.readFileSync(path.join(ROOT, 'client/index.html'), 'utf8');
 const bundle = `
 window.__JURU_LOCAL__ = true;
 window.__JURU_BOARD__ = ${board.replace(/\s+/g, ' ')};
-var process = { env: {} };
 (function(){
   const __defs = {
-${Object.entries(SHIMS).map(([k, v]) => `    ${JSON.stringify(k)}: function(){ ${v} },`).join('\n')}
 ${[...mods].map(([k, v]) => `    ${JSON.stringify(k)}: ${v},`).join('\n')}
   };
   const __cache = {};

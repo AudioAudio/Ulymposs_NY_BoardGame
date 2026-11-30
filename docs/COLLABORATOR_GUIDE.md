@@ -20,7 +20,7 @@
 |---|---|
 | 플레이 | 4~5인 온라인, 방 코드로 입장, 관전자/봇 지원, 방송(OBS) 친화 UI |
 | 미니게임 | 한국 전통놀이 **약 10종** (현재 8종: 윷·투호·팽이·제기·알까기·구슬·땅따먹기·연날리기). **동점까지 정확한 순위**를 서버가 판정 |
-| 서버 | 서버 권한 방식(주사위·이동·코인·점수·순위는 전부 서버가 결정). **최종 서버는 Cloudflare Workers + Durable Objects 로 확정** (juru-marble 의 Node 서버는 이식 전까지 임시) |
+| 서버 | 서버 권한 방식(주사위·이동·코인·점수·순위는 전부 서버가 결정). **최종 서버는 Cloudflare Workers + Durable Objects** — 게임 로직이 이미 그 위에서 돌고 배포됨 (juru-marble 의 Node 서버는 로컬 테스트용 임시 서버, 유지 여부 미정) |
 | SOOP 연동 | (나중) SOOP 후원·로그인 연동 → 후원이 게임 이벤트로 반영. **작업 전 [`docs/SOOP_Developers_Guide.md`](SOOP_Developers_Guide.md) 필독** |
 | 아트 | Blender 로 만든 3D 에셋(glTF/GLB)으로 현재 임시 도형을 교체 |
 
@@ -72,16 +72,18 @@ git checkout main
 ```
 Ulymposs_NY_BoardGame/
 ├─ apps/
-│  └─ juru-marble/        ★ 메인 클라이언트 + 임시 Node 서버 (Cloudflare 이식 전까지)
+│  └─ juru-marble/        ★ 메인 클라이언트 + 게임 서버 (Cloudflare 최종 서버 + Node 임시 서버)
 │     ├─ client/          브라우저 클라이언트 (순수 JS + 자체 WebGL 엔진, 빌드 없음)
 │     │  └─ js/           engine·world·characters·board·ui·minigames·audio·net·main
-│     ├─ server/          (임시) Node HTTP + WebSocket 서버, 방(room.js), 게임 상태머신(game.js) → Cloudflare DO 로 이식 예정
+│     ├─ cloudflare/      Worker 진입점 + 방 Durable Object (최종 서버)
+│     ├─ server/          게임 로직 room.js·game.js·rand.js (두 서버 공용) + 임시 Node 서버 server.js·ws.js
 │     │  └─ minigames/    미니게임 서버 로직 (물리·판정·순위·봇) — 1파일 = 1게임
 │     ├─ shared/          config.js(밸런스 수치), defs.js(칸·캐릭터·미니게임 정의), board-data.json(맵)
-│     ├─ tools/           보드 생성기, 단일 HTML 빌더
-│     └─ test/            풀게임/재접속 자동 테스트
+│     ├─ tools/           보드 생성기, Cloudflare 정적 파일 모음, 단일 HTML 빌더
+│     └─ test/            풀게임/재접속/Cloudflare/배포본 자동 테스트
 ├─ docs/
-│  └─ COLLABORATOR_GUIDE.md   (이 문서)
+│  ├─ COLLABORATOR_GUIDE.md   (이 문서)
+│  └─ SOOP_Developers_Guide.md  SOOP 연동 작업 전 필독
 └─ CLAUDE.md              Claude 가 자동으로 읽는 요약
 ```
 
@@ -94,13 +96,13 @@ Ulymposs_NY_BoardGame/
 - **배포: `main` push = Workers Builds 자동 배포** (https://juru-marble.jinthesurge.workers.dev). push 가 곧 실서비스 반영이니 테스트 3종을 꼭 통과시킨 뒤 push 하세요. 배포본 점검: `npm run test:live -- <주소>`
 - `apps/juru-marble/server/server.js`·`ws.js` 는 **임시 Node 서버**입니다. 기능을 늘리지 말고, 게임 로직은 Node 전용 기능 없이(`server/rand.js` 사용) 작성해 두 서버 모두에서 돌게 합니다.
 - PR #1 의 TypeScript 프로토타입(`apps/client`, `apps/server`, `packages/shared`)은 쓰지 않기로 하고 닫았습니다. Cloudflare 구조(Workers + Durable Objects, 방 단위 연결, 재접속)만 주루마블에 옮겼습니다.
-- 남은 일: Durable Object 상태 저장(지금은 메모리, 모두 나가면 방이 사라짐), 이식 완료 확인 뒤 Node 서버 정리 여부 결정.
+- 남은 일: Durable Object 상태 저장(지금은 메모리, 모두 나가면 방이 사라짐), Node 임시 서버 정리 여부 결정.
 
 ---
 
 ## 4. 로컬 실행 / 테스트
 
-### juru-marble (메인 클라이언트 + 임시 Node 서버)
+### Node 임시 서버 (로컬 테스트용)
 준비물: **Node.js 20.10+**, Chrome/Edge. Node 임시 서버는 설치할 패키지 없음.
 ```bash
 cd apps/juru-marble
@@ -160,10 +162,11 @@ npm run test:cf           # wrangler dev 대상 풀게임 + 재접속 테스트
 ## 7. 로드맵 (대략)
 
 1. ✅ 메인 클라이언트(juru-marble) 저장소 반영 — 임시 Node 서버로 완전 동작
-2. ✅ 게임 로직을 Cloudflare Durable Objects 에서 실행, juru-marble 클라이언트가 Cloudflare 서버로 멀티플레이 접속 (로컬 wrangler dev 검증)
-3. ⏭ Durable Object 상태 저장, 실제 배포(승인 후), Node 임시 서버 정리 여부 결정
-4. ⏭ 미니게임 10종으로 확장, 3D 미니게임 무대
-5. ⏭ SOOP 후원·로그인 연동
-6. ⏭ 아트 에셋(GLB) 적용
+2. ✅ 게임 로직을 Cloudflare Durable Objects 에서 실행, juru-marble 클라이언트가 Cloudflare 서버로 멀티플레이 접속
+3. ✅ Cloudflare 배포 (`main` push 자동 배포, https://juru-marble.jinthesurge.workers.dev), 탭을 닫았다 열어도 재접속
+4. ⏭ Durable Object 상태 저장, Node 임시 서버 정리 여부 결정
+5. ⏭ 미니게임 10종으로 확장, 3D 미니게임 무대
+6. ⏭ SOOP 후원·로그인 연동
+7. ⏭ 아트 에셋(GLB) 적용
 
 작업을 시작하기 전에 어느 항목을 맡을지 확인하고 (기획·기술은 오디오, 디렉팅·아트는 아트 디렉터), 커밋 하나에는 하나의 목적만 담아 주세요.

@@ -3,12 +3,15 @@
 한국 전통 한옥 마을을 무대로 한 **4~5인 온라인 3D 파티 보드게임**입니다.
 턴제 보드 이동 + 매 턴 전원 참가 전통놀이 미니게임 8종, 서버 권한(서버가 모든 결과 결정) 방식으로 동작합니다.
 
-- **설치할 패키지 없음** — Node.js 하나만 있으면 바로 실행됩니다. (외부 라이브러리 0개)
+- **플레이 주소(배포본): https://juru-marble.jinthesurge.workers.dev** — Cloudflare Workers + Durable Objects (`main` push 시 자동 배포, 2장)
+- **게임 코드는 외부 패키지 없음** — 로컬 Node 서버는 Node.js 하나로 바로 실행됩니다. (Cloudflare 로컬 실행에만 개발 도구 wrangler 사용)
 - 브라우저(Chrome / Edge)에서 플레이, 1920×1080 기준 UI (창 크기에 맞춰 자동 축소/확대)
 
 ---
 
-## 1. 실행 방법
+## 1. 로컬 Node 서버로 실행하기 (임시 서버)
+
+> 실제 플레이는 위 배포 주소를 쓰고, 이 방법은 로컬 테스트용입니다. Node 서버(`server/server.js`·`ws.js`)는 임시이며 유지 여부는 미정입니다.
 
 ### 준비물
 - [Node.js](https://nodejs.org) **20.10 이상** (LTS 권장)
@@ -16,7 +19,7 @@
 
 ### 서버 실행 (방장 PC 또는 서버 1대)
 ```bash
-cd juru-marble
+cd apps/juru-marble
 npm start            # 또는: node server/server.js
 ```
 Windows 는 `start.bat` 더블클릭으로도 됩니다.
@@ -65,9 +68,9 @@ npm run test:cf      # wrangler dev 를 띄워 풀게임·재접속 테스트를
 
 클라이언트(`client/js/net.js`)는 방을 고를 때 그 방 주소로 연결합니다. Node 서버는 `room` 값을 무시하므로 같은 클라이언트가 두 서버 모두에서 동작합니다.
 
-## 2-1. Node 임시 서버로 인터넷 플레이 (Cloudflare 배포 전까지)
+## 2-1. (참고) Node 임시 서버로 인터넷 플레이
 
-서버는 HTTP + WebSocket(`/ws`) 하나만 열면 됩니다. 아래 중 편한 방법을 쓰세요.
+Cloudflare 배포본이 있으므로 보통은 필요 없습니다. Node 서버를 직접 띄워야 할 때만 참고하세요. 서버는 HTTP + WebSocket(`/ws`) 하나만 열면 됩니다. 아래 중 편한 방법을 쓰세요.
 
 | 방법 | 난이도 | 설명 |
 |---|---|---|
@@ -141,8 +144,12 @@ juru-marble/
 │  ├─ worker.js        Cloudflare Worker 진입점 (방 코드 → Durable Object 연결, 정적 파일)
 │  └─ room-do.js       방 Durable Object (RoomManager 를 그대로 실행)
 ├─ wrangler.toml       Cloudflare 설정 (정적 파일은 tools/build-cf-assets.js 로 client/·shared/ 만)
-├─ tools/gen-board.js  보드 맵 생성기
-└─ test/               자동 테스트 (풀게임 4인/5인, 재접속)
+├─ tools/
+│  ├─ gen-board.js         보드 맵 생성기
+│  ├─ build-cf-assets.js   Cloudflare 정적 파일 모음 (client/·shared/ → .cf-assets/)
+│  └─ build-standalone.js  서버까지 브라우저에서 도는 단일 HTML 체험판 → dist/ (net-local.js 사용)
+├─ start.bat, start-app.bat, start-app.sh   로컬 Node 서버 실행 / 주소창 없는 앱 창
+└─ test/               자동 테스트 (sim 풀게임 4인/5인, reconnect 재접속, cf Cloudflare 대상, live 배포본 점검)
 ```
 
 ## 6. 수정하기
