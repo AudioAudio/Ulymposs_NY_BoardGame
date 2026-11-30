@@ -7,8 +7,9 @@ SOOP 스트리머 술방용 온라인 3D 파티 보드게임 (주루마블). 작
 핵심 규칙
 - **브랜치는 `main` 하나.** 작업 전 `git pull --rebase origin main` → 커밋 → 테스트 통과 → 다시 `pull --rebase` → `git push origin main`. `--force` 금지.
 - **충돌 규칙:** 간단한 충돌은 **아트 쪽에서 올라온 내용을 우선** 적용. 큰 충돌(구조·규칙·서버·프로토콜이 엇갈림, 판단 필요, 해결 후 테스트 실패)은 push 하지 말고 **오디오에게 알림**. 애매하면 큰 충돌로 취급.
-- 메인 클라이언트(+임시 서버): `apps/juru-marble` (Node 20+, 외부 패키지 없음). 테스트: `cd apps/juru-marble && npm test && npm run test:reconnect`.
-- **최종 서버는 Cloudflare Workers + Durable Objects (확정).** `apps/juru-marble/server` 의 Node 서버는 DO 로 이식할 때까지 쓰는 임시 서버이니, Node 전용 기능을 새로 늘리지 마세요.
+- 메인 클라이언트: `apps/juru-marble` (Node 20.10+, 게임 코드는 외부 패키지 없음, 개발 도구로 wrangler 만). 테스트: `cd apps/juru-marble && npm test && npm run test:reconnect && npm run test:cf`.
+- **최종 서버는 Cloudflare Workers + Durable Objects.** `apps/juru-marble/cloudflare/` (방 1개 = DO 1개)가 `server/room.js`·`game.js`·`minigames/` 를 Node 서버와 똑같이 실행합니다. 로컬: `npm run cf:dev` (http://localhost:8787).
+- 게임 로직(`server/` 중 `server.js`·`ws.js` 제외)은 Node 전용 기능(`node:fs`, `node:crypto`, `process` 직접 접근 등) 금지 — 난수·환경 변수는 `server/rand.js` 사용. Node 서버(`server.js`·`ws.js`)는 임시이니 기능을 늘리지 마세요.
 - 서버 권한 원칙: 주사위·이동·코인·순위는 서버가 결정.
 - 비밀 정보·`node_modules`·`dist` 커밋 금지, 승인 없이 실제 배포 금지.
 - **SOOP 로그인·Open API·Chat SDK·후원 연동 작업 전에는 반드시 [docs/SOOP_Developers_Guide.md](docs/SOOP_Developers_Guide.md) 를 먼저 읽고 따르세요.** `client_secret` 은 서버(Cloudflare Worker 의 secret)에서만 쓰고, 클라이언트 코드·저장소에는 절대 넣지 않습니다.

@@ -11,7 +11,7 @@
 ## 1. 실행 방법
 
 ### 준비물
-- [Node.js](https://nodejs.org) **20 이상** (LTS 권장)
+- [Node.js](https://nodejs.org) **20.10 이상** (LTS 권장)
 - 최신 Chrome 또는 Edge (WebGL 지원)
 
 ### 서버 실행 (방장 PC 또는 서버 1대)
@@ -33,7 +33,34 @@ Windows 는 `start.bat` 더블클릭으로도 됩니다.
 
 ---
 
-## 2. 친구들과 인터넷으로 플레이하기 (서버 배포)
+## 2. Cloudflare 서버로 실행하기 (최종 서버)
+
+최종 서버는 **Cloudflare Workers + Durable Objects** 입니다. 게임 로직(`server/room.js`, `game.js`, `minigames/`)은
+Node 서버와 **같은 코드**를 그대로 쓰고, 접속 부분만 `cloudflare/` 가 맡습니다. 방 하나 = Durable Object 하나.
+
+```bash
+cd apps/juru-marble
+npm install          # 처음 한 번 (Cloudflare 개발 도구 wrangler 설치, 게임 자체는 외부 패키지 없음)
+npm run cf:dev       # http://localhost:8787  — Cloudflare 로그인·배포 없이 내 PC 에서 실행
+npm run test:cf      # wrangler dev 를 띄워 풀게임·재접속 테스트를 Cloudflare 서버 대상으로 실행
+```
+
+- 여러 명 테스트: 브라우저 창 여러 개(일반 창 + 시크릿 창, 또는 다른 브라우저)로 `http://localhost:8787` 접속 → 한 창에서 방 만들기, 나머지는 방 코드로 참가.
+  같은 와이파이의 다른 기기는 `npx wrangler dev --ip 0.0.0.0` 으로 띄운 뒤 `http://<내 PC IP>:8787`.
+- 테스트용 빠른 모드: `npx wrangler dev --var JURU_FAST:0.3` (연출 시간 30%)
+- 실제 배포 `npm run cf:deploy` 는 **오디오 승인 후에만** 합니다. (`npx wrangler login` 필요)
+- 현재 한계: 게임 상태는 Durable Object 메모리에 있습니다. 접속자가 있는 동안은 유지되고 새로고침·재접속도 되지만,
+  모두 나간 뒤 Cloudflare 가 객체를 내리면 그 방은 사라집니다. (상태 저장은 다음 단계)
+
+| 경로 | 역할 |
+|---|---|
+| `/ws?room=new` | 새 방 코드를 만들고 그 방 Durable Object 에 연결 (`create`) |
+| `/ws?room=ABCDE` | 해당 방에 연결 (`join` / `spectate` / `resume`) |
+| `/`, `/js/...` | `client/` 정적 파일, `/shared/...` → `shared/` |
+
+클라이언트(`client/js/net.js`)는 방을 고를 때 그 방 주소로 연결합니다. Node 서버는 `room` 값을 무시하므로 같은 클라이언트가 두 서버 모두에서 동작합니다.
+
+## 2-1. Node 임시 서버로 인터넷 플레이 (Cloudflare 배포 전까지)
 
 서버는 HTTP + WebSocket(`/ws`) 하나만 열면 됩니다. 아래 중 편한 방법을 쓰세요.
 
@@ -84,7 +111,8 @@ PORT=3000 pm2 start server/server.js --name juru-marble
 juru-marble/
 ├─ server/
 │  ├─ server.js        HTTP 정적 서버 + WebSocket 진입점
-│  ├─ ws.js            의존성 없는 WebSocket 구현 (RFC 6455)
+│  ├─ ws.js            의존성 없는 WebSocket 구현 (RFC 6455) — Node 임시 서버 전용
+│  ├─ rand.js          공용 난수(Web Crypto)·환경 변수 — Node/Cloudflare/브라우저 공통
 │  ├─ room.js          방 생성/참가/대기실/방장 위임/봇/재접속
 │  ├─ game.js          게임 상태 머신 (턴, 주사위, 이동, 칸 이벤트, 아이템, 황금 열쇠, NPC, 미션, 완주, 결과)
 │  └─ minigames/       미니게임 8종 서버 로직 (물리·판정·순위·봇)
@@ -104,6 +132,10 @@ juru-marble/
 │     ├─ audio.js      자체 합성 국악풍 BGM·효과음 (외부 음원 없음)
 │     ├─ net.js        서버 연결, 자동 재접속, 시계 동기화
 │     └─ main.js       진입점
+├─ cloudflare/
+│  ├─ worker.js        Cloudflare Worker 진입점 (방 코드 → Durable Object 연결, 정적 파일)
+│  └─ room-do.js       방 Durable Object (RoomManager 를 그대로 실행)
+├─ wrangler.toml       Cloudflare 설정, .assetsignore = client/·shared/ 만 공개
 ├─ tools/gen-board.js  보드 맵 생성기
 └─ test/               자동 테스트 (풀게임 4인/5인, 재접속)
 ```
@@ -137,7 +169,9 @@ juru-marble/
 ```bash
 npm test                 # 4인·10턴 / 5인·15턴 / 옵션 OFF 풀게임 자동 테스트 (실제 WebSocket 클라이언트)
 npm run test:reconnect   # 접속 종료·재접속·방장 위임 테스트
+npm run test:cf          # 위 두 테스트를 Cloudflare 서버(wrangler dev)를 대상으로 실행
 ```
+`server/` 의 게임 로직은 Node 전용 기능(`node:fs`, `node:crypto` 등)을 쓰지 않습니다. Cloudflare 에서도 그대로 돌아야 하므로 새 코드도 이 규칙을 지켜 주세요.
 테스트는 빠른 모드(`JURU_FAST`)로 연출 시간을 줄여 실행합니다.
 
 **검증된 항목 (자동 테스트 통과)**
