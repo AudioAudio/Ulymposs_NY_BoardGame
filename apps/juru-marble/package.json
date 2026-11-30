@@ -1,0 +1,18 @@
+{
+  "name": "juru-marble",
+  "version": "0.9.0",
+  "description": "주루마블 (JURU MARBLE) - 한옥 마을 3D 온라인 파티 보드게임",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "gen-board": "node tools/gen-board.js",
+    "test": "node test/sim.js",
+    "test:reconnect": "node test/reconnect.js",
+    "build:standalone": "node tools/build-standalone.js"
+  },
+  "dependencies": {}
+}

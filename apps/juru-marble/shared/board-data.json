@@ -1,0 +1,1345 @@
+{
+ "version": 1,
+ "name": "주루마을",
+ "startNode": 1,
+ "checkpoints": 3,
+ "routes": {
+  "market": {
+   "label": "저잣거리 골목길",
+   "from": 6,
+   "to": 10,
+   "nodes": [
+    41,
+    42,
+    43
+   ],
+   "gate": null
+  },
+  "secret": {
+   "label": "대나무 숲 비밀 통로",
+   "from": 12,
+   "to": 17,
+   "nodes": [
+    44,
+    45
+   ],
+   "gate": {
+    "kind": "secretKey"
+   }
+  },
+  "stairs": {
+   "label": "산신당 돌계단",
+   "from": 21,
+   "to": 25,
+   "nodes": [
+    46,
+    47,
+    48
+   ],
+   "gate": null
+  },
+  "pond": {
+   "label": "연못 나룻배 지름길",
+   "from": 29,
+   "to": 36,
+   "nodes": [
+    49,
+    50
+   ],
+   "gate": {
+    "kind": "toll",
+    "cost": 100
+   }
+  }
+ },
+ "zones": {
+  "A": {
+   "center": [
+    7.1,
+    0,
+    28.61
+   ]
+  },
+  "B": {
+   "center": [
+    27.21,
+    0,
+    15.9
+   ]
+  },
+  "C": {
+   "center": [
+    26.06,
+    -0.01,
+    -14.45
+   ]
+  },
+  "D": {
+   "center": [
+    -17.27,
+    0,
+    21.69
+   ]
+  },
+  "E": {
+   "center": [
+    -3.17,
+    3.1,
+    -27.71
+   ]
+  },
+  "F": {
+   "center": [
+    -26.65,
+    1.07,
+    -5.64
+   ]
+  }
+ },
+ "decor": {
+  "pond": {
+   "center": [
+    -17.01,
+    0,
+    3.38
+   ],
+   "radius": 7.5
+  },
+  "hill": {
+   "center": [
+    -7.06,
+    0,
+    -25.11
+   ],
+   "radius": 15,
+   "height": 5
+  }
+ },
+ "nodes": [
+  {
+   "id": 1,
+   "pos": [
+    0,
+    0,
+    28
+   ],
+   "type": "start",
+   "next": [
+    2
+   ],
+   "zone": "A",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    0,
+    13,
+    11
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": "innkeeper",
+   "event": null,
+   "lapLine": true
+  },
+  {
+   "id": 2,
+   "pos": [
+    4.73,
+    0,
+    28.75
+   ],
+   "type": "coinGain",
+   "next": [
+    3
+   ],
+   "zone": "A",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    1.79,
+    13,
+    10.85
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 3,
+   "pos": [
+    9.48,
+    0,
+    29.25
+   ],
+   "type": "drink",
+   "next": [
+    4
+   ],
+   "zone": "A",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    3.39,
+    13,
+    10.46
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 4,
+   "pos": [
+    14.18,
+    0,
+    28.44
+   ],
+   "type": "golden",
+   "next": [
+    5
+   ],
+   "zone": "A",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    4.91,
+    13,
+    9.84
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 5,
+   "pos": [
+    18.61,
+    0,
+    26.66
+   ],
+   "type": "anju",
+   "next": [
+    6
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    6.3,
+    13,
+    9.02
+   ],
+   "gates": {},
+   "checkpoint": 1,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 6,
+   "pos": [
+    22.67,
+    0,
+    24.14
+   ],
+   "type": "item",
+   "next": [
+    7,
+    41
+   ],
+   "zone": "B",
+   "branch": true,
+   "route": "main",
+   "cam": [
+    7.53,
+    13,
+    8.02
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 7,
+   "pos": [
+    26.02,
+    0,
+    20.74
+   ],
+   "type": "coinLoss",
+   "next": [
+    8
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    8.6,
+    13,
+    6.86
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 8,
+   "pos": [
+    28.59,
+    0,
+    16.71
+   ],
+   "type": "target",
+   "next": [
+    9
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    9.5,
+    13,
+    5.55
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 9,
+   "pos": [
+    30.54,
+    0,
+    12.34
+   ],
+   "type": "drink",
+   "next": [
+    10
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    10.2,
+    13,
+    4.12
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 10,
+   "pos": [
+    31.8,
+    0,
+    7.73
+   ],
+   "type": "swap",
+   "next": [
+    11
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    10.69,
+    13,
+    2.6
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 11,
+   "pos": [
+    32.25,
+    0,
+    2.97
+   ],
+   "type": "shop",
+   "next": [
+    12
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    10.95,
+    13,
+    1.01
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": "merchant",
+   "event": null
+  },
+  {
+   "id": 12,
+   "pos": [
+    32.02,
+    0,
+    -1.81
+   ],
+   "type": "coinGain",
+   "next": [
+    13,
+    44
+   ],
+   "zone": "C",
+   "branch": true,
+   "route": "main",
+   "cam": [
+    10.98,
+    13,
+    -0.62
+   ],
+   "gates": {
+    "44": {
+     "kind": "secretKey"
+    }
+   },
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 13,
+   "pos": [
+    31.13,
+    0,
+    -6.5
+   ],
+   "type": "golden",
+   "next": [
+    14
+   ],
+   "zone": "C",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    10.77,
+    13,
+    -2.25
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 14,
+   "pos": [
+    29.54,
+    0,
+    -11.01
+   ],
+   "type": "drink",
+   "next": [
+    15
+   ],
+   "zone": "C",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    10.31,
+    13,
+    -3.84
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": "dokkaebi",
+   "event": "dokkaebi"
+  },
+  {
+   "id": 15,
+   "pos": [
+    27.25,
+    -0.01,
+    -15.21
+   ],
+   "type": "thief",
+   "next": [
+    16
+   ],
+   "zone": "C",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    9.61,
+    13,
+    -5.36
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 16,
+   "pos": [
+    24.36,
+    -0.07,
+    -19.02
+   ],
+   "type": "rest",
+   "next": [
+    17
+   ],
+   "zone": "C",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    8.67,
+    13,
+    -6.77
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 17,
+   "pos": [
+    21,
+    -0.08,
+    -22.42
+   ],
+   "type": "item",
+   "next": [
+    18
+   ],
+   "zone": "C",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    7.52,
+    13,
+    -8.03
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 18,
+   "pos": [
+    17.11,
+    0.12,
+    -25.2
+   ],
+   "type": "anju",
+   "next": [
+    19
+   ],
+   "zone": "C",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    6.18,
+    13,
+    -9.1
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 19,
+   "pos": [
+    12.78,
+    0.46,
+    -27.22
+   ],
+   "type": "coinLoss",
+   "next": [
+    20
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    4.67,
+    13,
+    -9.96
+   ],
+   "gates": {},
+   "checkpoint": 2,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 20,
+   "pos": [
+    8.22,
+    1.01,
+    -28.68
+   ],
+   "type": "extra",
+   "next": [
+    21
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    3.03,
+    13,
+    -10.57
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 21,
+   "pos": [
+    3.55,
+    1.92,
+    -29.71
+   ],
+   "type": "island",
+   "next": [
+    22,
+    46
+   ],
+   "zone": "E",
+   "branch": true,
+   "route": "main",
+   "cam": [
+    1.31,
+    13,
+    -10.92
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 22,
+   "pos": [
+    -1.21,
+    3.14,
+    -30.18
+   ],
+   "type": "coinGain",
+   "next": [
+    23
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -0.44,
+    13,
+    -10.99
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 23,
+   "pos": [
+    -5.97,
+    4.17,
+    -29.83
+   ],
+   "type": "drink",
+   "next": [
+    24
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -2.16,
+    13,
+    -10.79
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": "sansin",
+   "event": "sansin"
+  },
+  {
+   "id": 24,
+   "pos": [
+    -10.47,
+    4.86,
+    -28.24
+   ],
+   "type": "golden",
+   "next": [
+    25
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -3.82,
+    13,
+    -10.31
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 25,
+   "pos": [
+    -14.47,
+    4.97,
+    -25.63
+   ],
+   "type": "defense",
+   "next": [
+    26
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -5.41,
+    13,
+    -9.58
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 26,
+   "pos": [
+    -17.81,
+    4.27,
+    -22.22
+   ],
+   "type": "target",
+   "next": [
+    27
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -6.88,
+    13,
+    -8.58
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 27,
+   "pos": [
+    -20.71,
+    3.3,
+    -18.41
+   ],
+   "type": "anju",
+   "next": [
+    28
+   ],
+   "zone": "F",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -8.22,
+    13,
+    -7.31
+   ],
+   "gates": {},
+   "checkpoint": 3,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 28,
+   "pos": [
+    -23.43,
+    2.28,
+    -14.48
+   ],
+   "type": "coinGain",
+   "next": [
+    29
+   ],
+   "zone": "F",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -9.36,
+    13,
+    -5.78
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 29,
+   "pos": [
+    -25.87,
+    1.24,
+    -10.36
+   ],
+   "type": "item",
+   "next": [
+    30,
+    49
+   ],
+   "zone": "F",
+   "branch": true,
+   "route": "main",
+   "cam": [
+    -10.21,
+    13,
+    -4.09
+   ],
+   "gates": {
+    "49": {
+     "kind": "toll",
+     "cost": 100
+    }
+   },
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 30,
+   "pos": [
+    -27.83,
+    0.54,
+    -6
+   ],
+   "type": "drink",
+   "next": [
+    31
+   ],
+   "zone": "F",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -10.75,
+    13,
+    -2.32
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 31,
+   "pos": [
+    -29.37,
+    0.19,
+    -1.47
+   ],
+   "type": "jackpot",
+   "next": [
+    32
+   ],
+   "zone": "F",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -10.99,
+    13,
+    -0.55
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 32,
+   "pos": [
+    -30,
+    -0.01,
+    3.26
+   ],
+   "type": "golden",
+   "next": [
+    33
+   ],
+   "zone": "F",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -10.94,
+    13,
+    1.19
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 33,
+   "pos": [
+    -29.37,
+    -0.06,
+    8
+   ],
+   "type": "teleport",
+   "next": [
+    34
+   ],
+   "zone": "F",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -10.61,
+    13,
+    2.89
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": "teleport"
+  },
+  {
+   "id": 34,
+   "pos": [
+    -27.78,
+    -0.01,
+    12.5
+   ],
+   "type": "coinLoss",
+   "next": [
+    35
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -10.03,
+    13,
+    4.51
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 35,
+   "pos": [
+    -25.19,
+    0,
+    16.5
+   ],
+   "type": "anju",
+   "next": [
+    36
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -9.2,
+    13,
+    6.03
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 36,
+   "pos": [
+    -21.74,
+    0,
+    19.82
+   ],
+   "type": "target",
+   "next": [
+    37
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -8.13,
+    13,
+    7.41
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 37,
+   "pos": [
+    -17.97,
+    0,
+    22.77
+   ],
+   "type": "drink",
+   "next": [
+    38
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -6.81,
+    13,
+    8.63
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 38,
+   "pos": [
+    -13.93,
+    0,
+    25.32
+   ],
+   "type": "coinGain",
+   "next": [
+    39
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -5.3,
+    13,
+    9.64
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 39,
+   "pos": [
+    -9.51,
+    0,
+    27.14
+   ],
+   "type": "item",
+   "next": [
+    40
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -3.64,
+    13,
+    10.38
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 40,
+   "pos": [
+    -4.78,
+    0,
+    27.77
+   ],
+   "type": "golden",
+   "next": [
+    1
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "main",
+   "cam": [
+    -1.87,
+    13,
+    10.84
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null
+  },
+  {
+   "id": 41,
+   "pos": [
+    28.61,
+    0,
+    22.18
+   ],
+   "type": "item",
+   "next": [
+    42
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "market",
+   "cam": [
+    8.69,
+    13,
+    6.74
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": false
+  },
+  {
+   "id": 42,
+   "pos": [
+    32.41,
+    0,
+    18.97
+   ],
+   "type": "coinGain",
+   "next": [
+    43
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "market",
+   "cam": [
+    9.49,
+    13,
+    5.56
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": false
+  },
+  {
+   "id": 43,
+   "pos": [
+    33.18,
+    0,
+    13.98
+   ],
+   "type": "anju",
+   "next": [
+    10
+   ],
+   "zone": "B",
+   "branch": false,
+   "route": "market",
+   "cam": [
+    10.14,
+    13,
+    4.27
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": false
+  },
+  {
+   "id": 44,
+   "pos": [
+    25.98,
+    -0.03,
+    -7.6
+   ],
+   "type": "jackpot",
+   "next": [
+    45
+   ],
+   "zone": "C",
+   "branch": false,
+   "route": "secret",
+   "cam": [
+    10.56,
+    13,
+    -3.09
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": false,
+   "hidden": true
+  },
+  {
+   "id": 45,
+   "pos": [
+    22.31,
+    -0.05,
+    -14.47
+   ],
+   "type": "golden",
+   "next": [
+    17
+   ],
+   "zone": "C",
+   "branch": false,
+   "route": "secret",
+   "cam": [
+    9.23,
+    13,
+    -5.99
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": false
+  },
+  {
+   "id": 46,
+   "pos": [
+    -1.64,
+    4.24,
+    -32.16
+   ],
+   "type": "golden",
+   "next": [
+    47
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "stairs",
+   "cam": [
+    -0.56,
+    13,
+    -10.99
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": false
+  },
+  {
+   "id": 47,
+   "pos": [
+    -6.43,
+    5.64,
+    -32.58
+   ],
+   "type": "defense",
+   "next": [
+    48
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "stairs",
+   "cam": [
+    -2.13,
+    13,
+    -10.79
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": false
+  },
+  {
+   "id": 48,
+   "pos": [
+    -10.65,
+    5.76,
+    -30.12
+   ],
+   "type": "coinLoss",
+   "next": [
+    25
+   ],
+   "zone": "E",
+   "branch": false,
+   "route": "stairs",
+   "cam": [
+    -3.67,
+    13,
+    -10.37
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": false
+  },
+  {
+   "id": 49,
+   "pos": [
+    -17.7,
+    0.35,
+    -1.65
+   ],
+   "type": "coinGain",
+   "next": [
+    50
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "pond",
+   "cam": [
+    -10.95,
+    13,
+    -1.02
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": true
+  },
+  {
+   "id": 50,
+   "pos": [
+    -16.32,
+    0.35,
+    8.41
+   ],
+   "type": "golden",
+   "next": [
+    36
+   ],
+   "zone": "D",
+   "branch": false,
+   "route": "pond",
+   "cam": [
+    -9.78,
+    13,
+    5.04
+   ],
+   "gates": {},
+   "checkpoint": 0,
+   "npc": null,
+   "event": null,
+   "boat": true
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>주루마블 JURU MARBLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>" />
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+  <div id="stage">
+    <section id="scr-menu" class="screen"></section>
+    <section id="scr-lobby" class="screen"></section>
+    <section id="scr-game" class="screen"></section>
+    <section id="scr-mg" class="screen"><canvas id="mgc" width="1920" height="1080"></canvas><div id="mg-hud"></div></section>
+    <section id="scr-result" class="screen"></section>
+    <div id="overlay"></div>
+    <div id="prompt"></div>
+    <div id="modal"></div>
+    <div id="toasts"></div>
+    <div id="conn" class="hidden">⚡ 서버와 연결이 끊겼습니다. 재접속 중…</div>
+  </div>
+  <noscript>JavaScript를 켜 주세요.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

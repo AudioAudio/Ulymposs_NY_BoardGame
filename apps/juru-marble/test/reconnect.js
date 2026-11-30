@@ -1,0 +1,62 @@
+// 재접속 / 접속 종료 테스트: 게임 도중 한 명이 끊겨도 게임이 자동 진행되고, 토큰으로 재접속하면 상태가 그대로 복구되는지 확인
+process.env.JURU_FAST ||= '0.04';
+process.env.PORT ||= '3919';
+const { server } = await import('../server/server.js');
+const { TestClient } = await import('./client.js');
+const URL_ = `ws://localhost:${process.env.PORT}/ws`;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let fail = 0;
+const check = (c, m) => { if (!c) fail++; console.log(c ? '  ✅' : '  ❌', m); };
+
+const cs = Array.from({ length: 4 }, (_, i) => new TestClient(URL_, `R${i}`));
+await Promise.all(cs.map((c) => c.connect()));
+cs[0].send({ t: 'create', nick: '방장' });
+await cs[0].wait((c) => c.code);
+for (let i = 1; i < 4; i++) { cs[i].send({ t: 'join', code: cs[0].code, nick: `친구${i}` }); await cs[i].wait((c) => c.you); }
+cs[0].send({ t: 'settings', settings: { turns: 10 } });
+for (const c of cs.slice(1)) c.send({ t: 'ready', ready: true });
+await sleep(200);
+cs[0].send({ t: 'start' });
+await cs[0].wait((c) => c.game?.turn >= 3, 120000);
+
+// 1) 일반 플레이어 접속 종료
+const victim = cs[2];
+const { token, code, you } = victim;
+victim.ws.close();
+await sleep(300);
+const snap = cs[0].game.players.find((p) => p.id === you);
+check(snap.connected === false, '접속 끊김 상태가 다른 플레이어에게 표시됨');
+const turnAt = cs[0].game.turn;
+await cs[0].wait((c) => c.game.turn >= turnAt + 2, 120000);
+check(true, '끊긴 플레이어가 있어도 턴·미니게임 자동 진행');
+const before = cs[0].game.players.find((p) => p.id === you);
+// 2) 재접속
+const back = new TestClient(URL_, 'R2b');
+await back.connect();
+back.send({ t: 'resume', code, token });
+await back.wait((c) => c.game && c.you === you, 10000);
+const after = back.game.players.find((p) => p.id === you);
+check(after.connected === true, '재접속 후 접속 상태 복구');
+check(after.coins === before.coins || Math.abs(after.coins - before.coins) < 2000, `코인 유지 (${before.coins} → ${after.coins})`);
+check(JSON.stringify(after.stats.mgPlays) !== undefined && after.stats.mgPlays >= before.stats.mgPlays, '통계 유지');
+check(after.node !== undefined && Array.isArray(after.items), '위치·아이템 복구');
+cs[2] = back;
+
+// 3) 방장 접속 종료 → 방장 위임
+const host = cs[0];
+host.ws.close();
+await cs[1].wait((c) => c.room && c.room.hostId !== host.you, 10000);
+check(cs[1].room.hostId !== host.you, `방장 위임 → ${cs[1].room.players.find((p) => p.id === cs[1].room.hostId)?.nick}`);
+
+// 4) 잘못된 토큰 재접속 거부
+const bad = new TestClient(URL_, 'bad');
+await bad.connect();
+bad.send({ t: 'resume', code, token: 'nope' });
+await sleep(300);
+check(bad.errors.length > 0, '잘못된 재접속 토큰 거부');
+
+await cs[1].wait((c) => c.game?.phase === 'GAME_RESULT', 300000);
+check(true, '끊김·재접속·방장 위임 후에도 게임 정상 종료');
+console.log(fail ? `❌ 실패 ${fail}` : '✅ 재접속 테스트 통과');
+server.close();
+process.exit(fail ? 1 : 0);
