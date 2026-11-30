@@ -24,6 +24,7 @@ class App {
     this.bindNet();
     this.bindKeys();
     document.addEventListener('pointerdown', () => { audio.init(); if (!audio.bgmOn) audio.startBgm('menu'); }, { once: true });
+    await this.net.restore?.(); // 새로고침·탭 다시 열기 시 이전 자리 찾기
     await this.net.connect();
     if (window.__JURU_LOCAL__) this.ui.toast('체험판: 방을 만들면 봇 3명이 자동으로 들어옵니다!');
     if (this.net.session) this.net.send({ t: 'resume', code: this.net.session.code, token: this.net.session.token });
