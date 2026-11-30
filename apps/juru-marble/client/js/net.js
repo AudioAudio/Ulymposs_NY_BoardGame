@@ -43,6 +43,8 @@ export class Net {
       if (ev.data?.q === 'who' && this.session) this.tabs.postMessage({ a: 'mine', ask: ev.data.ask, token: this.session.token });
     };
   }
+  // 이어받을 수 있는 자리가 있을 수도 있는지 (시작 화면에서 메뉴 대신 "재접속 중" 을 보여줄지 판단)
+  hasSaved() { return !!this.session || store.list().length > 0; }
   // 시작할 때 이어받을 자리 찾기: 이 탭의 자리(새로고침) → 다른 탭이 쓰지 않는 최근 자리(탭을 닫았던 경우)
   async restore() {
     if (this.session) return this.session;

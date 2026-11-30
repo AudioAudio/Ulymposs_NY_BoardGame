@@ -24,7 +24,9 @@ class App {
     this.bindNet();
     this.bindKeys();
     document.addEventListener('pointerdown', () => { audio.init(); if (!audio.bgmOn) audio.startBgm('menu'); }, { once: true });
+    if (this.net.hasSaved?.()) this.boot(true); // 재접속할 자리가 있으면 메뉴 대신 "재접속 중" 표시
     await this.net.restore?.(); // 새로고침·탭 다시 열기 시 이전 자리 찾기
+    if (!this.net.session) this.boot(false);
     await this.net.connect();
     if (window.__JURU_LOCAL__) this.ui.toast('체험판: 방을 만들면 봇 3명이 자동으로 들어옵니다!');
     if (this.net.session) this.net.send({ t: 'resume', code: this.net.session.code, token: this.net.session.token });
@@ -41,6 +43,24 @@ class App {
     };
     requestAnimationFrame(loop);
     window.__juru = this; // 디버그용
+  }
+  // 재접속 대기 화면: 성공하면 대기실/게임 화면으로 바뀌고, 실패·시간 초과면 메뉴로
+  boot(on) {
+    let el = document.getElementById('boot');
+    clearTimeout(this.bootTimer);
+    if (on) {
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'boot'; el.className = 'wood';
+        el.textContent = '🏮 게임에 다시 연결하는 중…';
+        document.getElementById('stage').appendChild(el);
+      }
+      this.ui.show('boot');
+      this.bootTimer = setTimeout(() => this.boot(false), 8000);
+      return;
+    }
+    el?.remove();
+    if (this.ui.screen === 'boot') this.ui.show('menu');
   }
   isHost() { return !!this.room && this.room.hostId === this.you; }
   inGame() { return this.room?.phase === 'GAME'; }
@@ -61,7 +81,7 @@ class App {
     N.on('joined', (m) => { this.you = m.you; this.spectator = m.spectator; if (m.resumed) this.ui.toast('게임에 재접속했습니다!'); });
     N.on('error', (m) => {
       this.ui.toast(m.msg, true);
-      if (m.code === 'RESUME_FAIL' || m.code === 'NO_ROOM') { if (N.session && !this.room) N.clearSession(); }
+      if (m.code === 'RESUME_FAIL' || m.code === 'NO_ROOM') { if (N.session && !this.room) N.clearSession(); this.boot(false); }
     });
     N.on('kicked', () => { this.ui.toast('방에서 내보내졌습니다.', true); setTimeout(() => location.reload(), 1200); });
     N.on('close', () => document.getElementById('conn').classList.remove('hidden'));
@@ -87,6 +107,7 @@ class App {
   onRoom(m) {
     this.room = m;
     if (m.phase === 'LOBBY') {
+      this.boot(false);
       this.state = null;
       this.ui.show('lobby');
       this.ui.renderLobby(m);
@@ -99,6 +120,7 @@ class App {
   }
   onGame(g) {
     const first = !this.state;
+    document.getElementById('boot')?.remove(); clearTimeout(this.bootTimer);
     this.state = g;
     this.board.myId = this.you;
     this.board.applyState(g);
