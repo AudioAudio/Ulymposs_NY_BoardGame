@@ -1,6 +1,0 @@
-# Cloudflare 정적 파일에서 제외 (client/ 와 shared/ 만 공개)
-*
-!client/
-!client/**
-!shared/
-!shared/**
