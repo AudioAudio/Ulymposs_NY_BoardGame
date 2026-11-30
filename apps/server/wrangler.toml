@@ -1,0 +1,19 @@
+name = "ulymposs-boardgame"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+# 배포 시 클라이언트 빌드 결과물(apps/client/dist)을 같은 Worker 가 서빙한다.
+# 로컬 개발에서는 Vite 개발 서버(5173)가 클라이언트를 띄우고 /api 를 이 Worker(8787)로 프록시한다.
+[assets]
+directory = "../client/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[durable_objects.bindings]]
+name = "GAME_ROOM"
+class_name = "GameRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoom"]

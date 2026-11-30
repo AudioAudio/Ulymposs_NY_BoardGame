@@ -1,0 +1,11 @@
+{
+  "$comment": "에셋 키 → glTF 파일. url 이 null 이면 코드의 임시 도형(primitive)을 쓴다. 자세한 규칙은 docs/ASSETS.md",
+  "version": 1,
+  "assets": {
+    "board.tile.start": { "url": null },
+    "board.tile.normal": { "url": null },
+    "board.base": { "url": null },
+    "piece.default": { "url": null },
+    "dice.d6": { "url": null }
+  }
+}

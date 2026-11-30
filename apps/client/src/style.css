@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14141c; color: #f2f2f2;
+  font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+.panel { position: fixed; background: rgba(20, 20, 30, 0.82); border: 1px solid #ffffff22;
+  border-radius: 12px; padding: 12px 16px; backdrop-filter: blur(6px); }
+.center { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(360px, calc(100% - 32px));
+  display: flex; flex-direction: column; gap: 10px; }
+.center h1 { margin: 0 0 4px; font-size: 22px; }
+.top-left { top: 16px; left: 16px; min-width: 220px; }
+.top-right { top: 16px; right: 16px; width: 260px; max-height: 40vh; overflow: auto; font-size: 13px; }
+.bottom-center { bottom: 24px; left: 50%; transform: translateX(-50%); text-align: center; }
+.row { display: flex; gap: 8px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+input { padding: 8px 10px; border-radius: 8px; border: 1px solid #ffffff33; background: #0c0c12; color: inherit; font-size: 15px; flex: 1; min-width: 0; }
+button { padding: 8px 14px; border-radius: 8px; border: 0; background: #e63946; color: white; font-size: 15px; cursor: pointer; }
+button:disabled { background: #555; cursor: default; }
+button.small { padding: 2px 8px; font-size: 12px; background: #457b9d; }
+#roll { font-size: 18px; padding: 12px 28px; margin-top: 6px; }
+#players { list-style: none; padding: 0; margin: 8px 0; }
+#players li { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+#players li.turn { font-weight: 700; }
+#players li.off { opacity: 0.45; }
+.swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+#log { margin: 0; padding-left: 18px; }
+.error { color: #ff8a8a; min-height: 1em; margin: 0; font-size: 13px; }
+#conn { position: fixed; top: 0; left: 0; right: 0; background: #b00020; text-align: center; padding: 6px; }
+@media (max-width: 640px) { .top-right { display: none; } }

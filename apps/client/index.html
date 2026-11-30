@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ulymposs 보드게임</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <section id="lobby" class="panel center">
+      <h1>Ulymposs 보드게임</h1>
+      <label>닉네임 <input id="name" maxlength="16" placeholder="스트리머 이름" /></label>
+      <div class="row">
+        <button id="create">새 방 만들기</button>
+      </div>
+      <div class="row">
+        <input id="room" maxlength="8" placeholder="방 코드" />
+        <button id="join">참가</button>
+      </div>
+      <p id="lobby-error" class="error"></p>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div class="panel top-left">
+        <div>방 코드 <strong id="room-code"></strong> <button id="copy-link" class="small">링크 복사</button></div>
+        <div>라운드 <strong id="round">1</strong> · <span id="phase"></span></div>
+        <ul id="players"></ul>
+        <button id="start" class="hidden">게임 시작</button>
+      </div>
+      <div class="panel bottom-center">
+        <div id="turn"></div>
+        <button id="roll" disabled>주사위 굴리기</button>
+      </div>
+      <div class="panel top-right">
+        <ol id="log"></ol>
+      </div>
+      <div id="conn" class="hidden">연결이 끊겼습니다. 다시 연결하는 중…</div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
