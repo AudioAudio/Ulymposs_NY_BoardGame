@@ -270,3 +270,9 @@ body.big-text .name-tag { font-size: calc(26px * var(--ui)); }
 .touchpad.dpad button { position: absolute; width: 90px; height: 90px; border-radius: 22px; font-size: 44px; border: 4px solid var(--wood-dd); background: rgba(255,241,214,.85); color: var(--wood-dd); touch-action: none; }
 .touchpad.act { right: 70px; bottom: 70px; }
 .touchpad.act button { width: 240px; height: 240px; border-radius: 50%; font-size: 52px; border: 6px solid #B5524D; background: rgba(235,119,113,.9); color: #fff; touch-action: none; }
+
+/* 미니게임 점수판: 연결 끊긴 플레이어 */
+.mg-score .sc.off { filter: grayscale(.7); opacity: .75; }
+.mg-score .sc.off .nm::after { content: ' ⚡'; }
+/* 재접속 대기 (새로고침·탭 다시 열기) */
+#boot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 24px 48px; font-size: 40px; z-index: 55; }

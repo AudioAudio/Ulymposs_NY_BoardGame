@@ -117,6 +117,10 @@ export class MinigameScreen {
   }
 
   // ---------- HUD ----------
+  // 점수판에 연결 끊김 표시 (보드 화면 플레이어 카드와 같은 ⚡ + 흑백)
+  markConnections(g) {
+    for (const p of g.players) this.hud.querySelector(`.sc[data-pid="${p.id}"]`)?.classList.toggle('off', !p.connected);
+  }
   renderHud(g) {
     const info = g.mg;
     const id = info?.id;
@@ -139,9 +143,10 @@ export class MinigameScreen {
     }
     this.readyPrompt = null;
     const scores = this.scores(id, g);
-    html = `<div class="mg-top"><div class="mg-timer wood" id="mg-timer"></div><div class="mg-score">${g.players.map((p) => `<div class="sc ${p.id === this.me() ? 'me' : ''}">${portrait(p.char)}<span>${esc(p.nick)}</span><b style="color:#B57A00" data-sc="${p.id}">${scores[p.id] ?? ''}</b></div>`).join('')}</div><div class="wood" style="font-size:34px;padding:16px 24px">${MG_ICON[id]} ${CONFIG.minigames[id].name}</div></div>
+    html = `<div class="mg-top"><div class="mg-timer wood" id="mg-timer"></div><div class="mg-score">${g.players.map((p) => `<div class="sc ${p.id === this.me() ? 'me' : ''}" data-pid="${p.id}">${portrait(p.char)}<span class="nm">${esc(p.nick)}</span><b style="color:#B57A00" data-sc="${p.id}">${scores[p.id] ?? ''}</b></div>`).join('')}</div><div class="wood" style="font-size:34px;padding:16px 24px">${MG_ICON[id]} ${CONFIG.minigames[id].name}</div></div>
       <div id="mg-count"></div>`;
     const touch = window.matchMedia?.('(pointer: coarse)').matches;
+    queueMicrotask(() => this.markConnections(g));
     if (touch && stage === 'play' && !this.app.spectator) {
       if (['top', 'land', 'kite'].includes(id)) html += `<div class="touchpad dpad"><button data-k="ArrowUp" style="left:90px;top:0">▲</button><button data-k="ArrowLeft" style="left:0;top:90px">◀</button><button data-k="ArrowRight" style="left:180px;top:90px">▶</button><button data-k="ArrowDown" style="left:90px;top:180px">▼</button></div>`;
       if (['jegi', 'yut'].includes(id)) html += `<div class="touchpad act"><button data-act="1">${id === 'jegi' ? '차기!' : '던지기!'}</button></div>`;
