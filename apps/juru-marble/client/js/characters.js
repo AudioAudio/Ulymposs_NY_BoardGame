@@ -1,0 +1,179 @@
+// SD 동물 캐릭터 (한복) — 도형 조립식. 각 캐릭터는 Character 인터페이스(root, setAnim, update)를 따르므로
+// 외부 GLB/GLTF 모델로 교체할 때는 같은 인터페이스를 구현하는 클래스를 만들어 createCharacter 에서 반환하면 됩니다.
+import { Node, hex } from './engine.js';
+import { CHARACTERS } from '/shared/defs.js';
+
+const SPECIES = {
+  cat: { ears: 'cat', fur: '#F7A8C4', inner: '#FFE0EC', muzzle: '#FFF3F7' },
+  dog: { ears: 'dog', fur: '#F3DDB8', inner: '#C89A6A', muzzle: '#FFF6E6' },
+  rabbit: { ears: 'rabbit', fur: '#FFFFFF', inner: '#FFC9DA', muzzle: '#FFFFFF' },
+  bear: { ears: 'bear', fur: '#B9875A', inner: '#8A5E3B', muzzle: '#E9CFA9' },
+  hamster: { ears: 'hamster', fur: '#F4C98F', inner: '#FFB8B8', muzzle: '#FFF5E6' },
+};
+
+export const NPCS = {
+  innkeeper: { name: '주막 주모', fur: '#C9C4BD', ears: 'bear', inner: '#8B8580', muzzle: '#F2EEE8', hanbok: '#FFF1D6', skirt: '#EB7771', apron: true },
+  merchant: { name: '저잣거리 상인', fur: '#F09A4A', ears: 'cat', inner: '#FFF1D6', muzzle: '#FFF6EA', hanbok: '#ACCF8C', skirt: '#C49365', hat: 'gat' },
+  dokkaebi: { name: '도깨비', fur: '#6EA8E8', ears: 'none', muzzle: '#9CC6F2', hanbok: '#F4CD62', skirt: '#E5484D', horn: true, club: true, scale: 1.15 },
+  sansin: { name: '산신령', fur: '#FFE4C8', ears: 'none', muzzle: '#FFE4C8', hanbok: '#FFFFFF', skirt: '#DDE7F0', beard: true, staff: true, hat: 'topknot', scale: 1.2 },
+};
+
+export function buildCreature(E, spec) {
+  const root = new Node();
+  const body = new Node();
+  root.add(body);
+  const P = {};
+  const add = (parent, n, pos, scale, rot) => { if (pos) n.pos = pos; if (scale) n.scale = n.scale.map((v, i) => v * scale[i]); if (rot) n.rot = rot; parent.add(n); return n; };
+
+  // 다리/발
+  P.footL = add(body, E.sphere(0.5, spec.fur), [-0.16, 0.08, 0.05], [0.26, 0.18, 0.32]);
+  P.footR = add(body, E.sphere(0.5, spec.fur), [0.16, 0.08, 0.05], [0.26, 0.18, 0.32]);
+  // 치마/바지 (한복 하의)
+  add(body, E.cyl(0.3, 0.52, 0.62, spec.skirt), [0, 0.42, 0]);
+  // 저고리
+  add(body, E.sphere(0.5, spec.hanbok), [0, 0.8, 0], [0.85, 0.62, 0.75]);
+  add(body, E.box(0.1, 0.2, 0.05, spec.accent || '#EB7771'), [0.08, 0.78, 0.27], null, [0, 0, -0.3]); // 고름
+  add(body, E.box(0.06, 0.16, 0.05, spec.accent || '#EB7771'), [0.03, 0.72, 0.27], null, [0, 0, 0.25]);
+  if (spec.apron) add(body, E.box(0.42, 0.42, 0.04, '#FFFFFF'), [0, 0.5, 0.42], null, [-0.25, 0, 0]);
+  // 팔 (피벗)
+  P.armL = add(body, new Node(), [-0.36, 0.9, 0]);
+  P.armR = add(body, new Node(), [0.36, 0.9, 0]);
+  for (const [arm, s] of [[P.armL, -1], [P.armR, 1]]) {
+    add(arm, E.sphere(0.12, spec.hanbok), [0.06 * s, -0.16, 0], [1, 1.5, 1]);
+    add(arm, E.sphere(0.09, spec.fur), [0.08 * s, -0.34, 0]);
+  }
+  if (spec.club) add(P.armR, E.cyl(0.12, 0.06, 0.7, '#8B5A2B'), [0.12, -0.55, 0.15], null, [0.5, 0, 0]);
+  if (spec.staff) add(P.armR, E.cyl(0.04, 0.04, 1.7, '#8B5A2B'), [0.1, -0.35, 0.05]);
+  // 머리
+  P.head = add(body, new Node(), [0, 1.3, 0]);
+  const H = P.head;
+  P.headMesh = add(H, E.sphere(0.5, spec.fur), [0, 0, 0], [1.08, 0.96, 1]);
+  add(H, E.sphere(0.2, spec.muzzle), [0, -0.12, 0.36], [1.3, 0.85, 0.8]);
+  for (const s of [-1, 1]) {
+    add(H, E.sphere(0.075, '#2B2230'), [0.18 * s, 0.04, 0.44], [1, 1.25, 0.7]);
+    add(H, E.sphere(0.025, '#FFFFFF'), [0.17 * s + 0.02, 0.08, 0.5]);
+    add(H, E.sphere(0.075, '#FF9AA8', { alpha: 0.55 }), [0.3 * s, -0.12, 0.38], [1.2, 0.7, 0.5]);
+  }
+  add(H, E.sphere(0.045, '#5A3A3A'), [0, -0.06, 0.53]);
+  P.mouth = add(H, E.sphere(0.04, '#7A3A3A'), [0, -0.19, 0.48], [1.4, 0.5, 0.5]);
+  const ear = (pos, scale, rot, col) => add(H, E.sphere(0.5, col), pos, scale, rot);
+  switch (spec.ears) {
+    case 'cat':
+      for (const s of [-1, 1]) {
+        add(H, E.cyl(0, 0.17, 0.36, spec.fur, null, 4), [0.27 * s, 0.46, 0], null, [0, Math.PI / 4, -0.35 * s]);
+        add(H, E.cyl(0, 0.1, 0.24, spec.inner, null, 4), [0.26 * s, 0.45, 0.06], null, [0, Math.PI / 4, -0.35 * s]);
+      }
+      break;
+    case 'dog': for (const s of [-1, 1]) ear([0.5 * s, 0.0, -0.02], [0.26, 0.55, 0.16], [0, 0, 0.35 * s], spec.inner); break;
+    case 'rabbit':
+      for (const s of [-1, 1]) {
+        ear([0.17 * s, 0.75, -0.02], [0.26, 0.85, 0.16], [0, 0, -0.12 * s], spec.fur);
+        ear([0.17 * s, 0.73, 0.05], [0.13, 0.62, 0.08], [0, 0, -0.12 * s], spec.inner);
+      }
+      break;
+    case 'bear': for (const s of [-1, 1]) { ear([0.34 * s, 0.4, 0], [0.3, 0.3, 0.2], null, spec.fur); ear([0.34 * s, 0.4, 0.06], [0.16, 0.16, 0.1], null, spec.inner); } break;
+    case 'hamster':
+      for (const s of [-1, 1]) { ear([0.3 * s, 0.4, 0], [0.22, 0.22, 0.12], null, spec.inner); add(H, E.sphere(0.2, spec.muzzle), [0.33 * s, -0.12, 0.2]); }
+      break;
+    default: break;
+  }
+  if (spec.horn) add(H, E.cyl(0, 0.12, 0.36, '#F4CD62'), [0, 0.58, 0]);
+  if (spec.beard) add(H, E.cyl(0.22, 0.02, 0.6, '#FFFFFF'), [0, -0.45, 0.32], null, [0.2, 0, 0]);
+  if (spec.hat === 'gat') {
+    add(H, E.cyl(0.62, 0.62, 0.03, '#2B2230'), [0, 0.38, 0]);
+    add(H, E.cyl(0.2, 0.24, 0.34, '#2B2230'), [0, 0.55, 0]);
+  }
+  if (spec.hat === 'topknot') add(H, E.sphere(0.13, '#DDDDDD'), [0, 0.5, -0.05]);
+  // 그림자
+  P.shadow = add(root, E.cyl(0.5, 0.5, 0.01, '#000000', { alpha: 0.22 }), [0, 0.03, 0]);
+  const sc = spec.scale || 1;
+  body.scale = [sc, sc, sc];
+  P.body = body;
+  return { root, P };
+}
+
+export class Character {
+  constructor(E, charId, opts = {}) {
+    const def = CHARACTERS[charId] || CHARACTERS.cat;
+    const sp = SPECIES[charId] || SPECIES.cat;
+    const spec = { ...sp, hanbok: def.hanbok, skirt: def.skirt, accent: def.accent, ...opts };
+    const { root, P } = buildCreature(E, spec);
+    this.E = E; this.root = root; this.P = P; this.charId = charId;
+    this.anim = 'idle'; this.animT = 0; this.animDur = 0; this.walking = false; this.phase = Math.random() * 6;
+    this.tears = [];
+    this.crown = null;
+    if (def.modelUrl) loadExternalModel(def.modelUrl, this); // 외부 모델 연결부
+  }
+  setAnim(name, dur = 1.5) { this.anim = name; this.animT = 0; this.animDur = dur; }
+  setCrown(on) {
+    if (on && !this.crown) {
+      const c = new Node();
+      c.add(Object.assign(this.E.cyl(0.32, 0.28, 0.22, '#F4CD62', { emis: [0.2, 0.15, 0] }), { pos: [0, 0, 0] }));
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        c.add(Object.assign(this.E.cyl(0, 0.08, 0.22, '#F4CD62', { emis: [0.2, 0.15, 0] }, 6), { pos: [Math.cos(a) * 0.27, 0.2, Math.sin(a) * 0.27] }));
+        c.add(Object.assign(this.E.sphere(0.05, '#E5484D'), { pos: [Math.cos(a) * 0.3, 0.02, Math.sin(a) * 0.3] }));
+      }
+      c.pos = [0, 0.55, 0];
+      this.P.head.add(c);
+      this.crown = c;
+    } else if (!on && this.crown) { this.P.head.remove(this.crown); this.crown = null; }
+  }
+  update(dt, t) {
+    const P = this.P;
+    this.animT += dt;
+    if (this.animDur && this.animT > this.animDur && this.anim !== 'sit') this.anim = 'idle';
+    const a = this.anim, k = this.animT;
+    // 기본값
+    let by = 0, bry = 0, brx = 0, brz = 0, hx = 0, hz = 0, al = 0.15, ar = -0.15, alx = 0, arx = 0, sq = 1;
+    const ph = t * 2 + this.phase;
+    by = Math.abs(Math.sin(ph)) * 0.03;
+    sq = 1 + Math.sin(ph * 2) * 0.015;
+    if (this.walking) {
+      const w = t * 14;
+      by = Math.abs(Math.sin(w)) * 0.28;
+      alx = Math.sin(w) * 0.8; arx = -alx;
+      sq = 1 - Math.abs(Math.cos(w)) * 0.06;
+    }
+    switch (a) {
+      case 'dice': by = Math.max(0, Math.sin(Math.min(k, 0.6) * Math.PI / 0.6)) * 0.8; al = 2.6; ar = -2.6; break;
+      case 'jump': case 'coin': by = Math.max(0, Math.sin(k * Math.PI * 2.2)) * 0.6; al = 2.2; ar = -2.2; break;
+      case 'joy': case 'win':
+        by = Math.abs(Math.sin(k * 7)) * 0.6; al = 2.6 + Math.sin(k * 14) * 0.3; ar = -al; bry = a === 'win' ? 0 : Math.sin(k * 3) * 0.5; break;
+      case 'sad': case 'lose': case 'coinLoss': hx = 0.45; al = 0.05; ar = -0.05; by = 0; sq = 0.95; break;
+      case 'cry':
+        hx = 0.4; al = 0.6; ar = -0.6; alx = -1.2; arx = -1.2; by = Math.abs(Math.sin(k * 10)) * 0.04;
+        if (Math.random() < dt * 8) this.spawnTear();
+        break;
+      case 'angry': hz = Math.sin(k * 30) * 0.12; brz = Math.sin(k * 25) * 0.05; al = 0.9; ar = -0.9; alx = -0.6; arx = -0.6; break;
+      case 'panic': brz = Math.sin(k * 22) * 0.18; al = 2 + Math.sin(k * 20); ar = -2 - Math.sin(k * 20 + 1); by = Math.abs(Math.sin(k * 12)) * 0.3; break;
+      case 'fall': brx = Math.min(1.4, k * 5) * (k < 1 ? 1 : Math.max(0, 1 - (k - 1) * 2)); break;
+      case 'sit': by = -0.25; alx = -0.6; arx = -0.6; al = 0.3; ar = -0.3; break;
+      default: break;
+    }
+    P.body.pos[1] = by;
+    P.body.rot = [brx, bry, brz];
+    const s = P.body.scale[0];
+    P.body.scale[1] = s * sq;
+    P.head.rot = [hx, 0, hz];
+    P.armL.rot = [alx, 0, -al]; P.armR.rot = [arx, 0, -ar];
+    P.headMesh.mesh.emis = a === 'angry' ? [0.25 * (0.5 + 0.5 * Math.sin(k * 20)), 0, 0] : [0, 0, 0];
+    for (const tr of this.tears) { tr.v -= 9 * dt; tr.n.pos[1] += tr.v * dt; tr.n.pos[0] += tr.vx * dt; tr.life -= dt; }
+    this.tears = this.tears.filter((tr) => { if (tr.life <= 0) { this.P.head.remove(tr.n); return false; } return true; });
+  }
+  spawnTear() {
+    const s = Math.random() < 0.5 ? -1 : 1;
+    const n = this.E.sphere(0.05, '#7CC8EE');
+    n.pos = [0.2 * s, -0.02, 0.45];
+    this.P.head.add(n);
+    this.tears.push({ n, v: 1.2, vx: 0.8 * s, life: 0.5 });
+  }
+}
+
+// 외부 3D 모델(GLB/GLTF) 교체 지점 — 현재 버전은 로더 미포함 (README 참고)
+export function loadExternalModel(url, ch) {
+  console.warn('[주루마블] 외부 모델 로더는 아직 연결되지 않았습니다:', url, '→ 기본 도형 캐릭터를 사용합니다.', ch.charId);
+}
+
+export function portraitColors(charId) { const d = CHARACTERS[charId] || CHARACTERS.cat; const s = SPECIES[charId] || SPECIES.cat; return { ...d, ...s }; }
+export { hex };

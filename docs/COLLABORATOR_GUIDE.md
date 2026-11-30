@@ -1,0 +1,158 @@
+# 공동 작업자 가이드 (Claude 전달용)
+
+> 이 문서는 **공동 작업자의 Claude(또는 사람)** 가 이 저장소에서 바로 작업을 시작할 수 있도록 정리한 핸드오프 문서입니다.
+> 작업 전에 이 문서 전체를 읽고, 아래 규칙을 그대로 따라 주세요.
+
+---
+
+## 1. 프로젝트 한 줄 요약
+
+**SOOP 스트리머들이 술방에서 함께 하는 온라인 3D 파티 보드게임.**
+코드명 **주루마블(JURU MARBLE)** — 한옥 마을 보드판을 돌며 턴마다 전원이 한국 전통놀이 미니게임을 하고, 코인으로 순위를 가립니다.
+
+### 목표
+| 영역 | 목표 |
+|---|---|
+| 플레이 | 4~5인 온라인, 방 코드로 입장, 관전자/봇 지원, 방송(OBS) 친화 UI |
+| 미니게임 | 한국 전통놀이 **약 10종** (현재 8종: 윷·투호·팽이·제기·알까기·구슬·땅따먹기·연날리기). **동점까지 정확한 순위**를 서버가 판정 |
+| 서버 | 서버 권한 방식(주사위·이동·코인·점수·순위는 전부 서버가 결정). 최종 목표는 **Cloudflare Workers + Durable Objects** 멀티플레이 |
+| SOOP 연동 | (나중) SOOP 후원·로그인 연동 → 후원이 게임 이벤트로 반영 |
+| 아트 | Blender 로 만든 3D 에셋(glTF/GLB)으로 현재 임시 도형을 교체 |
+
+---
+
+## 2. 저장소 / 브랜치 / PR 규칙
+
+- 저장소: `https://github.com/AudioAudio/Ulymposs_NY_BoardGame`
+- 기본 브랜치: **`main`** (직접 push 금지)
+- 리뷰어/관리자: **`AudioAudio` (오디오)** — 모든 PR 은 오디오의 리뷰 후 머지됩니다.
+
+### 시작하기
+```bash
+git clone https://github.com/AudioAudio/Ulymposs_NY_BoardGame.git
+cd Ulymposs_NY_BoardGame
+git checkout main && git pull
+git checkout -b <브랜치 이름>
+```
+
+### 브랜치 이름
+`<종류>/<짧은-설명>` (영어 소문자, 하이픈)
+
+| 종류 | 용도 | 예 |
+|---|---|---|
+| `feat/` | 기능 추가 | `feat/minigame-ssireum` |
+| `fix/` | 버그 수정 | `fix/reconnect-token` |
+| `art/` | 에셋 추가·교체 | `art/hanok-houses-v1` |
+| `docs/` | 문서 | `docs/rules-update` |
+| `chore/` | 설정·도구·리팩터링 | `chore/ci-tests` |
+
+### PR 흐름
+1. 작업 브랜치에서 작게 나눠 커밋 (커밋 메시지는 한국어/영어 모두 OK, 무엇을 왜 바꿨는지 한 줄 요약).
+2. push 전에 **해당 앱의 테스트를 실행**하고 통과 확인 (아래 4장).
+3. `main` 을 대상으로 PR 생성. 본문에 다음을 적습니다:
+   - 무엇을 바꿨는지 / 왜
+   - 어떻게 확인했는지 (실행한 테스트, 스크린샷)
+   - 다른 영역(서버·아트 등)에 영향이 있으면 명시
+4. 리뷰어로 `AudioAudio` 지정. 리뷰 의견은 같은 브랜치에 커밋을 추가해서 반영합니다.
+5. **머지는 오디오가 합니다.** 스스로 머지하거나 `main` 에 force-push 하지 마세요.
+
+### 하지 말 것
+- `main` 직접 push, 남의 브랜치 force-push / 히스토리 재작성
+- `node_modules/`, 빌드 결과물(`dist/`), `.wrangler/`, `.dev.vars`, API 키·토큰 등 **비밀 정보 커밋**
+- 오디오의 승인 없이 Cloudflare 등 **실제 서비스에 배포**
+- 테스트를 끄거나 건너뛰어서 통과시키기
+
+---
+
+## 3. 프로젝트 구조
+
+```
+Ulymposs_NY_BoardGame/
+├─ apps/
+│  └─ juru-marble/        ★ 메인 클라이언트 + 현재 동작하는 Node 서버 (이 게임의 기반)
+│     ├─ client/          브라우저 클라이언트 (순수 JS + 자체 WebGL 엔진, 빌드 없음)
+│     │  └─ js/           engine·world·characters·board·ui·minigames·audio·net·main
+│     ├─ server/          Node HTTP + WebSocket 서버, 방(room.js), 게임 상태머신(game.js)
+│     │  └─ minigames/    미니게임 서버 로직 (물리·판정·순위·봇) — 1파일 = 1게임
+│     ├─ shared/          config.js(밸런스 수치), defs.js(칸·캐릭터·미니게임 정의), board-data.json(맵)
+│     ├─ tools/           보드 생성기, 단일 HTML 빌더
+│     └─ test/            풀게임/재접속 자동 테스트
+├─ docs/
+│  └─ COLLABORATOR_GUIDE.md   (이 문서)
+└─ CLAUDE.md              Claude 가 자동으로 읽는 요약
+```
+
+자세한 게임 규칙·폴더 설명은 [`apps/juru-marble/README.md`](../apps/juru-marble/README.md) 를 보세요.
+
+### 진행 중인 다른 작업 (PR #1, 아직 머지 전)
+PR #1(`feat/m1-multiplayer-board`)은 **Cloudflare Workers + Durable Objects 서버 프로토타입**입니다. 머지되면 아래가 추가됩니다:
+- `apps/server/` — Worker + Durable Object `GameRoom` (방 1개 = DO 1개, 서버 권한 주사위/턴, 재접속 토큰)
+- `apps/client/` — Vite + TypeScript + Three.js 프로토타입 클라이언트 (보드 이동만 있는 시험용)
+- `packages/shared/` — TypeScript 규칙/프로토콜, 루트 `package.json` 은 npm workspaces
+- `docs/PLAN.md`(마일스톤), `docs/ASSETS.md`(아트 에셋 규칙)
+
+**방향:** 클라이언트의 기준은 `apps/juru-marble` 입니다. PR #1 의 `apps/client` 는 시험용이며, 앞으로 juru-marble 클라이언트를 Cloudflare 서버에 접속하도록 연결할 예정입니다. 두 서버 중 무엇을 최종으로 쓸지·어떻게 합칠지는 오디오가 정합니다 — 임의로 지우거나 합치지 말고 PR 에서 제안하세요.
+
+---
+
+## 4. 로컬 실행 / 테스트
+
+### juru-marble (메인)
+준비물: **Node.js 20+**, Chrome/Edge. 설치할 패키지 없음.
+```bash
+cd apps/juru-marble
+npm start                 # http://localhost:3000  (PORT=8080 npm start 로 포트 변경)
+npm test                  # 4인·5인 풀게임 자동 테스트
+npm run test:reconnect    # 끊김·재접속·방장 위임 테스트
+npm run build:standalone  # 서버를 브라우저 안에서 돌리는 단일 HTML 체험판 → dist/ (커밋하지 않음)
+```
+혼자 테스트: 방 만들기 → 대기실에서 **🤖 봇 추가** → 시작.
+
+### PR #1 머지 후 (Cloudflare 서버)
+```bash
+npm install               # 저장소 루트에서
+npm run dev               # wrangler dev(8787) + vite(5173)
+npm test                  # vitest
+npm run smoke             # 봇 스모크 테스트
+```
+
+---
+
+## 5. 코드 규칙
+
+- **서버 권한 원칙**: 주사위·이동·코인·점수·순위는 서버(`server/`)가 결정하고, 클라이언트는 입력 전송과 연출만 합니다. 클라이언트에서 결과를 계산해 서버에 보내는 구조를 만들지 마세요.
+- **밸런스 수치는 `shared/config.js` 한 곳에**. 코드에 숫자를 하드코딩하지 않습니다.
+- **맵은 `shared/board-data.json`** (노드 그래프). 마을 장식은 노드 좌표 기준 자동 배치됩니다.
+- **미니게임 추가** = `server/minigames/<이름>.js`(서버 판정 + 봇) + `server/minigames/index.js` 등록 + `shared/defs.js` 설명 + `client/js/minigames.js` 화면. 동점은 보조 점수 → 서버 추첨 순으로 정확한 순위를 내야 합니다. 새 미니게임도 `npm test` 의 풀게임에 자동 포함되는지 확인하세요.
+- **네트워크 경계**: 클라이언트는 `client/js/net.js`(`Net` 클래스: `on`/`send`/`connect`) 하나로만 서버와 통신합니다. `net-local.js` 는 같은 인터페이스로 서버를 브라우저 안에서 돌립니다. Cloudflare 연결도 이 인터페이스를 유지한 채 접속 주소·프로토콜만 바꾸는 방향으로 합니다.
+- 서버의 `RoomManager.onConnection(conn)` 은 `conn.send(str)`, `conn.close()`, `conn.on('message'|'close')` 만 쓰므로 Durable Object 의 WebSocket 으로 감싸기 쉽습니다.
+- 모듈은 ES Modules(`import`/`export`), 외부 라이브러리 추가는 PR 에서 이유를 설명하고 오디오 승인을 받습니다.
+- UI 텍스트·주석은 한국어.
+- 방송 노출 주의: 방 코드·개인 정보가 화면에 그대로 나오지 않게 (설정의 "방 코드 숨기기" 유지).
+
+---
+
+## 6. 역할 분담 (누가 어디를 맡는가)
+
+| 영역 | 담당 | 비고 |
+|---|---|---|
+| 기획·우선순위·최종 결정·머지 | **오디오 (AudioAudio)** | 모든 PR 리뷰 |
+| 아트 / 3D 에셋 (Blender, glTF/GLB) | **별도 아트 디렉터 (사람/AI)** | 에셋 제작·스타일 결정은 아트 쪽 몫. 개발 쪽은 받아서 적용·검수만 합니다 |
+| 개발 통합 (클라이언트·서버·멀티플레이·미니게임·SOOP 연동) | **개발 쪽 (이 저장소의 Claude 작업자들)** | 에셋 로더 연결, 성능, 테스트 |
+
+- 아트 담당이 아니면 에셋의 모양·색·스타일을 임의로 바꾸지 마세요. 필요한 에셋은 PR/이슈로 요청합니다.
+- 에셋 파일은 `art/` 브랜치로 올리고, 규칙(파일명, 머티리얼 이름 등)은 PR #1 머지 후 `docs/ASSETS.md` 를 따릅니다.
+- 캐릭터 교체 지점: `shared/defs.js` 의 `CHARACTERS[].modelUrl`, `client/js/characters.js` 의 `Character` 인터페이스(`root`, `setAnim(name)`, `update(dt)`).
+
+---
+
+## 7. 로드맵 (대략)
+
+1. ✅ 메인 클라이언트(juru-marble) 저장소 반영 — Node 서버로 완전 동작
+2. ⏳ PR #1: Cloudflare Workers + Durable Objects 서버 프로토타입
+3. ⏭ juru-marble 클라이언트 → Cloudflare 서버 멀티플레이 접속 (게임 로직을 DO 로 이식)
+4. ⏭ 미니게임 10종으로 확장, 3D 미니게임 무대
+5. ⏭ SOOP 후원·로그인 연동
+6. ⏭ 아트 에셋(GLB) 적용
+
+작업을 시작하기 전에 오디오에게 어느 항목을 맡을지 확인하고, 하나의 PR 에는 하나의 목적만 담아 주세요.
