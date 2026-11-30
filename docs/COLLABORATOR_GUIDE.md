@@ -22,7 +22,7 @@
 | 미니게임 | 한국 전통놀이 **약 10종** (현재 8종: 윷·투호·팽이·제기·알까기·구슬·땅따먹기·연날리기). **동점까지 정확한 순위**를 서버가 판정 |
 | 서버 | 서버 권한 방식(주사위·이동·코인·점수·순위는 전부 서버가 결정). **최종 서버는 Cloudflare Workers + Durable Objects** — 게임 로직이 이미 그 위에서 돌고 배포됨 (juru-marble 의 Node 서버는 로컬 테스트용 임시 서버, 유지 여부 미정) |
 | SOOP 연동 | (나중) SOOP 후원·로그인 연동 → 후원이 게임 이벤트로 반영. **작업 전 [`docs/SOOP_Developers_Guide.md`](SOOP_Developers_Guide.md) 필독** |
-| 아트 | Blender 로 만든 3D 에셋(glTF/GLB)으로 현재 임시 도형을 교체 |
+| 아트 | Blender 로 만든 3D 에셋(glTF/GLB)으로 현재 임시 도형을 교체. **메인 아트 컨셉: [`docs/art/main-concept/`](art/main-concept/README.md)** — 모든 아트 작업의 중심 기준 |
 
 ---
 
@@ -154,6 +154,7 @@ npm run test:cf           # wrangler dev 대상 풀게임 + 재접속 테스트
 
 - 디렉팅(비주얼·연출·분위기)에 관한 판단은 아트 디렉터에게, 기획·기술에 관한 판단은 오디오에게 확인합니다. 둘에 걸치는 문제는 두 사람 모두에게 알립니다.
 - 개발 쪽은 에셋의 모양·색·스타일이나 연출 방향을 임의로 바꾸지 마세요. 필요한 에셋·연출은 아트 디렉터에게 요청합니다. 간단한 충돌에서는 아트 쪽 변경이 우선입니다 (2장).
+- **메인 아트 컨셉:** [`docs/art/main-concept/README.md`](art/main-concept/README.md) 의 두 이미지(타이틀·로비 화면)가 게임 전체의 비주얼 기준입니다 — 눈 내린 한옥 마을, 한복 입은 클레이/봉제인형 질감의 동물 친구들, 파스텔 조각보·원목·한지 크림 팔레트, 둥근 UI. 모든 에셋·UI·연출은 이 컨셉을 중심에 두고 만들고, 개발 쪽도 임시 도형·UI 색을 고를 때 이 팔레트를 따릅니다.
 - 에셋 파일도 `main` 에 `art:` 커밋으로 올립니다. (파일명·머티리얼 이름 규칙은 아트 디렉터와 정해서 문서로 추가 예정)
 - 캐릭터 교체 지점: `shared/defs.js` 의 `CHARACTERS[].modelUrl`, `client/js/characters.js` 의 `Character` 인터페이스(`root`, `setAnim(name)`, `update(dt)`).
 
