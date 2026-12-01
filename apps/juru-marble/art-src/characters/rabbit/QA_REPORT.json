@@ -1,0 +1,277 @@
+{
+  "result": "qualified",
+  "source_task": {
+    "create_time": "2026-12-01T05:09:39.52Z",
+    "deadline_time": "2026-12-01T05:39:39.52Z",
+    "model_family": "hd",
+    "model_ids": [
+      "01a23003-b0ef-73e4-b982-7ad54fe84056"
+    ],
+    "model_version": "v3.1-20260211",
+    "progress": 100,
+    "status": "success",
+    "task_id": "01a23002-3014-7745-96d3-ba011a371279",
+    "task_type": "multiview_to_model"
+  },
+  "studio_credits_charged": null,
+  "credit_note": "One approved job submitted. MCP did not return realized charges.",
+  "files_reimported_in": "Blender 4.3.2",
+  "file_checks": {
+    "glb": {
+      "meshes": {
+        "Rabbit_Character": {
+          "triangles": 6208,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_min": [
+            -0.3293914794921875,
+            -0.2636132538318634,
+            0.0999799370765686
+          ],
+          "bounds_max": [
+            0.2724456787109375,
+            0.2666494846343994,
+            1.0
+          ],
+          "uv_layers": 1
+        },
+        "Rabbit_Base": {
+          "triangles": 1740,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_min": [
+            -0.2862701416015625,
+            -0.284088134765625,
+            0.0
+          ],
+          "bounds_max": [
+            0.2862701416015625,
+            0.284088134765625,
+            0.10000263899564743
+          ],
+          "uv_layers": 1
+        }
+      },
+      "triangles": 7948,
+      "mesh_split_pass": true,
+      "triangle_limit_pass": true,
+      "base_pivot_pass": true,
+      "no_rig_or_animation_pass": true,
+      "imported_images": {
+        "Rabbit_BaseColor": [
+          1024,
+          1024
+        ],
+        "Rabbit_Normal": [
+          1024,
+          1024
+        ],
+        "Rabbit_OcclusionRoughnessMetallic": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "fbx": {
+      "meshes": {
+        "Rabbit_Base": {
+          "triangles": 1740,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_min": [
+            -0.2862701416015625,
+            -0.284088134765625,
+            -1.8483202524066655e-08
+          ],
+          "bounds_max": [
+            0.2862701416015625,
+            0.284088134765625,
+            0.10000266134738922
+          ],
+          "uv_layers": 1
+        },
+        "Rabbit_Character": {
+          "triangles": 6208,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_min": [
+            -0.3293914794921875,
+            -0.263613224029541,
+            0.09997992217540741
+          ],
+          "bounds_max": [
+            0.2724456787109375,
+            0.2666495144367218,
+            1.0
+          ],
+          "uv_layers": 1
+        }
+      },
+      "triangles": 7948,
+      "mesh_split_pass": true,
+      "triangle_limit_pass": true,
+      "base_pivot_pass": true,
+      "no_rig_or_animation_pass": true,
+      "imported_images": {
+        "Color_01a23002-3014-7745-96d3-ba011a371279": [
+          1024,
+          1024
+        ],
+        "NormalGL_01a23002-3014-7745-96d3-ba011a371279": [
+          1024,
+          1024
+        ]
+      }
+    }
+  },
+  "png_checks": {
+    "Rabbit_BaseColor.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "status": "pass"
+    },
+    "Rabbit_Normal.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "status": "pass"
+    },
+    "Rabbit_OcclusionRoughnessMetallic.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "status": "pass"
+    }
+  },
+  "preview_checks": {
+    "Front": {
+      "size": [
+        600,
+        720
+      ],
+      "status": "visually_reviewed"
+    },
+    "Left": {
+      "size": [
+        600,
+        720
+      ],
+      "status": "visually_reviewed"
+    },
+    "Back": {
+      "size": [
+        600,
+        720
+      ],
+      "status": "visually_reviewed"
+    },
+    "Right": {
+      "size": [
+        600,
+        720
+      ],
+      "status": "visually_reviewed"
+    },
+    "Perspective": {
+      "size": [
+        600,
+        720
+      ],
+      "status": "visually_reviewed"
+    }
+  },
+  "pbr_checks": {
+    "glb": {
+      "status": "pass",
+      "linked": [
+        "baseColor",
+        "normal",
+        "metallicRoughness"
+      ],
+      "occlusion_linked": false
+    },
+    "fbx": {
+      "status": "partial",
+      "embedded_reimported": [
+        "baseColor",
+        "normal"
+      ],
+      "note": "ORM is provided as a PNG and must be connected in the destination material."
+    },
+    "orm_8bit_channel_extrema": {
+      "occlusion": [
+        230,
+        255
+      ],
+      "roughness": [
+        180,
+        243
+      ],
+      "metallic": [
+        0,
+        0
+      ]
+    }
+  },
+  "design_checks": {
+    "white_rabbit_pink_hanbok_smile": {
+      "status": "pass",
+      "evidence": "Front and perspective previews"
+    },
+    "reference_proportions": {
+      "status": "partial",
+      "evidence": "Recognizable head, ear and body proportions. No quantitative match was specified or verified."
+    },
+    "right_only_flower_attachment": {
+      "status": "pass",
+      "evidence": "Right and back views locate the sole accessory on the character’s right."
+    },
+    "left_profile_no_visible_flower": {
+      "status": "partial",
+      "evidence": "No accessory on the character’s left. Tips of the far-right petals protrude above the silhouette."
+    },
+    "purple_front_tie_cream_rear_bow": {
+      "status": "pass",
+      "evidence": "Front and back previews"
+    },
+    "hanbok_florals": {
+      "status": "partial",
+      "evidence": "Floral pattern is present front, side and rear, with differences in individual placement and shapes."
+    },
+    "board_game_piece_silhouette": {
+      "status": "pass",
+      "evidence": "Five views show the figure on a round pedestal."
+    },
+    "right_side_not_mirrored": {
+      "status": "pass",
+      "evidence": "The Studio request omitted the right view. Left and right renders show asymmetric geometry and accessory placement."
+    },
+    "matte_clay_and_plush": {
+      "status": "partial",
+      "evidence": "Matte roughness and soft rounded shapes are visible. Textile fibers are not distinctly reproduced."
+    },
+    "game_engine_import": {
+      "status": "not_verified",
+      "evidence": "Reimport checked in Blender only."
+    }
+  }
+}

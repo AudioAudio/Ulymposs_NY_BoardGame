@@ -194,6 +194,8 @@ juru-marble/
    — 파트(Geometry)별 변환·재질 텍스처를 읽어 파트 목록(juru-mesh-2)으로 저장하고, 텍스처는 출력 폴더로 복사합니다.
    (옵션: `--height 1.9` 키, `--yaw 90` 정면이 +Z 가 아닐 때 회전, `--texture 파일` 모든 파트에 한 텍스처)
    텍스처가 너무 크면(2048px 이상) 복사된 파일을 1024px 정도로 줄여 주세요.
+   GLB 는 `node tools/glb-to-mesh.js art-src/.../모델.glb client/assets/characters/<캐릭터>/<캐릭터>.json [--texture 색.jpg]`
+   (Base Color 만 사용 — 노멀·ORM 맵은 무시. PNG 색 텍스처는 JPG 로 바꿔 넣으면 용량이 크게 줄어듭니다)
 3. `shared/defs.js` 의 해당 캐릭터 `modelUrl` 에 `assets/characters/<캐릭터>/<캐릭터>.json` 지정.
 - 정적 메시만 지원합니다(본/스킨 애니메이션 미지원). 몸 전체 동작(튀기·기울기·눌림·회전)만 보이고 팔·머리 개별 동작은 보이지 않습니다.
 - 대기실·미니게임의 2D 초상화(`client/js/ui.js` 의 SVG)는 별도라 그대로입니다.
