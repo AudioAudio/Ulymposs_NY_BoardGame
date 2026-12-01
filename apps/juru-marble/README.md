@@ -174,6 +174,15 @@ juru-marble/
 `shared/defs.js` 의 `CHARACTERS` 에 색상/한복 색이 있습니다. 각 캐릭터에 `modelUrl` 필드가 준비되어 있고,
 `client/js/characters.js` 의 `Character` 클래스(인터페이스: `root`, `setAnim(name)`, `update(dt)`)를 같은 형태로 구현하면 외부 모델로 바꿀 수 있습니다.
 
+**FBX 모델 넣기 (토끼가 첫 적용 사례)**
+1. 원본(FBX + 텍스처)은 `art-src/characters/<캐릭터>/` 에 둡니다 (배포에는 포함되지 않음).
+2. 텍스처는 1024px 정도로 줄여 `client/assets/characters/<캐릭터>/` 에 넣습니다.
+3. `node tools/fbx-to-mesh.js art-src/.../모델.fbx client/assets/characters/<캐릭터>/<캐릭터>.json --texture <텍스처파일명>`
+   (옵션: `--height 1.9` 키, `--yaw 90` 정면이 +Z 가 아닐 때 회전)
+4. `shared/defs.js` 의 해당 캐릭터 `modelUrl` 에 `assets/characters/<캐릭터>/<캐릭터>.json` 지정.
+- 정적 메시만 지원합니다(본/스킨 애니메이션 미지원). 몸 전체 동작(튀기·기울기·눌림·회전)만 보이고 팔·머리 개별 동작은 보이지 않습니다.
+- 대기실·미니게임의 2D 초상화(`client/js/ui.js` 의 SVG)는 별도라 그대로입니다.
+
 ---
 
 ## 7. 테스트
@@ -217,7 +226,7 @@ npm run test:live -- <주소>  # 배포본 점검 (실제 속도, 짧은 게임)
 1. **기술 스택**: 개발 환경에서 외부 패키지 설치가 막혀 있어 TypeScript·React·Three.js·Socket.IO 대신
    **순수 JavaScript + 자체 WebGL 엔진 + 자체 WebSocket** 으로 만들었습니다. 대신 설치 없이 실행됩니다.
    Three.js 로 옮기고 싶다면 world/characters 의 도형 조립 코드가 단순해서 이식이 쉽습니다.
-2. **GLB/GLTF 외부 모델 로더는 아직 연결되지 않았습니다.** 교체 지점(`modelUrl`, `loadExternalModel`)만 준비되어 있습니다.
+2. **외부 모델은 FBX → 경량 JSON 메시 변환 방식**입니다(토끼 적용). GLB/GLTF 직접 로더·본 애니메이션은 아직 없습니다.
 3. **그래픽은 "임시 도형" 수준의 카툰 3D** 입니다 (구·원기둥 조립). 전문 3D 모델로 교체하면 완성도가 크게 올라갑니다.
 4. **미니게임 화면은 2D 캔버스**입니다. 3D 미니게임 무대는 미구현.
 5. 캐릭터 애니메이션은 절차적(코드) 애니메이션: 대기·걷기·점프·주사위·코인 획득/손실·승리·패배·당황·울기·화내기·넘어지기·기뻐하기. **달리기는 걷기와 같은 동작**입니다.

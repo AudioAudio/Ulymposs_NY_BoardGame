@@ -31,11 +31,12 @@ export const ZONES = {
   D: { name: '연꽃 연못' }, E: { name: '산신당' }, F: { name: '축제 광장' },
 };
 
-// 캐릭터 정의 — modelUrl 에 GLB/GLTF 경로를 지정하면 외부 모델로 교체 (로더 연결부: client/js/characters.js)
+// 캐릭터 정의 — modelUrl 에 변환된 메시(JSON) 경로(index.html 기준)를 지정하면 외부 모델로 교체
+//   FBX → JSON 변환: node tools/fbx-to-mesh.js (로더: client/js/characters.js loadExternalModel)
 export const CHARACTERS = {
   cat:     { name: '고양이', color: '#F7A8C4', accent: '#E86A9A', hanbok: '#FFD1E3', skirt: '#E86A9A', modelUrl: null },
   dog:     { name: '강아지', color: '#F3DDB8', accent: '#7EC4EA', hanbok: '#BFE6FA', skirt: '#4FA7D8', modelUrl: null },
-  rabbit:  { name: '토끼',   color: '#FFFFFF', accent: '#B9A2E8', hanbok: '#DCCEF7', skirt: '#9B7FE0', modelUrl: null },
+  rabbit:  { name: '토끼',   color: '#FFFFFF', accent: '#B9A2E8', hanbok: '#DCCEF7', skirt: '#9B7FE0', modelUrl: 'assets/characters/rabbit/rabbit.json' },
   bear:    { name: '곰',     color: '#B9875A', accent: '#F4CD62', hanbok: '#FBE7A6', skirt: '#E7B533', modelUrl: null },
   hamster: { name: '햄스터', color: '#F4C98F', accent: '#9CCB78', hanbok: '#D9EFC6', skirt: '#79B653', modelUrl: null },
 };

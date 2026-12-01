@@ -1,6 +1,6 @@
 // SD 동물 캐릭터 (한복) — 도형 조립식. 각 캐릭터는 Character 인터페이스(root, setAnim, update)를 따르므로
-// 외부 GLB/GLTF 모델로 교체할 때는 같은 인터페이스를 구현하는 클래스를 만들어 createCharacter 에서 반환하면 됩니다.
-import { Node, hex } from './engine.js';
+// 외부 모델: shared/defs.js 의 modelUrl (loadExternalModel 참고). 완전히 다른 모델로 교체할 때는 같은 인터페이스를 구현하는 클래스를 만들어 createCharacter 에서 반환하면 됩니다.
+import { Node, Geo, hex } from './engine.js';
 import { CHARACTERS } from '/shared/defs.js';
 
 const SPECIES = {
@@ -170,9 +170,41 @@ export class Character {
   }
 }
 
-// 외부 3D 모델(GLB/GLTF) 교체 지점 — 현재 버전은 로더 미포함 (README 참고)
+// 외부 3D 모델 연결부 — tools/fbx-to-mesh.js 로 변환한 경량 메시(JSON, juru-mesh-1) + 텍스처를 불러와
+// 도형 몸체 대신 보여 줍니다. 정적 메시라 몸 전체 동작(통통 튀기·기울기·눌림·회전)만 보이고 팔·머리 개별 동작은 없습니다.
+// 불러오기에 실패하면 기본 도형 캐릭터를 그대로 씁니다.
+const modelCache = new WeakMap(); // Engine → Map(url → Promise<{gpu, tex}>)
+function fetchModel(E, url) {
+  let m = modelCache.get(E);
+  if (!m) { m = new Map(); modelCache.set(E, m); }
+  if (!m.has(url)) {
+    m.set(url, (async () => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const d = await res.json();
+      if (d.format !== 'juru-mesh-1') throw new Error('지원하지 않는 모델 형식');
+      const gpu = E.upload(new Geo(d.pos, d.nor, d.uv, d.idx));
+      let tex = null;
+      if (d.texture) {
+        const img = new Image();
+        img.src = new URL(d.texture, new URL(url, location.href)).href;
+        await img.decode();
+        tex = E.texFromCanvas(img);
+      }
+      return { gpu, tex };
+    })());
+  }
+  return m.get(url);
+}
 export function loadExternalModel(url, ch) {
-  console.warn('[주루마블] 외부 모델 로더는 아직 연결되지 않았습니다:', url, '→ 기본 도형 캐릭터를 사용합니다.', ch.charId);
+  fetchModel(ch.E, url).then(({ gpu, tex }) => {
+    const hide = (n) => { if (n.mesh) n.visible = false; n.children.forEach(hide); };
+    hide(ch.P.body);
+    const model = ch.E.mesh(gpu, '#ffffff', { tex });
+    ch.P.body.add(model);
+    ch.P.headMesh = model; // 화내기 붉은 빛은 모델 전체에
+    ch.P.model = model;
+  }).catch((e) => console.warn('[주루마블] 외부 모델을 불러오지 못해 기본 도형 캐릭터를 사용합니다:', url, e.message));
 }
 
 export function portraitColors(charId) { const d = CHARACTERS[charId] || CHARACTERS.cat; const s = SPECIES[charId] || SPECIES.cat; return { ...d, ...s }; }
