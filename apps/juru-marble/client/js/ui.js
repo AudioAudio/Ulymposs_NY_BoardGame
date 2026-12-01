@@ -143,6 +143,7 @@ export class UI {
       <div style="font-size:20px;color:#8B6A50;font-family:'Gowun Dodum',sans-serif;font-weight:bold">테두리 없는 창 모드: 동봉된 start-app.bat / start-app.sh 로 실행하면 주소창 없는 앱 창으로 열립니다. OBS는 '게임 캡처' 대신 '윈도우 캡처' 또는 '브라우저 소스'를 사용하세요.</div>
       ${this.app.inGame() ? '<button class="btn wood-btn small" id="s-leave">방 나가기 (재접속 가능)</button>' : ''}
       ${this.app.isHost() && this.app.inGame() ? '<button class="btn wood-btn small" id="s-skip">⏩ (방장) 멈춘 입력 강제 진행</button>' : ''}
+      ${this.app.isHost() && this.app.inGame() ? '<button class="btn small" id="s-end" style="background:#C0392B">⛔ (방장·검수용) 게임 즉시 종료</button>' : ''}
       <div style="text-align:center"><button class="btn" id="s-ok">닫기</button></div></div>`);
     const upd = () => { p.bgm = +root.querySelector('#s-bgm').value; p.sfx = +root.querySelector('#s-sfx').value; p.ui = +root.querySelector('#s-ui').value; this.savePrefs(); };
     for (const id of ['#s-bgm', '#s-sfx', '#s-ui']) root.querySelector(id).oninput = upd;
@@ -151,7 +152,16 @@ export class UI {
     root.querySelector('#s-fs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
     root.querySelector('#s-leave')?.addEventListener('click', () => { close(); this.app.leave(); });
     root.querySelector('#s-skip')?.addEventListener('click', () => { this.app.net.send({ t: 'hostSkip' }); this.toast('대기 중인 입력을 기본값으로 진행했습니다.'); });
+    root.querySelector('#s-end')?.addEventListener('click', () => this.endGameDialog());
     root.querySelector('#s-ok').onclick = close;
+  }
+  // (검수용) 게임 즉시 종료 확인 창 — 확인하면 방 전체가 끝나고 모두 메인 화면으로 돌아감
+  endGameDialog() {
+    const { root, close } = this.modal(`<h2>⛔ 게임 즉시 종료</h2>
+      <p style="font-size:26px;text-align:center">진행 중인 게임을 바로 끝내고<br><b>모든 플레이어·관전자</b>를 메인 화면으로 돌려보냅니다.<br>결과는 저장되지 않고, 방도 사라집니다.</p>
+      <div class="row" style="justify-content:center;gap:20px"><button class="btn" id="e-yes" style="background:#C0392B">종료하기</button><button class="btn wood-btn" id="e-no">취소</button></div>`);
+    root.querySelector('#e-yes').onclick = () => { close(); this.app.net.send({ t: 'endGame' }); };
+    root.querySelector('#e-no').onclick = close;
   }
   howtoDialog() {
     const tiles = Object.entries(TILE_TYPES).map(([k, t]) => `<div class="row" style="gap:10px">${tileDot(k)} <b style="width:130px">${t.name}</b> ${t.desc}</div>`).join('');

@@ -85,6 +85,11 @@ class App {
       this.ui.toast(m.msg, true);
       if (m.code === 'RESUME_FAIL' || m.code === 'NO_ROOM') { if (N.session && !this.room) N.clearSession(); this.boot(false); }
     });
+    N.on('roomClosed', (m) => {
+      this.ui.toast(`${m.by || '방장'}님이 게임을 즉시 종료했습니다. 메인 화면으로 돌아갑니다.`, true);
+      N.wantOpen = false;
+      setTimeout(() => { N.ws?.close(); location.reload(); }, 1200);
+    });
     N.on('kicked', () => { this.ui.toast('방에서 내보내졌습니다.', true); setTimeout(() => location.reload(), 1200); });
     N.on('close', () => document.getElementById('conn').classList.remove('hidden'));
     N.on('open', () => document.getElementById('conn').classList.add('hidden'));

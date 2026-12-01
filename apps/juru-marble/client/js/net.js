@@ -98,7 +98,7 @@ export class Net {
           this.room = m.code;
           if (m.token) this.setSession({ code: m.code, token: m.token });
         }
-        if (m.t === 'kicked') this.clearSession();
+        if (m.t === 'kicked' || m.t === 'roomClosed') this.clearSession();
         this.emit(m.t, m);
         this.emit('*', m);
       };

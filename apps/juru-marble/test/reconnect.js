@@ -65,6 +65,41 @@ check(bad.errors.length > 0, '잘못된 재접속 토큰 거부');
 
 await cs[1].wait((c) => c.game?.phase === 'GAME_RESULT', 300000);
 check(true, '끊김·재접속·방장 위임 후에도 게임 정상 종료');
+
+// 5) (검수용) 게임 즉시 종료: 방장만 가능, 누르면 방 전체가 끝나고 모두 방에서 빠짐
+{
+  const es = Array.from({ length: 4 }, (_, i) => new TestClient(URL_, `E${i}`));
+  await es[0].connect('new');
+  es[0].send({ t: 'create', nick: '방장' });
+  await es[0].wait((c) => c.code);
+  await Promise.all(es.slice(1).map((c) => c.connect(es[0].code)));
+  for (let i = 1; i < 4; i++) { es[i].send({ t: 'join', code: es[0].code, nick: `친구${i}` }); await es[i].wait((c) => c.you); }
+  for (const c of es.slice(1)) c.send({ t: 'ready', ready: true });
+  await sleep(200);
+  es[0].send({ t: 'start' });
+  await es[0].wait((c) => c.game?.turn >= 1, 120000);
+  const ecode = es[0].code;
+  const spec = new TestClient(URL_, 'Espec');
+  await spec.connect(ecode);
+  spec.send({ t: 'spectate', code: ecode });
+  await spec.wait((c) => c.game, 10000);
+  es[1].send({ t: 'endGame' });
+  await sleep(300);
+  check(!es.some((c) => c.roomClosed) && es[1].errors.some((e) => e.includes('방장')), '방장이 아니면 즉시 종료 거부');
+  es[0].send({ t: 'endGame' });
+  await Promise.all([...es, spec].map((c) => c.wait((x) => x.roomClosed, 10000)));
+  check(true, '방장이 즉시 종료 → 플레이어·관전자 모두 종료 알림 받음');
+  const fxAt = es[1].fx.length;
+  await sleep(1500);
+  check(es[1].fx.length === fxAt, '종료 뒤 게임 진행 멈춤');
+  const late = new TestClient(URL_, 'Elate');
+  await late.connect(ecode);
+  late.send({ t: 'resume', code: ecode, token: es[2].token });
+  await sleep(300);
+  check(late.errors.length > 0, '종료된 방에는 재접속 불가');
+  for (const c of [...es, spec, late]) c.ws.close();
+}
+
 console.log(fail ? `❌ 실패 ${fail}` : '✅ 재접속 테스트 통과');
 server?.close();
 process.exit(fail ? 1 : 0);
