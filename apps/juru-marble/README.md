@@ -176,10 +176,11 @@ juru-marble/
 
 **FBX 모델 넣기 (토끼가 첫 적용 사례)**
 1. 원본(FBX + 텍스처)은 `art-src/characters/<캐릭터>/` 에 둡니다 (배포에는 포함되지 않음).
-2. 텍스처는 1024px 정도로 줄여 `client/assets/characters/<캐릭터>/` 에 넣습니다.
-3. `node tools/fbx-to-mesh.js art-src/.../모델.fbx client/assets/characters/<캐릭터>/<캐릭터>.json --texture <텍스처파일명>`
-   (옵션: `--height 1.9` 키, `--yaw 90` 정면이 +Z 가 아닐 때 회전)
-4. `shared/defs.js` 의 해당 캐릭터 `modelUrl` 에 `assets/characters/<캐릭터>/<캐릭터>.json` 지정.
+2. `node tools/fbx-to-mesh.js art-src/.../모델.fbx client/assets/characters/<캐릭터>/<캐릭터>.json`
+   — 파트(Geometry)별 변환·재질 텍스처를 읽어 파트 목록(juru-mesh-2)으로 저장하고, 텍스처는 출력 폴더로 복사합니다.
+   (옵션: `--height 1.9` 키, `--yaw 90` 정면이 +Z 가 아닐 때 회전, `--texture 파일` 모든 파트에 한 텍스처)
+   텍스처가 너무 크면(2048px 이상) 복사된 파일을 1024px 정도로 줄여 주세요.
+3. `shared/defs.js` 의 해당 캐릭터 `modelUrl` 에 `assets/characters/<캐릭터>/<캐릭터>.json` 지정.
 - 정적 메시만 지원합니다(본/스킨 애니메이션 미지원). 몸 전체 동작(튀기·기울기·눌림·회전)만 보이고 팔·머리 개별 동작은 보이지 않습니다.
 - 대기실·미니게임의 2D 초상화(`client/js/ui.js` 의 SVG)는 별도라 그대로입니다.
 

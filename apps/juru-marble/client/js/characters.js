@@ -173,7 +173,12 @@ export class Character {
 // 외부 3D 모델 연결부 — tools/fbx-to-mesh.js 로 변환한 경량 메시(JSON, juru-mesh-1) + 텍스처를 불러와
 // 도형 몸체 대신 보여 줍니다. 정적 메시라 몸 전체 동작(통통 튀기·기울기·눌림·회전)만 보이고 팔·머리 개별 동작은 없습니다.
 // 불러오기에 실패하면 기본 도형 캐릭터를 그대로 씁니다.
-const modelCache = new WeakMap(); // Engine → Map(url → Promise<{gpu, tex}>)
+const modelCache = new WeakMap(); // Engine → Map(url → Promise<[{gpu, tex}]>)
+function loadImage(src) {
+  const img = new Image();
+  img.src = src;
+  return img.decode().then(() => img);
+}
 function fetchModel(E, url) {
   let m = modelCache.get(E);
   if (!m) { m = new Map(); modelCache.set(E, m); }
@@ -182,27 +187,30 @@ function fetchModel(E, url) {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const d = await res.json();
-      if (d.format !== 'juru-mesh-1') throw new Error('지원하지 않는 모델 형식');
-      const gpu = E.upload(new Geo(d.pos, d.nor, d.uv, d.idx));
-      let tex = null;
-      if (d.texture) {
-        const img = new Image();
-        img.src = new URL(d.texture, new URL(url, location.href)).href;
-        await img.decode();
-        tex = E.texFromCanvas(img);
-      }
-      return { gpu, tex };
+      // juru-mesh-1: 메시 1개 / juru-mesh-2: 파트(텍스처별) 여러 개
+      const parts = d.format === 'juru-mesh-2' ? d.parts : d.format === 'juru-mesh-1' ? [d] : null;
+      if (!parts) throw new Error('지원하지 않는 모델 형식');
+      const base = new URL(url, location.href);
+      return Promise.all(parts.map(async (p) => ({
+        gpu: E.upload(new Geo(p.pos, p.nor, p.uv, p.idx)),
+        tex: p.texture ? E.texFromCanvas(await loadImage(new URL(p.texture, base).href)) : null,
+      })));
     })());
   }
   return m.get(url);
 }
 export function loadExternalModel(url, ch) {
-  fetchModel(ch.E, url).then(({ gpu, tex }) => {
+  fetchModel(ch.E, url).then((parts) => {
     const hide = (n) => { if (n.mesh) n.visible = false; n.children.forEach(hide); };
     hide(ch.P.body);
-    const model = ch.E.mesh(gpu, '#ffffff', { tex });
+    const model = new Node();
+    const meshes = parts.map(({ gpu, tex }) => ch.E.mesh(gpu, '#ffffff', { tex }));
+    model.add(...meshes);
     ch.P.body.add(model);
-    ch.P.headMesh = model; // 화내기 붉은 빛은 모델 전체에
+    // 화내기 붉은 빛은 모델 전체에 (update 가 P.headMesh.mesh.emis 를 바꾸면 모든 파트가 같은 값을 쓰도록)
+    const emis = [0, 0, 0];
+    for (const n of meshes) n.mesh.emis = emis;
+    ch.P.headMesh = { mesh: { set emis(v) { emis[0] = v[0]; emis[1] = v[1]; emis[2] = v[2]; } } };
     ch.P.model = model;
   }).catch((e) => console.warn('[주루마블] 외부 모델을 불러오지 못해 기본 도형 캐릭터를 사용합니다:', url, e.message));
 }
