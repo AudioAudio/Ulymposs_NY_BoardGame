@@ -252,8 +252,24 @@ export class Room {
         return;
       }
       if (msg.t === 'hostSkip' && isHost) { this.game.hostForce(); return; }
+      if (msg.t === 'endGame') {
+        if (!isHost) return this.error(ctx, '방장만 게임을 즉시 종료할 수 있습니다.');
+        this.closeNow(me.nick);
+        return;
+      }
       this.game.onInput(me.id, msg);
     }
+  }
+  // (검수용) 게임 즉시 종료: 진행 중인 게임을 멈추고 방을 닫은 뒤, 모든 참가자·관전자를 메인 화면으로 돌려보냄
+  closeNow(byNick) {
+    this.broadcast({ t: 'roomClosed', by: byNick });
+    this.destroy();
+    for (const p of this.players) if (!p.isBot && p.ctx) p.ctx.room = null;
+    for (const c of this.spectators) c.room = null;
+    this.players = [];
+    this.spectators.clear();
+    this.hostId = null;
+    if (this.mgr.rooms.get(this.code) === this) this.mgr.rooms.delete(this.code);
   }
   canStart() {
     if (this.players.length < MIN_PLAYERS) return `최소 ${MIN_PLAYERS}명이 필요합니다. (현재 ${this.players.length}명)`;

@@ -32,6 +32,7 @@ export class TestClient {
     if (m.t === 'fx') { this.fx.push(m.fx); this.fxLog.push([m.seq, m.fx]); }
     if (m.t === 'mg') { this.mgMsgs++; this.mgPlay(m); }
     if (m.t === 'error') this.errors.push(m.msg);
+    if (m.t === 'roomClosed') this.roomClosed = m;
     if (m.t === 'sping') this.send({ t: 'spong', st: m.st });
     for (const h of [...this.handlers]) h();
   }
