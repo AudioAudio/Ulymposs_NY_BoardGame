@@ -172,7 +172,13 @@ void main(){
   vec3 v = normalize(uEye - vW);
   float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.18;
   vec3 col = base * (amb*0.62 + uSun*d*0.62) + rim*uSky;
-  if (uMode > 1.5) col = mix(col, base*1.25 + vec3(0.25,0.18,0.05), uGlow);
+  if (uMode > 1.5 && uMode < 2.5) col = mix(col, base*1.25 + vec3(0.25,0.18,0.05), uGlow);
+  if (uMode > 2.5) { // 음영이 텍스처에 구워진 모델(외부 캐릭터): 거의 평면 조명 — 낮/밤 밝기만 따르고 형태 음영은 아주 약하게
+    vec3 envC = (uSun*0.5 + uSky*0.5) / 0.9;            // 낮 ≈ 흰색 1.0, 밤 = 어둡고 푸른빛
+    vec3 light = mix(vec3(dot(envC, vec3(0.299,0.587,0.114))), envC, 0.6);
+    float wrap = dot(n, normalize(uSunDir))*0.5 + 0.5;
+    col = base * light * (0.9 + 0.14*wrap) + rim*0.5*uSky;
+  }
   col += uEmis;
   float dist = length(uEye - vW);
   float f = clamp((dist - uFogR.x)/(uFogR.y - uFogR.x), 0.0, 1.0);

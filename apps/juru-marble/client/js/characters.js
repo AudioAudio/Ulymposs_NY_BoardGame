@@ -204,7 +204,8 @@ export function loadExternalModel(url, ch) {
     const hide = (n) => { if (n.mesh) n.visible = false; n.children.forEach(hide); };
     hide(ch.P.body);
     const model = new Node();
-    const meshes = parts.map(({ gpu, tex }) => ch.E.mesh(gpu, '#ffffff', { tex }));
+    // mode 3 = 거의 평면 조명 (음영이 텍스처에 이미 구워져 있어 엔진 음영을 또 얹으면 어둡고 진해 보임)
+    const meshes = parts.map(({ gpu, tex }) => ch.E.mesh(gpu, '#ffffff', { tex, mode: ch.flatModel === false ? 0 : 3 }));
     model.add(...meshes);
     ch.P.body.add(model);
     // 화내기 붉은 빛은 모델 전체에 (update 가 P.headMesh.mesh.emis 를 바꾸면 모든 파트가 같은 값을 쓰도록)
