@@ -78,7 +78,7 @@ for (const def of Object.values(CHARACTERS)) {
   need.add(u);
   try {
     const d = await (await fetch(base + u)).json();
-    if (d.texture) need.add(path.posix.join(path.posix.dirname(u), d.texture));
+    for (const p of d.format === 'juru-mesh-2' ? d.parts : [d]) if (p.texture) need.add(path.posix.join(path.posix.dirname(u), p.texture));
   } catch {}
 }
 let served = 0;

@@ -31,7 +31,7 @@ const board = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared/board-data.json
 
 // ---- 예산 (docs/art/ASSET_BUDGET.md 와 같은 값) ----
 export const BUDGET = {
-  character: { tris: 8000, verts: 6000, tex: 1024, fileKB: 1024, bones: 32 },
+  character: { tris: 8000, verts: 6000, tex: 1024, texPx: 1024 * 1024, parts: 1, partsMax: 4, fileKB: 1024, bones: 32 },
   npc: { tris: 4000, tex: 512 },
   sceneTris: 300000,      // 보드 화면 한 장면 전체 (캐릭터 6 + NPC + 월드 + 이펙트)
   worldTris: 200000,      // 보드 월드(정적) 전체
@@ -128,10 +128,20 @@ const charRows = Object.entries(CHARACTERS).map(([id, def]) => {
   }
   const file = path.join(ROOT, 'client', def.modelUrl);
   const d = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const texFile = d.texture ? path.join(path.dirname(file), d.texture) : null;
-  const tex = texFile ? imageSize(texFile) : null;
-  const fileKB = Math.round((fs.statSync(file).size + (texFile ? fs.statSync(texFile).size : 0)) / 1024);
-  return { id, name: def.name, kind: `외부 모델 (${path.basename(file)})`, tris: d.idx.length / 3, verts: d.pos.length / 3, draws: 1, tex, fileKB };
+  const parts = d.format === 'juru-mesh-2' ? d.parts : [d]; // juru-mesh-1 = 파트 1개
+  let tris = 0, verts = 0, bytes = fs.statSync(file).size, texPx = 0;
+  const texs = [];
+  for (const p of parts) {
+    tris += p.idx.length / 3; verts += p.pos.length / 3;
+    if (!p.texture) continue;
+    const tf = path.join(path.dirname(file), p.texture);
+    const sz = imageSize(tf);
+    bytes += fs.statSync(tf).size;
+    if (sz?.w) { texs.push(`${sz.w}`); texPx += sz.w * sz.h; }
+  }
+  // 텍스처 영상 메모리: RGBA 4바이트 × 밉맵 4/3
+  const vramMB = texPx * 4 * 4 / 3 / 1048576;
+  return { id, name: def.name, kind: `외부 모델 (${path.basename(file)}, 파트 ${parts.length})`, tris, verts, draws: parts.length, texCount: texs.length, texSizes: texs, texPx, vramMB, fileKB: Math.round(bytes / 1024) };
 });
 
 // 장면 합계 (보드 화면, 캐릭터 6명 기준 — 외부 모델 예산 상한으로 계산)
@@ -158,7 +168,17 @@ console.log('|---|---:|---:|---:|');
 for (const r of rows) console.log(`| ${r.label} | ${r.instances ?? '-'} | ${f(r.tris)} | ${r.instances ? f(r.tris / r.instances) : '-'} |`);
 console.log(`| **월드 합계** | | **${f(worldTris)}** | |  (정적 드로우콜 ${staticDraws}, 예산 ${f(BUDGET.worldTris)}${warn(worldTris, BUDGET.worldTris)})`);
 console.log('\n=== 캐릭터 (플레이어) ===');
-for (const r of charRows) console.log(`- ${r.id} ${r.name}: ${r.kind}, 삼각형 ${f(r.tris)}, 드로우콜 ${r.draws}${r.tex ? `, 텍스처 ${r.tex.w}×${r.tex.h}` : ''}${r.fileKB ? `, 파일 ${r.fileKB}KB` : ''}${r.kind.startsWith('외부') ? warn(r.tris, BUDGET.character.tris) : ' (교체 예정)'}${r.tex && r.tex.w > BUDGET.character.tex ? ' ⚠️ 텍스처 큼' : ''}${r.fileKB > BUDGET.character.fileKB ? ' ⚠️ 파일 큼' : ''}`);
+for (const r of charRows) {
+  const ext = r.kind.startsWith('외부');
+  const w = [];
+  if (ext && r.tris > BUDGET.character.tris) w.push('삼각형 초과');
+  if (ext && r.draws > BUDGET.character.partsMax) w.push(`파트(머티리얼) ${r.draws}개 — 권장 ${BUDGET.character.parts}, 상한 ${BUDGET.character.partsMax}`);
+  if (ext && r.texPx > BUDGET.character.texPx) w.push(`텍스처 합계 ${(r.texPx / 1048576).toFixed(1)}×(1024²) — 상한 1장 분량`);
+  if (ext && r.fileKB > BUDGET.character.fileKB) w.push('파일 1MB 초과');
+  console.log(`- ${r.id} ${r.name}: ${r.kind}, 삼각형 ${f(r.tris)}, 드로우콜 ${r.draws}`
+    + (ext ? `, 텍스처 ${r.texCount}장 (${r.texSizes.join('·')}px, 영상 메모리 ${r.vramMB.toFixed(1)}MB), 파일 ${r.fileKB}KB` : ' (교체 예정)')
+    + (w.length ? `  ⚠️ ${w.join(' / ')}` : ''));
+}
 console.log('\n=== NPC ===');
 for (const r of npcRows) console.log(`- ${r.id} ${r.name}: 삼각형 ${f(r.tris)}, 드로우콜 ${r.draws}`);
 console.log(`\n=== 움직이는 소품 === 나룻배 ${f(dyn.boat.tris)} · 물고기 6마리 ${f(dyn.fish)} · 반딧불 40개 ${f(dyn.fireflies)}`);
