@@ -1,3 +1,6 @@
+/* 글꼴: 직접 포함 (SIL OFL 1.1, 라이선스 client/assets/fonts/OFL-*.txt). 한글 11,172자 + 영문·기호만 남겨 woff2 로 줄였습니다. */
+@font-face { font-family: 'Jua'; src: url('assets/fonts/Jua-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Gowun Dodum'; src: url('assets/fonts/GowunDodum-Regular.woff2') format('woff2'); font-display: swap; }
 :root {
   --cream: #FFF1D6; --wood: #C49365; --wood-d: #8B5A2B; --wood-dd: #5E3A1E; --red: #EB7771; --sky: #8ACBE9; --lime: #ACCF8C; --yellow: #F4CD62;
   --ink: #4A2F1C; --ui: 1;

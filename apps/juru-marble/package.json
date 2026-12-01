@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node server/server.js",
+    "offline": "node tools/offline.js",
     "gen-board": "node tools/gen-board.js",
     "test": "node test/sim.js",
     "test:reconnect": "node test/reconnect.js",
@@ -16,7 +17,10 @@
     "cf:dev": "wrangler dev",
     "cf:deploy": "wrangler deploy",
     "test:cf": "node test/cf.js",
-    "test:live": "node test/live.js"
+    "test:live": "node test/live.js",
+    "test:offline": "node test/offline.js",
+    "asset-report": "node tools/asset-report.js",
+    "check": "npm test && npm run test:reconnect && npm run test:offline && npm run test:cf"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

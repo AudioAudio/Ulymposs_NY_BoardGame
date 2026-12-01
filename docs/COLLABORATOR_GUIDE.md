@@ -43,7 +43,7 @@ git checkout main
 1. **작업 시작 전 최신화**: `git pull --rebase origin main`
 2. 작업하고 작게 나눠 커밋. 커밋 메시지는 한국어로, 무엇을 왜 바꿨는지 한 줄 요약.
    - 접두어 권장: `feat:` 기능, `fix:` 버그, `art:` 에셋, `docs:` 문서, `chore:` 설정·도구 (예: `feat: 씨름 미니게임 추가`)
-3. push 전에 **테스트 실행** 후 통과 확인 (아래 4장). 깨진 상태로 push 하지 않습니다.
+3. push 전에 **오프라인 서버로 직접 확인 + `npm run check` 통과** (아래 4장 체크리스트). 깨진 상태로 push 하지 않습니다.
 4. **push 직전에 다시 최신화**: `git pull --rebase origin main` → 충돌이 나면 아래 "충돌 처리 규칙" 대로.
 5. `git push origin main`
 6. push 가 거절되면(누군가 먼저 push) 4번부터 다시. **절대 `--force` 로 덮어쓰지 않습니다.**
@@ -93,37 +93,59 @@ Ulymposs_NY_BoardGame/
 - `apps/juru-marble/cloudflare/worker.js` — Worker 진입점. `/ws?room=new|코드` 를 방 코드별 Durable Object 로 연결, `client/`·`shared/` 정적 파일 제공
 - `apps/juru-marble/cloudflare/room-do.js` — 방 Durable Object. `server/room.js` 의 `RoomManager` 를 그대로 실행 (게임 로직은 Node 서버와 같은 코드)
 - `apps/juru-marble/wrangler.toml` — Cloudflare 설정. 정적 파일은 `tools/build-cf-assets.js` 가 `client/`·`shared/` 만 모아 올립니다.
-- **배포: `main` push = Workers Builds 자동 배포** (https://juru-marble.jinthesurge.workers.dev). push 가 곧 실서비스 반영이니 테스트 3종을 꼭 통과시킨 뒤 push 하세요. 배포본 점검: `npm run test:live -- <주소>`
+- **배포: `main` push = Workers Builds 자동 배포** (https://juru-marble.jinthesurge.workers.dev). push 가 곧 실서비스 반영이니 오프라인 테스트와 `npm run check` 를 통과시킨 뒤 push 하세요. 배포본 점검: `npm run test:live -- <주소>`
 - `apps/juru-marble/server/server.js`·`ws.js` 는 **임시 Node 서버**입니다. 기능을 늘리지 말고, 게임 로직은 Node 전용 기능 없이(`server/rand.js` 사용) 작성해 두 서버 모두에서 돌게 합니다.
 - PR #1 의 TypeScript 프로토타입(`apps/client`, `apps/server`, `packages/shared`)은 쓰지 않기로 하고 닫았습니다. Cloudflare 구조(Workers + Durable Objects, 방 단위 연결, 재접속)만 주루마블에 옮겼습니다.
 - 남은 일: Durable Object 상태 저장(지금은 메모리, 모두 나가면 방이 사라짐), Node 임시 서버 정리 여부 결정.
 
 ---
 
-## 4. 로컬 실행 / 테스트
+## 4. 로컬 실행 / 테스트 — 내부(오프라인) 테스트 후 push
 
-### Node 임시 서버 (로컬 테스트용)
-준비물: **Node.js 20.10+**, Chrome/Edge. Node 임시 서버는 설치할 패키지 없음.
+`main` push 는 곧 실서비스 배포입니다. 그래서 **모든 변경은 먼저 내 PC 에서 인터넷 없이(오프라인) 직접 플레이해 보고, 자동 테스트를 통과한 뒤에만 push** 합니다.
+
+### 4-1. 처음 한 번 (인터넷 필요)
+준비물: **Node.js 20.10+**, Chrome/Edge.
 ```bash
 cd apps/juru-marble
-npm start                 # http://localhost:3000  (PORT=8080 npm start 로 포트 변경)
-npm test                  # 4인·5인 풀게임 자동 테스트
-npm run test:reconnect    # 끊김·재접속·방장 위임 테스트
-npm run build:standalone  # 서버를 브라우저 안에서 돌리는 단일 HTML 체험판 → dist/ (커밋하지 않음)
+npm install               # 개발 도구 wrangler 설치 (게임 코드는 외부 패키지 없음)
 ```
-혼자 테스트: 방 만들기 → 대기실에서 **🤖 봇 추가** → 시작.
+이후로는 인터넷이 없어도 됩니다. 게임은 CDN·외부 글꼴·외부 스크립트를 쓰지 않습니다 (글꼴도 `client/assets/fonts/` 에 포함).
 
-### Cloudflare 서버 (최종 서버, 로컬 실행)
+### 4-2. 오프라인 테스트 서버 — 명령 하나
 ```bash
 cd apps/juru-marble
-npm install               # 처음 한 번 (wrangler)
-npm run cf:dev            # http://localhost:8787 — 로그인·배포 불필요
-npm run test:cf           # wrangler dev 대상 풀게임 + 재접속 테스트
+npm run offline           # http://localhost:8787 — 최종 서버와 같은 구조(Worker + Durable Object)를 내 PC 에서 실행
 ```
-여러 명 테스트: 브라우저 창 여러 개(일반 + 시크릿 창 등)로 접속해 한 창은 방 만들기, 나머지는 방 코드로 참가.
-**push 전 테스트는 `npm test && npm run test:reconnect && npm run test:cf`** 세 가지를 모두 통과시킵니다.
+- **Windows: `start-offline.bat` 더블클릭** / macOS·Linux: `./start-offline.sh` — 서버를 띄우고 브라우저까지 엽니다.
+- 혼자: 방 만들기 → 대기실 **🤖 봇 추가** → 시작. 여러 명: 창을 여러 개(일반 + 시크릿 창) 열어 한 창은 방 만들기, 나머지는 방 코드로 참가.
+- 옵션: `npm run offline -- --fast` (연출 30% 속도) · `-- --lan` (같은 공유기의 다른 PC·폰에서 `http://<내 PC IP>:8787` 로 접속) · `-- --node` (wrangler 없이 Node 임시 서버, http://localhost:3000)
+- Cloudflare 로그인·배포가 전혀 없고, 통계 전송·원격 연결을 끈 상태로 실행됩니다. 인터넷이 끊겨 있으면 `Unable to fetch the Request.cf object` 경고가 한 번 나오는데 정상입니다(무시).
+- 종료: 실행한 창에서 Ctrl+C.
 
----
+### 4-3. push 전 체크리스트 (매번)
+1. `git pull --rebase origin main` 으로 최신화
+2. **오프라인 서버(`npm run offline`)로 직접 확인** — 바꾼 화면·기능을 실제로 플레이. 아트 에셋이면 가까운 시점·전체 보기 모두 확인
+3. **자동 테스트 한 번에: `npm run check`** (= `npm test` + `test:reconnect` + `test:offline` + `test:cf`, 모두 인터넷 없이 실행됨)
+4. 아트 에셋을 바꿨다면 `npm run asset-report` 로 예산 초과(⚠️) 없는지 확인 → 예산: [`docs/art/ASSET_BUDGET.md`](art/ASSET_BUDGET.md)
+5. 비밀 정보·`node_modules`·`dist`·`.wrangler`·`.cf-assets` 가 커밋에 없는지 `git status` 로 확인
+6. 다시 `git pull --rebase origin main` → 충돌 처리(2장) → 충돌을 고쳤으면 3번 다시
+7. `git push origin main` → 몇 분 뒤 배포본 확인 (`npm run test:live -- https://juru-marble.jinthesurge.workers.dev`, 인터넷 필요)
+
+| 명령 | 하는 일 | 인터넷 |
+|---|---|---|
+| `npm run offline` | 오프라인 테스트 서버 (Cloudflare 로컬, :8787) | 필요 없음 |
+| `npm start` | Node 임시 서버 (:3000) | 필요 없음 |
+| `npm test` | 4인·5인 풀게임 자동 테스트 | 필요 없음 |
+| `npm run test:reconnect` | 끊김·재접속·방장 위임 | 필요 없음 |
+| `npm run test:offline` | 외부 주소(CDN 등) 사용 검사 + 필요한 파일이 모두 로컬에 있는지 | 필요 없음 |
+| `npm run test:cf` | Cloudflare 로컬 서버 대상 풀게임 + 재접속 | 필요 없음 |
+| `npm run check` | 위 테스트 4개를 한 번에 (push 전 필수) | 필요 없음 |
+| `npm run asset-report` | 3D 모델 폴리곤·텍스처를 항목별로 세고 예산과 비교 | 필요 없음 |
+| `npm run test:live -- <주소>` | 배포본 점검 (push 후) | 필요 |
+| `npm run build:standalone` | 서버까지 브라우저 안에서 도는 단일 HTML 체험판 → `dist/` (커밋하지 않음) | 필요 없음 |
+
+- 새 기능에 외부 CDN·웹 글꼴·외부 API 를 넣지 마세요 (`test:offline` 이 잡아냅니다). 꼭 필요하면 파일을 저장소에 넣고(라이선스 확인), 외부 서비스(SOOP 등)는 오프라인에서 꺼져도 게임이 돌도록 만듭니다.
 
 ## 5. 코드 규칙
 
@@ -155,6 +177,7 @@ npm run test:cf           # wrangler dev 대상 풀게임 + 재접속 테스트
 - 디렉팅(비주얼·연출·분위기)에 관한 판단은 아트 디렉터에게, 기획·기술에 관한 판단은 오디오에게 확인합니다. 둘에 걸치는 문제는 두 사람 모두에게 알립니다.
 - 개발 쪽은 에셋의 모양·색·스타일이나 연출 방향을 임의로 바꾸지 마세요. 필요한 에셋·연출은 아트 디렉터에게 요청합니다. 간단한 충돌에서는 아트 쪽 변경이 우선입니다 (2장).
 - **메인 아트 컨셉:** [`docs/art/main-concept/README.md`](art/main-concept/README.md) 의 두 이미지(타이틀·로비 화면)가 게임 전체의 비주얼 기준입니다 — 눈 내린 한옥 마을, 한복 입은 클레이/봉제인형 질감의 동물 친구들, 파스텔 조각보·원목·한지 크림 팔레트, 둥근 UI. 모든 에셋·UI·연출은 이 컨셉을 중심에 두고 만들고, 개발 쪽도 임시 도형·UI 색을 고를 때 이 팔레트를 따릅니다.
+- **에셋 예산(폴리곤·텍스처): [`docs/art/ASSET_BUDGET.md`](art/ASSET_BUDGET.md)** — 캐릭터 6명 동시 기준, 지금 보드의 건물·소품을 하나씩 교체할 때의 항목별 상한.
 - 에셋 파일도 `main` 에 `art:` 커밋으로 올립니다. (파일명·머티리얼 이름 규칙은 아트 디렉터와 정해서 문서로 추가 예정)
 - 캐릭터 교체 지점: `shared/defs.js` 의 `CHARACTERS[].modelUrl`, `client/js/characters.js` 의 `Character` 인터페이스(`root`, `setAnim(name)`, `update(dt)`).
 

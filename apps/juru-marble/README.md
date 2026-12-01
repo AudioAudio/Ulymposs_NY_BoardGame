@@ -9,6 +9,18 @@
 
 ---
 
+## 0. 내부(오프라인) 테스트 — 명령 하나
+
+```bash
+npm install          # 처음 한 번만 (인터넷 필요)
+npm run offline      # http://localhost:8787 — 인터넷 없이 Worker + Durable Object 를 내 PC 에서 실행
+npm run check        # push 전 자동 테스트 전부 (인터넷 없이)
+```
+Windows 는 `start-offline.bat`, macOS·Linux 는 `./start-offline.sh` (서버 + 브라우저 열기).
+게임은 CDN·외부 글꼴을 쓰지 않습니다(글꼴은 `client/assets/fonts/`). 자세한 순서·push 전 체크리스트는 [협업 가이드 4장](../../docs/COLLABORATOR_GUIDE.md).
+
+---
+
 ## 1. 로컬 Node 서버로 실행하기 (임시 서버)
 
 > 실제 플레이는 위 배포 주소를 쓰고, 이 방법은 로컬 테스트용입니다. Node 서버(`server/server.js`·`ws.js`)는 임시이며 유지 여부는 미정입니다.
@@ -146,6 +158,8 @@ juru-marble/
 ├─ wrangler.toml       Cloudflare 설정 (정적 파일은 tools/build-cf-assets.js 로 client/·shared/ 만)
 ├─ tools/
 │  ├─ gen-board.js         보드 맵 생성기
+│  ├─ offline.js           오프라인 테스트 서버 실행기 (npm run offline)
+│  ├─ asset-report.js      3D 모델 폴리곤·텍스처 집계 (npm run asset-report)
 │  ├─ build-cf-assets.js   Cloudflare 정적 파일 모음 (client/·shared/ → .cf-assets/)
 │  └─ build-standalone.js  서버까지 브라우저에서 도는 단일 HTML 체험판 → dist/ (net-local.js 사용)
 ├─ start.bat, start-app.bat, start-app.sh   로컬 Node 서버 실행 / 주소창 없는 앱 창
@@ -192,6 +206,9 @@ juru-marble/
 npm test                 # 4인·10턴 / 5인·15턴 / 옵션 OFF 풀게임 자동 테스트 (실제 WebSocket 클라이언트)
 npm run test:reconnect   # 접속 종료·재접속·방장 위임 테스트
 npm run test:cf          # 위 두 테스트를 Cloudflare 서버(wrangler dev)를 대상으로 실행
+npm run test:offline     # 외부 주소(CDN·웹 글꼴) 사용 검사 + 필요한 파일이 모두 로컬에서 나오는지
+npm run check            # 위 4가지 한 번에 (push 전 필수)
+npm run asset-report     # 3D 모델 폴리곤·텍스처 항목별 집계 + 예산 비교 (docs/art/ASSET_BUDGET.md)
 npm run test:live -- <주소>  # 배포본 점검 (실제 속도, 짧은 게임)
 ```
 `server/` 의 게임 로직은 Node 전용 기능(`node:fs`, `node:crypto` 등)을 쓰지 않습니다. Cloudflare 에서도 그대로 돌아야 하므로 새 코드도 이 규칙을 지켜 주세요.

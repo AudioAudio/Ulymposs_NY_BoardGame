@@ -37,7 +37,9 @@ function transform(id) {
 
 transform('client/js/main.js');
 const board = fs.readFileSync(path.join(ROOT, 'shared/board-data.json'), 'utf8');
-const css = fs.readFileSync(path.join(ROOT, 'client/style.css'), 'utf8');
+// 글꼴은 단일 HTML 안에 data: URL 로 넣음 (인터넷·서버 없이 열어도 같은 글꼴)
+const css = fs.readFileSync(path.join(ROOT, 'client/style.css'), 'utf8')
+  .replace(/url\('(assets\/fonts\/[^']+\.woff2)'\)/g, (_, f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'client', f)).toString('base64')})`);
 let html = fs.readFileSync(path.join(ROOT, 'client/index.html'), 'utf8');
 const bundle = `
 window.__JURU_LOCAL__ = true;
@@ -50,6 +52,7 @@ ${[...mods].map(([k, v]) => `    ${JSON.stringify(k)}: ${v},`).join('\n')}
   function __req(id) { if (!(id in __cache)) { __cache[id] = __defs[id](); } return __cache[id]; }
   __req('client/js/main.js');
 })();`.replace(/<\/script/gi, '<\\/script');
+html = html.replace(/<link rel="preload"[^>]*>\n?/g, '');
 html = html.replace('<link rel="stylesheet" href="style.css" />', `<style>\n${css}\n</style>`);
 html = html.replace('<script type="module" src="js/main.js"></script>', `<script>${bundle}</script>`);
 html = html.replace('<title>주루마블 JURU MARBLE</title>', '<title>주루마블 JURU MARBLE (체험판)</title>');

@@ -14,6 +14,8 @@ const MG_PHASES = new Set(['MINIGAME_INSTRUCTION', 'MINIGAME_READY', 'MINIGAME_C
 class App {
   async init() {
     const boardData = window.__JURU_BOARD__ || await (await fetch('/shared/board-data.json')).json();
+    // 칸 글자(텍스처)를 Jua 로 그리기 전에 글꼴을 기다림 (최대 3초, 실패해도 진행)
+    try { await Promise.race([Promise.all(['66px Jua', '20px "Gowun Dodum"'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 3000))]); } catch {}
     this.E = new Engine(document.getElementById('gl'));
     this.world = new World(this.E, boardData);
     this.board = new BoardView(this.E, this.world, document.getElementById('labels'));
