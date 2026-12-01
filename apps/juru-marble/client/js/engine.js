@@ -156,6 +156,28 @@ varying vec3 vN; varying vec3 vW; varying vec2 vUV; varying vec4 vC;
 uniform vec3 uColor; uniform vec3 uEmis; uniform float uAlpha; uniform float uUseTex; uniform sampler2D uTex;
 uniform vec3 uSunDir; uniform vec3 uSun; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform vec2 uFogR;
 uniform vec3 uEye; uniform float uMode; uniform float uTime; uniform float uGlow;
+// mode 4 (soft-clay-v1, 캐릭터 전용 머티리얼) — 값은 머티리얼(mesh.clay)에서 옴
+uniform vec3 uCSun, uCSky, uCGround, uCShadow, uCRim, uCSunDir, uCEnv;
+uniform float uCMix, uCAmbK, uCSunK, uCToon, uCBands, uCTh, uCSoft, uCWrap, uCShadowS, uCRimK, uCRimP, uCRimLit, uCBright, uCSat;
+vec3 softClay(vec3 base, vec3 n, vec3 v) { // ToonLab v1 fragment 와 같은 식 (docs/art/shader/soft-clay-v1)
+  float lum = dot(base, vec3(0.299,0.587,0.114));
+  base = mix(vec3(lum), base, uCSat) * uCBright;
+  vec3 L = normalize(uCSunDir);
+  float ndl = dot(n, L);
+  float d = clamp((ndl + uCWrap) / (1.0 + uCWrap), 0.0, 1.0);
+  float q = 0.0;
+  for (int k = 0; k < 5; k++) { if (float(k) >= uCBands) break; float t = uCTh + float(k) * (1.0 - uCTh) / uCBands; q += smoothstep(t - uCSoft, t + uCSoft, d); }
+  q /= uCBands;
+  float dd = mix(d, q, uCToon);
+  vec3 amb = mix(uCGround, uCSky, n.y*0.5 + 0.5);
+  vec3 light = amb*uCAmbK + uCSun*uCSunK*dd + uCShadow*uCShadowS*(1.0 - dd)*0.6;
+  float rim = pow(1.0 - max(dot(n, v), 0.0), uCRimP) * uCRimK;
+  if (uCRimLit > 0.5) rim *= smoothstep(-0.2, 0.4, ndl);
+  vec3 envC = (uCSun*0.5 + uCSky*0.5) / 0.9;
+  vec3 lt = mix(vec3(dot(envC, vec3(0.299,0.587,0.114))), envC, 0.6);
+  vec3 flatC = base * lt * (0.9 + 0.14*(ndl*0.5 + 0.5));
+  return (mix(flatC, base * light, uCMix) + rim*uCRim) * uCEnv; // uCEnv: 낮 = 1, 밤 = 장면 밝기·색 비율
+}
 void main(){
   vec3 n = normalize(vN);
   vec3 base = uColor * vC.rgb;
@@ -173,12 +195,13 @@ void main(){
   float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.18;
   vec3 col = base * (amb*0.62 + uSun*d*0.62) + rim*uSky;
   if (uMode > 1.5 && uMode < 2.5) col = mix(col, base*1.25 + vec3(0.25,0.18,0.05), uGlow);
-  if (uMode > 2.5) { // 음영이 텍스처에 구워진 모델(외부 캐릭터): 거의 평면 조명 — 낮/밤 밝기만 따르고 형태 음영은 아주 약하게
+  if (uMode > 2.5 && uMode < 3.5) { // 음영이 텍스처에 구워진 모델(외부 캐릭터): 거의 평면 조명 — 낮/밤 밝기만 따르고 형태 음영은 아주 약하게
     vec3 envC = (uSun*0.5 + uSky*0.5) / 0.9;            // 낮 ≈ 흰색 1.0, 밤 = 어둡고 푸른빛
     vec3 light = mix(vec3(dot(envC, vec3(0.299,0.587,0.114))), envC, 0.6);
     float wrap = dot(n, normalize(uSunDir))*0.5 + 0.5;
     col = base * light * (0.9 + 0.14*wrap) + rim*0.5*uSky;
   }
+  if (uMode > 3.5) col = softClay(base, n, v);
   col += uEmis;
   float dist = length(uEye - vW);
   float f = clamp((dist - uFogR.x)/(uFogR.y - uFogR.x), 0.0, 1.0);
@@ -212,10 +235,12 @@ export class Engine {
     this.prog = this.program(VS, FS);
     this.loc = {};
     for (const n of ['aPos', 'aNor', 'aUV', 'aCol']) this.loc[n] = gl.getAttribLocation(this.prog, n);
-    for (const n of ['uVP', 'uM', 'uTime', 'uColor', 'uEmis', 'uAlpha', 'uUseTex', 'uTex', 'uSunDir', 'uSun', 'uSky', 'uGround', 'uFog', 'uFogR', 'uEye', 'uMode', 'uGlow']) this.loc[n] = gl.getUniformLocation(this.prog, n);
+    for (const n of ['uVP', 'uM', 'uTime', 'uColor', 'uEmis', 'uAlpha', 'uUseTex', 'uTex', 'uSunDir', 'uSun', 'uSky', 'uGround', 'uFog', 'uFogR', 'uEye', 'uMode', 'uGlow',
+      'uCSun', 'uCSky', 'uCGround', 'uCShadow', 'uCRim', 'uCSunDir', 'uCEnv', 'uCMix', 'uCAmbK', 'uCSunK', 'uCToon', 'uCBands', 'uCTh', 'uCSoft', 'uCWrap', 'uCShadowS', 'uCRimK', 'uCRimP', 'uCRimLit', 'uCBright', 'uCSat']) this.loc[n] = gl.getUniformLocation(this.prog, n);
     this.root = new Node();
     this.cam = { pos: [0, 40, 50], target: [0, 0, 0], fov: 0.75 };
     this.env = { sunDir: [0.4, 0.9, 0.3], sun: hex('#FFF1D6'), sky: hex('#BFE3F5'), ground: hex('#C9B48A'), fog: hex('#CFEAF7'), fogR: [60, 140], glow: 0 };
+    this.envDay = { sun: this.env.sun.slice(), sky: this.env.sky.slice() }; // 낮 기준 (mode 4 의 밤 보정용)
     this.time = 0;
     this.white = this.texFromCanvas(Object.assign(document.createElement('canvas'), { width: 1, height: 1 }));
     this.geoCache = new Map();
@@ -268,7 +293,7 @@ export class Engine {
   }
   mesh(gpu, color = '#ffffff', opts = {}) {
     opts = opts || {};
-    return new Node({ gpu, color: typeof color === 'string' ? hex(color) : color, emis: opts.emis || [0, 0, 0], alpha: opts.alpha ?? 1, tex: opts.tex || null, mode: opts.mode || 0 });
+    return new Node({ gpu, color: typeof color === 'string' ? hex(color) : color, emis: opts.emis || [0, 0, 0], alpha: opts.alpha ?? 1, tex: opts.tex || null, mode: opts.mode || 0, clay: opts.clay || null });
   }
   sphere(r, color, o) { const n = this.mesh(this.shape('sph', () => geoSphere(0.5)), color, o); n.scale = [r * 2, r * 2, r * 2]; return n; }
   box(w, h, d, color, o) { const n = this.mesh(this.shape('box', () => geoBox(1, 1, 1)), color, o); n.scale = [w, h, d]; return n; }
@@ -294,6 +319,22 @@ export class Engine {
     if (node.mesh) out.push(node);
     for (const c of node.children) this.collect(c, out);
   }
+  // mode 4 머티리얼 값 → uniform. 빛 방향은 캐릭터 기준(모델 회전을 따라감): 실험실처럼 늘 같은 쪽에서 비춤
+  setClay(c, world) {
+    const gl = this.gl, L = this.loc;
+    if (!c._u) {
+      const h = (x) => hex(x), az = c.sunAz * Math.PI / 180, el = c.sunEl * Math.PI / 180;
+      c._u = { sun: h(c.sun), sky: h(c.sky), ground: h(c.ground), shadow: h(c.shadowColor), rim: h(c.rimColor), dir: [Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)] };
+    }
+    const u = c._u, [x, y, z] = u.dir;
+    const wd = [world[0] * x + world[4] * y + world[8] * z, world[1] * x + world[5] * y + world[9] * z, world[2] * x + world[6] * y + world[10] * z];
+    gl.uniform3fv(L.uCSunDir, wd); gl.uniform3fv(L.uCSun, u.sun); gl.uniform3fv(L.uCSky, u.sky); gl.uniform3fv(L.uCGround, u.ground);
+    gl.uniform3fv(L.uCShadow, u.shadow); gl.uniform3fv(L.uCRim, u.rim);
+    gl.uniform1f(L.uCMix, c.shadingMix); gl.uniform1f(L.uCAmbK, c.ambK); gl.uniform1f(L.uCSunK, c.sunK); gl.uniform1f(L.uCToon, c.toonAmt);
+    gl.uniform1f(L.uCBands, c.bands); gl.uniform1f(L.uCTh, c.th); gl.uniform1f(L.uCSoft, c.soft); gl.uniform1f(L.uCWrap, c.wrap);
+    gl.uniform1f(L.uCShadowS, c.shadowStr); gl.uniform1f(L.uCRimK, c.rimK); gl.uniform1f(L.uCRimP, c.rimPow); gl.uniform1f(L.uCRimLit, c.rimLitOnly ? 1 : 0);
+    gl.uniform1f(L.uCBright, c.texBright); gl.uniform1f(L.uCSat, c.texSat);
+  }
   render(statics = []) {
     const gl = this.gl, L = this.loc, E = this.env;
     this.resize();
@@ -310,6 +351,10 @@ export class Engine {
     gl.uniform3fv(L.uSunDir, E.sunDir); gl.uniform3fv(L.uSun, E.sun); gl.uniform3fv(L.uSky, E.sky); gl.uniform3fv(L.uGround, E.ground);
     gl.uniform3fv(L.uFog, E.fog); gl.uniform2fv(L.uFogR, E.fogR); gl.uniform3fv(L.uEye, this.cam.pos); gl.uniform1f(L.uGlow, E.glow);
     gl.uniform1i(L.uTex, 0);
+    // mode 4: 낮/밤 정책은 그대로 따르도록, 지금 장면 빛을 낮 기준과 비교한 비율을 곱함 (mode 3 과 같은 밝기·색 계산)
+    const envLt = (sun, sky) => { const c = [0, 1, 2].map((i) => (sun[i] * 0.5 + sky[i] * 0.5) / 0.9); const l = c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114; return c.map((x) => l + (x - l) * 0.6); };
+    const nowLt = envLt(E.sun, E.sky), dayLt = envLt(this.envDay.sun, this.envDay.sky);
+    gl.uniform3fv(L.uCEnv, nowLt.map((x, i) => x / dayLt[i]));
     const list = [];
     this.collect(this.root, list);
     const ident = M4.ident();
@@ -323,6 +368,7 @@ export class Engine {
       gl.uniform3fv(L.uEmis, m.emis || [0, 0, 0]);
       gl.uniform1f(L.uAlpha, m.alpha ?? 1);
       gl.uniform1f(L.uMode, m.mode || 0);
+      if (m.clay) this.setClay(m.clay, it.world);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, m.tex || this.white);
       gl.uniform1f(L.uUseTex, m.tex ? 1 : 0);

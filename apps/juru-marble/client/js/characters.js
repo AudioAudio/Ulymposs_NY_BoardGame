@@ -2,6 +2,7 @@
 // 외부 모델: shared/defs.js 의 modelUrl (loadExternalModel 참고). 완전히 다른 모델로 교체할 때는 같은 인터페이스를 구현하는 클래스를 만들어 createCharacter 에서 반환하면 됩니다.
 import { Node, Geo, hex } from './engine.js';
 import { CHARACTERS } from '/shared/defs.js';
+import { CHARACTER_SHADERS } from './shaders/soft-clay-v1.js';
 
 const SPECIES = {
   cat: { ears: 'cat', fur: '#F7A8C4', inner: '#FFE0EC', muzzle: '#FFF3F7' },
@@ -199,13 +200,17 @@ function fetchModel(E, url) {
   }
   return m.get(url);
 }
+function shaderOff() { try { return new URLSearchParams(location.search).get('shader') === 'flat'; } catch { return false; } }
 export function loadExternalModel(url, ch) {
   fetchModel(ch.E, url).then((parts) => {
     const hide = (n) => { if (n.mesh) n.visible = false; n.children.forEach(hide); };
     hide(ch.P.body);
     const model = new Node();
     // mode 3 = 거의 평면 조명 (음영이 텍스처에 이미 구워져 있어 엔진 음영을 또 얹으면 어둡고 진해 보임)
-    const meshes = parts.map(({ gpu, tex }) => ch.E.mesh(gpu, '#ffffff', { tex, mode: ch.flatModel === false ? 0 : 3 }));
+    // 캐릭터 전용 셰이더(CHARACTER_SHADERS, 예: 토끼 soft-clay-v1 = mode 4)가 있으면 그것, 없으면 평면 조명 mode 3.
+    // 비교·복원용: 주소에 ?shader=flat 을 붙이면 전용 셰이더를 끄고 mode 3 으로 그립니다.
+    const clay = shaderOff() ? null : (ch.clayPreset !== undefined ? ch.clayPreset : CHARACTER_SHADERS[ch.charId]) || null;
+    const meshes = parts.map(({ gpu, tex }) => ch.E.mesh(gpu, '#ffffff', { tex, mode: ch.flatModel === false ? 0 : clay ? 4 : 3, clay }));
     model.add(...meshes);
     ch.P.body.add(model);
     // 화내기 붉은 빛은 모델 전체에 (update 가 P.headMesh.mesh.emis 를 바꾸면 모든 파트가 같은 값을 쓰도록)

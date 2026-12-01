@@ -1,0 +1,12 @@
+// 설날 파스텔 클레이 셰이더 v1 (토끼 전용 후보) — 아트 납품 docs/art/shader/soft-clay-v1/Rabbit_Game_Preset.json 의 값 그대로
+// 엔진 mode 4 로 그립니다 (client/js/engine.js). 공통 셰이더로 확정되기 전까지는 CHARACTER_SHADERS 에 등록된 캐릭터에만 씁니다.
+// bg / tile / outline / outlineColor 는 실험실 미리보기용 값이라 게임에서는 쓰지 않습니다.
+export const SOFT_CLAY_V1 = {
+  shadingMix: 1, ambK: 0.81, sunK: 0.32, toonAmt: 0.08, bands: 3, th: 0.12, soft: 0.22, wrap: 0.35,
+  shadowColor: '#D49BAE', shadowStr: 0.1, rimK: 0.045, rimPow: 3.2, rimColor: '#FFF3ED', rimLitOnly: true,
+  outline: 0, outlineColor: '#4a2c2a', texBright: 1.08, texSat: 0.58,
+  sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FFF2F5', ground: '#F6CCC7',
+};
+
+// 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
+export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1 };
