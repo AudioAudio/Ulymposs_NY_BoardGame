@@ -403,11 +403,18 @@ export class World {
     if (off || !TERRAIN.modelUrl) return;
     fetchModel(this.E, TERRAIN.modelUrl).then((parts) => {
       const meshes = parts.map(({ gpu, tex }) => ({ gpu, color: [1, 1, 1], emis: [0, 0, 0], alpha: 1, tex, mode: TERRAIN.mode }));
-      const old = new Set(this.groundStatics);
-      this.statics = [...meshes, ...this.statics.filter((s) => !old.has(s))];
-      this.groundStatics = meshes;
+      this.baseGround = this.groundStatics; this.terrainMeshes = meshes;
       this.terrainLoaded = true;
+      this.useTerrain(true);
     }).catch((e) => console.warn('[주루마블] 지형 모델을 불러오지 못해 기본 지면을 사용합니다:', TERRAIN.modelUrl, e.message));
+  }
+  // 지형 메시 ↔ 기본 도형 지면 전환 (비교용)
+  useTerrain(on) {
+    if (!this.terrainLoaded) return false;
+    const next = on ? this.terrainMeshes : this.baseGround, cur = new Set(this.groundStatics);
+    this.statics = [...next, ...this.statics.filter((s) => !cur.has(s))];
+    this.groundStatics = next; this.terrainOn = on;
+    return on;
   }
   nodePos(id) { return this.nodes.get(id).pos; }
   setNight(n) { this.nightTarget = n ? 1 : 0; }
