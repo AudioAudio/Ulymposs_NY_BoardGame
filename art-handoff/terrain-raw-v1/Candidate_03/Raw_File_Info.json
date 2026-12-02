@@ -1,0 +1,20 @@
+{
+  "source_file": "Terrain_Candidate_03.glb",
+  "triangles": 7872,
+  "mesh_count": 1,
+  "material_count": 1,
+  "skin_count": 0,
+  "animation_count": 0,
+  "textures": [
+    {
+      "path": "Textures/Texture_01.jpg",
+      "original_name": "Texture_01",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG"
+    }
+  ],
+  "extensions_used": []
+}

@@ -1,0 +1,13 @@
+{
+  "idempotency_key": "jurumarble-terrain-aligned-v1-20261202-c",
+  "family": "hd",
+  "model_version": "v3.1-20260211",
+  "prompt_text": "A bare circular terrain sheet for a miniature winter boardgame, flat muted light pastel sage-green felt meadow with sparse soft ivory snow patches. Thin perfectly level circular disc with a smooth gently downturned outer bevel and one extremely low broad rounded dome molded into the surface slightly off center. The dome rises only 2.4 percent of the disc diameter and has a soft ivory snow cap. The terrain is empty and open. Large uninterrupted pale sage grass areas and smaller warm ivory snow patches painted flat on the felt. Very soft matte clay and felt appearance, smooth surface, subdued contrast. No debris or raised ridges. No objects anywhere.",
+  "negative_prompt": "buildings, shrine, temple, pagoda, houses, trees, bushes, grass blades, paths, roads, trails, tile, pond, lake, river, stream, bridge, stairs, walls, fences, decoration, figures, props, mountains, multiple hills, rocks, boulders, cliffs, sharp ridges, realistic geology, rough terrain, gritty textures, photorealism, strong normal detail, saturated colors, metallic shine, thick pedestal, peak, cone, pointed hill, crag, jagged surface, cliff, steep mound, piles, irregular edge, rocky flecks, gravel, grass tufts, noisy relief, embossed scene",
+  "face_limit": 9000,
+  "texture": true,
+  "texture_quality": "standard",
+  "pbr": false,
+  "quad": false,
+  "delight": false
+}

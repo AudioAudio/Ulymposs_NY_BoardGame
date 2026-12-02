@@ -1,0 +1,61 @@
+{
+  "triangles": 7872,
+  "hill_center_gltf": [
+    -7.06,
+    0,
+    -25.11
+  ],
+  "hill_radius": 15,
+  "hill_height": 4.6000000000000005,
+  "outer_diameter": 190.0,
+  "bottom_y": -1.2,
+  "flat_max_abs_y": 1.1444091796875e-05,
+  "flat_sample_count": 2897,
+  "analytic_max_error_y": 0.1454461174399378,
+  "analytic_sample_count": 70679,
+  "guide_max_error_y": 0.03782162475585937,
+  "guide_sample_count": 70525,
+  "guide_overlay_removed_display_offset": 0.002,
+  "node_samples": 12000,
+  "max_node_excess_y": 7.62939453125e-06,
+  "exports_blender_reimport": {
+    "glb": {
+      "triangles": 7872,
+      "mesh_count": 1,
+      "material_count": 1,
+      "hill_center_y": 4.599998474121094,
+      "five_flat_heights": [
+        -3.814697265625e-06,
+        0.0,
+        -3.814697265625e-06,
+        0.0,
+        0.0
+      ],
+      "texture_size": [
+        2048,
+        2048
+      ],
+      "rigged": false,
+      "animated": false
+    },
+    "fbx": {
+      "triangles": 7872,
+      "mesh_count": 1,
+      "material_count": 1,
+      "hill_center_y": 4.599994659423828,
+      "five_flat_heights": [
+        -3.814697265625e-06,
+        7.62939453125e-06,
+        3.814697265625e-06,
+        0.0,
+        0.0
+      ],
+      "texture_size": [
+        2048,
+        2048
+      ],
+      "rigged": false,
+      "animated": false
+    }
+  }
+}
