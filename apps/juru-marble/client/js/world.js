@@ -60,8 +60,12 @@ export const DICE_TOP = { 1: [0, 0, 0], 6: [Math.PI, 0, 0], 3: [0, 0, Math.PI / 
 
 const DAY = { sun: '#FFF1D6', sky: '#BFE3F5', ground: '#D8C49A', fog: '#CFEAF7', sunDir: [0.4, 0.9, 0.3] };
 // 지형 메시 (지면 + 산신당 언덕, 게임 좌표 그대로). 원본·검수: art-src/world/terrain/ , 변환: tools/glb-to-mesh.js --keep
-// mode: 엔진 셰이더 모드 (0 = 기본 조명)
-export const TERRAIN = { modelUrl: 'assets/world/terrain/terrain.json', mode: 0 };
+// mode: 엔진 셰이더 모드 (0 = 기본 조명). variants: 비교용 후보들, use: 기본으로 쓸 후보 (주소 ?terrain=old|03|04 로 바꿔 보기)
+export const TERRAIN = {
+  use: '03', mode: 0,
+  variants: { '03': 'assets/world/terrain/terrain.json', '04': 'assets/world/terrain_c04/terrain.json' },
+  get modelUrl() { return this.variants[this.use] || null; },
+};
 const NIGHT = { sun: '#7E8FD0', sky: '#3B4C86', ground: '#2E2A40', fog: '#1E2748', sunDir: [-0.3, 0.8, -0.4] };
 
 export class World {
@@ -398,23 +402,29 @@ export class World {
   // 지형 메시(지면 + 산신당 언덕)로 기본 도형 지면 교체. 실패하면 기본 도형 지면을 그대로 씁니다.
   // 비교용: 주소에 ?terrain=old 를 붙이면 기본 도형 지면으로 그립니다.
   loadTerrain() {
-    let off = false;
-    try { off = new URLSearchParams(location.search).get('terrain') === 'old'; } catch { off = true; }
-    if (off || !TERRAIN.modelUrl) return;
-    fetchModel(this.E, TERRAIN.modelUrl).then((parts) => {
-      const meshes = parts.map(({ gpu, tex }) => ({ gpu, color: [1, 1, 1], emis: [0, 0, 0], alpha: 1, tex, mode: TERRAIN.mode }));
-      this.baseGround = this.groundStatics; this.terrainMeshes = meshes;
-      this.terrainLoaded = true;
-      this.useTerrain(true);
-    }).catch((e) => console.warn('[주루마블] 지형 모델을 불러오지 못해 기본 지면을 사용합니다:', TERRAIN.modelUrl, e.message));
+    this.baseGround = this.groundStatics; this.terrainMeshes = {};
+    let pick = TERRAIN.use;
+    try { pick = new URLSearchParams(location.search).get('terrain') || pick; } catch { pick = 'old'; } // Node(리포트)에서는 불러오지 않음
+    if (pick !== 'old') this.useTerrain(TERRAIN.variants[pick] ? pick : TERRAIN.use);
   }
-  // 지형 메시 ↔ 기본 도형 지면 전환 (비교용)
-  useTerrain(on) {
-    if (!this.terrainLoaded) return false;
-    const next = on ? this.terrainMeshes : this.baseGround, cur = new Set(this.groundStatics);
-    this.statics = [...next, ...this.statics.filter((s) => !cur.has(s))];
-    this.groundStatics = next; this.terrainOn = on;
-    return on;
+  // 지면 전환: 'old' = 기본 도형 지면, 그 외 = TERRAIN.variants 의 후보 (처음 고를 때 불러옴). 실패하면 기본 지면 유지.
+  async useTerrain(key) {
+    let next = this.baseGround;
+    if (key !== 'old') {
+      const url = TERRAIN.variants[key];
+      if (!url) return this.terrainKey;
+      if (!this.terrainMeshes[key]) {
+        try {
+          const parts = await fetchModel(this.E, url);
+          this.terrainMeshes[key] = parts.map(({ gpu, tex }) => ({ gpu, color: [1, 1, 1], emis: [0, 0, 0], alpha: 1, tex, mode: TERRAIN.mode }));
+        } catch (e) { console.warn('[주루마블] 지형 모델을 불러오지 못해 기본 지면을 사용합니다:', url, e.message); return this.terrainKey; }
+      }
+      next = this.terrainMeshes[key];
+    }
+    const cur = new Set(this.groundStatics);
+    this.statics = [...next, ...this.statics.filter((x) => !cur.has(x))];
+    this.groundStatics = next; this.terrainKey = key; this.terrainLoaded = key !== 'old';
+    return key;
   }
   nodePos(id) { return this.nodes.get(id).pos; }
   setNight(n) { this.nightTarget = n ? 1 : 0; }

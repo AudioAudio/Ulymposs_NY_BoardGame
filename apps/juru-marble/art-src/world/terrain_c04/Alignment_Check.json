@@ -1,0 +1,41 @@
+{
+  "triangles": 8832,
+  "hill_center_gltf": [
+    -7.06,
+    0,
+    -25.11
+  ],
+  "hill_radius": 15,
+  "hill_height": 4.6000000000000005,
+  "outer_diameter": 190.0,
+  "bottom_y": -1.2,
+  "flat_max_abs_y": 7.62939453125e-06,
+  "flat_sample_count": 2021,
+  "analytic_max_error_y": 0.1454461174399378,
+  "analytic_sample_count": 70679,
+  "guide_max_error_y": 0.03782162475585937,
+  "guide_sample_count": 70525,
+  "guide_overlay_removed_display_offset": 0.002,
+  "node_samples": 12000,
+  "max_node_excess_y": 7.62939453125e-06,
+  "compared_to_candidate_03": {
+    "glb": {
+      "triangles": 8832,
+      "protected_samples": 19109,
+      "max_play_area_height_delta": 9.5367431640625e-06,
+      "background_height_bounds": [
+        0.0024700164794921875,
+        1.8502979278564453
+      ]
+    },
+    "fbx": {
+      "triangles": 8832,
+      "protected_samples": 19109,
+      "max_play_area_height_delta": 2.09808349609375e-05,
+      "background_height_bounds": [
+        0.00246429443359375,
+        1.8502845764160156
+      ]
+    }
+  }
+}
