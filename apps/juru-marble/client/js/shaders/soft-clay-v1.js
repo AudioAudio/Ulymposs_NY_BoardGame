@@ -8,5 +8,9 @@ export const SOFT_CLAY_V1 = {
   sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FFF2F5', ground: '#F6CCC7',
 };
 
+// 제울스 v1 — soft-clay-v1 을 그대로 쓰되 채도·밝기 보정만 완화 (토끼 값 texSat 0.58 은 아이보리 한복·금장식·얼굴이 흐려짐)
+//   비교 검수: docs/art/characters/jeuls/v1/REVIEW.md
+export const SOFT_CLAY_V1_JEULS = { ...SOFT_CLAY_V1, texBright: 1.04, texSat: 0.85 };
+
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
-export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1 };
+export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS };
