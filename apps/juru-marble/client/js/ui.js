@@ -162,7 +162,12 @@ export class UI {
     const { root, close } = this.modal(`<h2>⛔ 게임 즉시 종료</h2>
       <p style="font-size:26px;text-align:center">진행 중인 게임을 바로 끝내고<br><b>모든 플레이어·관전자</b>를 메인 화면으로 돌려보냅니다.<br>결과는 저장되지 않고, 방도 사라집니다.</p>
       <div class="row" style="justify-content:center;gap:20px"><button class="btn" id="e-yes" style="background:#C0392B">종료하기</button><button class="btn wood-btn" id="e-no">취소</button></div>`);
-    root.querySelector('#e-yes').onclick = () => { close(); this.app.net.send({ t: 'endGame' }); };
+    root.querySelector('#e-yes').onclick = () => {
+      close();
+      this.app.net.send({ t: 'endGame' });
+      // 서버 응답(roomClosed)이 3초 안에 없으면 적어도 내 화면은 메인으로 돌려보냄
+      setTimeout(() => { if (this.app.room) { console.warn('[juru] endGame: 서버 응답 없음 → 혼자 나감'); this.toast('서버 응답이 없어 내 화면만 메인으로 돌아갑니다.', true); this.app.leave(); } }, 3000);
+    };
     root.querySelector('#e-no').onclick = close;
   }
   howtoDialog() {
