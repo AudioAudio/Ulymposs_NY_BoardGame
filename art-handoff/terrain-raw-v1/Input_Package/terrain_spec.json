@@ -1,0 +1,579 @@
+{
+ "units": "1 unit = 1 game unit (glTF Y-up, right-handed; same axes as apps/juru-marble world)",
+ "groundY": "y = height*0.92*sqrt(1-d^2) if d<1 else 0, d = dist(x,z to hill.center)/hill.radius  (client/js/world.js World.groundY)",
+ "ground": {
+  "outerRadius": 95.0,
+  "villageRadius": 78.0,
+  "topY": 0.0,
+  "edgeLipBottomY": -1.2
+ },
+ "hill": {
+  "center": [
+   -7.06,
+   0,
+   -25.11
+  ],
+  "radius": 15,
+  "height": 5
+ },
+ "pond_keep_flat": {
+  "center": [
+   -17.01,
+   0,
+   3.38
+  ],
+  "radius": 8.6
+ },
+ "tolerances": {
+  "flat_area_abs_y": 0.08,
+  "hill_inside_r15_abs_y": 0.15,
+  "hill_toe_r15_to_r17_max_y": 0.25,
+  "node_rule": "within 1.2 of any node center terrain y must be <= max(groundY, node.y) + 0.02 (never rise above the current ground under tiles/paths)"
+ },
+ "nodes": [
+  {
+   "id": 1,
+   "pos": [
+    0,
+    0,
+    28
+   ],
+   "route": "main",
+   "zone": "A"
+  },
+  {
+   "id": 2,
+   "pos": [
+    4.73,
+    0,
+    28.75
+   ],
+   "route": "main",
+   "zone": "A"
+  },
+  {
+   "id": 3,
+   "pos": [
+    9.48,
+    0,
+    29.25
+   ],
+   "route": "main",
+   "zone": "A"
+  },
+  {
+   "id": 4,
+   "pos": [
+    14.18,
+    0,
+    28.44
+   ],
+   "route": "main",
+   "zone": "A"
+  },
+  {
+   "id": 5,
+   "pos": [
+    18.61,
+    0,
+    26.66
+   ],
+   "route": "main",
+   "zone": "B"
+  },
+  {
+   "id": 6,
+   "pos": [
+    22.67,
+    0,
+    24.14
+   ],
+   "route": "main",
+   "zone": "B"
+  },
+  {
+   "id": 7,
+   "pos": [
+    26.02,
+    0,
+    20.74
+   ],
+   "route": "main",
+   "zone": "B"
+  },
+  {
+   "id": 8,
+   "pos": [
+    28.59,
+    0,
+    16.71
+   ],
+   "route": "main",
+   "zone": "B"
+  },
+  {
+   "id": 9,
+   "pos": [
+    30.54,
+    0,
+    12.34
+   ],
+   "route": "main",
+   "zone": "B"
+  },
+  {
+   "id": 10,
+   "pos": [
+    31.8,
+    0,
+    7.73
+   ],
+   "route": "main",
+   "zone": "B"
+  },
+  {
+   "id": 11,
+   "pos": [
+    32.25,
+    0,
+    2.97
+   ],
+   "route": "main",
+   "zone": "B"
+  },
+  {
+   "id": 12,
+   "pos": [
+    32.02,
+    0,
+    -1.81
+   ],
+   "route": "main",
+   "zone": "C"
+  },
+  {
+   "id": 13,
+   "pos": [
+    31.13,
+    0,
+    -6.5
+   ],
+   "route": "main",
+   "zone": "C"
+  },
+  {
+   "id": 14,
+   "pos": [
+    29.54,
+    0,
+    -11.01
+   ],
+   "route": "main",
+   "zone": "C"
+  },
+  {
+   "id": 15,
+   "pos": [
+    27.25,
+    -0.01,
+    -15.21
+   ],
+   "route": "main",
+   "zone": "C"
+  },
+  {
+   "id": 16,
+   "pos": [
+    24.36,
+    -0.07,
+    -19.02
+   ],
+   "route": "main",
+   "zone": "C"
+  },
+  {
+   "id": 17,
+   "pos": [
+    21,
+    -0.08,
+    -22.42
+   ],
+   "route": "main",
+   "zone": "C"
+  },
+  {
+   "id": 18,
+   "pos": [
+    17.11,
+    0.12,
+    -25.2
+   ],
+   "route": "main",
+   "zone": "C"
+  },
+  {
+   "id": 19,
+   "pos": [
+    12.78,
+    0.46,
+    -27.22
+   ],
+   "route": "main",
+   "zone": "E"
+  },
+  {
+   "id": 20,
+   "pos": [
+    8.22,
+    1.01,
+    -28.68
+   ],
+   "route": "main",
+   "zone": "E"
+  },
+  {
+   "id": 21,
+   "pos": [
+    3.55,
+    1.92,
+    -29.71
+   ],
+   "route": "main",
+   "zone": "E"
+  },
+  {
+   "id": 22,
+   "pos": [
+    -1.21,
+    3.14,
+    -30.18
+   ],
+   "route": "main",
+   "zone": "E"
+  },
+  {
+   "id": 23,
+   "pos": [
+    -5.97,
+    4.17,
+    -29.83
+   ],
+   "route": "main",
+   "zone": "E"
+  },
+  {
+   "id": 24,
+   "pos": [
+    -10.47,
+    4.86,
+    -28.24
+   ],
+   "route": "main",
+   "zone": "E"
+  },
+  {
+   "id": 25,
+   "pos": [
+    -14.47,
+    4.97,
+    -25.63
+   ],
+   "route": "main",
+   "zone": "E"
+  },
+  {
+   "id": 26,
+   "pos": [
+    -17.81,
+    4.27,
+    -22.22
+   ],
+   "route": "main",
+   "zone": "E"
+  },
+  {
+   "id": 27,
+   "pos": [
+    -20.71,
+    3.3,
+    -18.41
+   ],
+   "route": "main",
+   "zone": "F"
+  },
+  {
+   "id": 28,
+   "pos": [
+    -23.43,
+    2.28,
+    -14.48
+   ],
+   "route": "main",
+   "zone": "F"
+  },
+  {
+   "id": 29,
+   "pos": [
+    -25.87,
+    1.24,
+    -10.36
+   ],
+   "route": "main",
+   "zone": "F"
+  },
+  {
+   "id": 30,
+   "pos": [
+    -27.83,
+    0.54,
+    -6
+   ],
+   "route": "main",
+   "zone": "F"
+  },
+  {
+   "id": 31,
+   "pos": [
+    -29.37,
+    0.19,
+    -1.47
+   ],
+   "route": "main",
+   "zone": "F"
+  },
+  {
+   "id": 32,
+   "pos": [
+    -30,
+    -0.01,
+    3.26
+   ],
+   "route": "main",
+   "zone": "F"
+  },
+  {
+   "id": 33,
+   "pos": [
+    -29.37,
+    -0.06,
+    8
+   ],
+   "route": "main",
+   "zone": "F"
+  },
+  {
+   "id": 34,
+   "pos": [
+    -27.78,
+    -0.01,
+    12.5
+   ],
+   "route": "main",
+   "zone": "D"
+  },
+  {
+   "id": 35,
+   "pos": [
+    -25.19,
+    0,
+    16.5
+   ],
+   "route": "main",
+   "zone": "D"
+  },
+  {
+   "id": 36,
+   "pos": [
+    -21.74,
+    0,
+    19.82
+   ],
+   "route": "main",
+   "zone": "D"
+  },
+  {
+   "id": 37,
+   "pos": [
+    -17.97,
+    0,
+    22.77
+   ],
+   "route": "main",
+   "zone": "D"
+  },
+  {
+   "id": 38,
+   "pos": [
+    -13.93,
+    0,
+    25.32
+   ],
+   "route": "main",
+   "zone": "D"
+  },
+  {
+   "id": 39,
+   "pos": [
+    -9.51,
+    0,
+    27.14
+   ],
+   "route": "main",
+   "zone": "D"
+  },
+  {
+   "id": 40,
+   "pos": [
+    -4.78,
+    0,
+    27.77
+   ],
+   "route": "main",
+   "zone": "D"
+  },
+  {
+   "id": 41,
+   "pos": [
+    28.61,
+    0,
+    22.18
+   ],
+   "route": "market",
+   "zone": "B"
+  },
+  {
+   "id": 42,
+   "pos": [
+    32.41,
+    0,
+    18.97
+   ],
+   "route": "market",
+   "zone": "B"
+  },
+  {
+   "id": 43,
+   "pos": [
+    33.18,
+    0,
+    13.98
+   ],
+   "route": "market",
+   "zone": "B"
+  },
+  {
+   "id": 44,
+   "pos": [
+    25.98,
+    -0.03,
+    -7.6
+   ],
+   "route": "secret",
+   "zone": "C"
+  },
+  {
+   "id": 45,
+   "pos": [
+    22.31,
+    -0.05,
+    -14.47
+   ],
+   "route": "secret",
+   "zone": "C"
+  },
+  {
+   "id": 46,
+   "pos": [
+    -1.64,
+    4.24,
+    -32.16
+   ],
+   "route": "stairs",
+   "zone": "E"
+  },
+  {
+   "id": 47,
+   "pos": [
+    -6.43,
+    5.64,
+    -32.58
+   ],
+   "route": "stairs",
+   "zone": "E"
+  },
+  {
+   "id": 48,
+   "pos": [
+    -10.65,
+    5.76,
+    -30.12
+   ],
+   "route": "stairs",
+   "zone": "E"
+  },
+  {
+   "id": 49,
+   "pos": [
+    -17.7,
+    0.35,
+    -1.65
+   ],
+   "route": "pond",
+   "zone": "D"
+  },
+  {
+   "id": 50,
+   "pos": [
+    -16.32,
+    0.35,
+    8.41
+   ],
+   "route": "pond",
+   "zone": "D"
+  }
+ ],
+ "zones": {
+  "A": {
+   "center": [
+    7.1,
+    0,
+    28.61
+   ]
+  },
+  "B": {
+   "center": [
+    27.21,
+    0,
+    15.9
+   ]
+  },
+  "C": {
+   "center": [
+    26.06,
+    -0.01,
+    -14.45
+   ]
+  },
+  "D": {
+   "center": [
+    -17.27,
+    0,
+    21.69
+   ]
+  },
+  "E": {
+   "center": [
+    -3.17,
+    3.1,
+    -27.71
+   ]
+  },
+  "F": {
+   "center": [
+    -26.65,
+    1.07,
+    -5.64
+   ]
+  }
+ }
+}

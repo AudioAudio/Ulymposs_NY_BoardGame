@@ -1,0 +1,13 @@
+{
+  "idempotency_key": "jurumarble-terrain-raw-v1-h31-20261202-b",
+  "family": "hd",
+  "model_version": "v3.1-20260211",
+  "prompt_text": "An isolated, single-piece circular winter board-game terrain disc made of soft handmade matte clay and felt. In side silhouette the disc is extremely wide and almost completely flat, with a thin rounded rolled edge. A single low flattened round cushion swell is molded seamlessly into the otherwise level surface, slightly behind center and a bit left. The mound looks exactly like a broad inverted saucer with a soft dome and a long flat crown, never a peak. Mound width about one sixth of disc diameter, rise less than one fortieth of disc diameter. One broad flattened bump only. Soft continuous shallow curves, almost flat flatlands. Subdued pastel sage green and light muted winter grass, soft ivory snow patches with more on the flattened dome crown, low contrast, diffuse matte surface like smooth felt, subtle palette differences without relief. The whole terrain is bare, empty open ground. Thin solid round base.",
+  "negative_prompt": "buildings, shrine, temple, pagoda, houses, trees, bushes, grass blades, paths, roads, trails, tile, pond, lake, river, stream, bridge, stairs, walls, fences, decoration, figures, props, mountains, multiple hills, rocks, boulders, cliffs, sharp ridges, realistic geology, rough terrain, gritty textures, photorealism, strong normal detail, saturated colors, metallic shine, thick pedestal, peak, cone, pointed hill, crag, jagged surface, cliff, steep mound, piles, irregular edge, rocky flecks, gravel, grass tufts, noisy relief, embossed scene",
+  "face_limit": 9000,
+  "texture": true,
+  "texture_quality": "standard",
+  "pbr": false,
+  "quad": false,
+  "delight": false
+}

@@ -1,0 +1,8 @@
+{
+  "create_time": "2026-12-02T01:33:36.425Z",
+  "model_id": "01a23462-bf2a-7128-a111-fa355307e2c2",
+  "model_version": "v3.1-20260211",
+  "risk_level": "normal",
+  "source_task_id": "01a23461-aaed-7c36-877e-00094d1540b1",
+  "source_task_type": "text_to_model"
+}

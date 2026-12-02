@@ -1,0 +1,35 @@
+{
+  "source_file": "Terrain_Candidate_02.glb",
+  "triangles": 8610,
+  "mesh_count": 1,
+  "material_count": 1,
+  "skin_count": 0,
+  "animation_count": 0,
+  "textures": [
+    {
+      "path": "Textures/Texture_01.jpg",
+      "original_name": "Color_01a23463-603c-7abd-b4c6-b928a2885f0a",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG"
+    }
+  ],
+  "extensions_used": [
+    "KHR_mesh_quantization",
+    "EXT_meshopt_compression"
+  ],
+  "fbx_blender_reimport": {
+    "triangles": 8610,
+    "mesh_count": 1,
+    "armatures": 0,
+    "action_count": 0,
+    "images": {
+      "Color_01a23463-603c-7abd-b4c6-b928a2885f0a": [
+        2048,
+        2048
+      ]
+    }
+  }
+}

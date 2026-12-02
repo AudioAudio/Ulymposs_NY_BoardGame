@@ -1,0 +1,13 @@
+{
+  "idempotency_key": "jurumarble-terrain-raw-v1-h31-20261202-a",
+  "family": "hd",
+  "model_version": "v3.1-20260211",
+  "prompt_text": "One isolated continuous terrain mesh for a Korean Seollal winter village board-game diorama. A very wide, low, thin circular disc of nearly level ground with a softly rolled felt edge and a plain underside. The disc is about 190 units across in relative proportions. Integrate exactly one smooth low round hill into the surface, slightly offset toward the back and a little to the left. The hill is about 30 units across and rises only about 4.6 units above the flat ground. Its silhouette is a soft flattened rice-cake dome merging gently into the surrounding open plain. Subtle low-saturation pastel winter meadow colors, muted sage and pale yellow-green, with sparse soft-edged organic ivory snow patches and more snow on the hill crest and back slope. Matte soft clay and smooth felt, gently rounded forms, quiet low contrast, minimal surface relief. Ground and a single hill are the entire object. Broad unobstructed flat space. Plain circular perimeter with a shallow rounded lip.",
+  "negative_prompt": "buildings, shrine, temple, pagoda, houses, trees, bushes, grass blades, paths, roads, trails, tile, pond, lake, river, stream, bridge, stairs, walls, fences, decoration, figures, props, mountains, multiple hills, rocks, boulders, cliffs, sharp ridges, realistic geology, rough terrain, gritty textures, photorealism, strong normal detail, saturated colors, metallic shine, thick pedestal",
+  "face_limit": 9000,
+  "texture": true,
+  "texture_quality": "standard",
+  "pbr": false,
+  "quad": false,
+  "delight": false
+}

@@ -1,0 +1,13 @@
+{
+  "create_time": "2026-12-02T01:32:25.722Z",
+  "deadline_time": "2026-12-02T02:02:25.722Z",
+  "model_family": "hd",
+  "model_ids": [
+    "01a23462-bf2a-7128-a111-fa355307e2c2"
+  ],
+  "model_version": "v3.1-20260211",
+  "progress": 100,
+  "status": "success",
+  "task_id": "01a23461-aaed-7c36-877e-00094d1540b1",
+  "task_type": "text_to_model"
+}
