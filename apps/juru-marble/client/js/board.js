@@ -175,11 +175,14 @@ export class BoardView {
           av.hop = null; av.node = h.to; audio.play('step');
           if (!av.hops.length) { av.ch.walking = false; av.rest = av.pos.slice(); av.ch.setAnim('jump', 0.4); }
         }
-      } else if (av.rest) {
-        av.pos = av.pos.map((v, i) => lerp(v, av.rest[i], Math.min(1, dt * 6)));
+      } else {
+        if (av.rest) av.pos = av.pos.map((v, i) => lerp(v, av.rest[i], Math.min(1, dt * 6)));
         av.ch.walking = false;
-        const facing = this.cam.mode === 'result' ? Math.atan2(this.camPos[0] - av.pos[0], this.camPos[2] - av.pos[2]) : av.face;
-        av.face = facing;
+        // 멈춰 있을 때(이동 전·후)는 카메라 쪽(화면 아래)을 바라보고, 이동 중에만 이동 방향을 본다.
+        // 결과 화면은 카메라 위치를 향하고, 그 외에는 카메라 시선 방향의 반대(모두 같은 방향)를 본다.
+        av.face = this.cam.mode === 'result'
+          ? Math.atan2(this.camPos[0] - av.pos[0], this.camPos[2] - av.pos[2])
+          : Math.atan2(this.camPos[0] - this.camTarget[0], this.camPos[2] - this.camTarget[2]);
       }
       av.ch.root.pos = av.pos;
       const cur = av.ch.root.rot[1];
