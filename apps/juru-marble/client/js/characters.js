@@ -180,7 +180,7 @@ function loadImage(src) {
   img.src = src;
   return img.decode().then(() => img);
 }
-function fetchModel(E, url) {
+export function fetchModel(E, url) {
   let m = modelCache.get(E);
   if (!m) { m = new Map(); modelCache.set(E, m); }
   if (!m.has(url)) {

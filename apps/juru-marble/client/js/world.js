@@ -1,7 +1,7 @@
 // 주루마을 3D 월드 — board-data.json 의 노드/구역 정보를 읽어 마을 전체를 자동 배치
 import { Node, StaticBatch, M4, hex, geoBox, geoSphere, geoCyl, geoRoof, lerp } from './engine.js';
 import { TILE_TYPES } from '/shared/defs.js';
-import { buildCreature, NPCS } from './characters.js';
+import { buildCreature, NPCS, fetchModel } from './characters.js';
 
 function seeded(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 const TILE_KEYS = Object.keys(TILE_TYPES);
@@ -59,6 +59,9 @@ export function geoDice() {
 export const DICE_TOP = { 1: [0, 0, 0], 6: [Math.PI, 0, 0], 3: [0, 0, Math.PI / 2], 4: [0, 0, -Math.PI / 2], 2: [-Math.PI / 2, 0, 0], 5: [Math.PI / 2, 0, 0] };
 
 const DAY = { sun: '#FFF1D6', sky: '#BFE3F5', ground: '#D8C49A', fog: '#CFEAF7', sunDir: [0.4, 0.9, 0.3] };
+// 지형 메시 (지면 + 산신당 언덕, 게임 좌표 그대로). 원본·검수: art-src/world/terrain/ , 변환: tools/glb-to-mesh.js --keep
+// mode: 엔진 셰이더 모드 (0 = 기본 조명)
+export const TERRAIN = { modelUrl: 'assets/world/terrain/terrain.json', mode: 0 };
 const NIGHT = { sun: '#7E8FD0', sky: '#3B4C86', ground: '#2E2A40', fog: '#1E2748', sunDir: [-0.3, 0.8, -0.4] };
 
 export class World {
@@ -107,12 +110,15 @@ export class World {
     const roofCache = {};
     this.B = B;
 
-    // 지면
-    B.add(cyl(1, 1, 48), mat([0, -0.6, 0], [0, 0, 0], [78, 1.2, 78]), '#ACCF8C');
-    B.add(cyl(1, 1, 48), mat([0, -0.62, 0], [0, 0, 0], [95, 1.2, 95]), '#8FBF6E');
+    // 기본 도형 지면(원판 2 + 풀밭 패치 26 + 아래 산신당 언덕 구)은 Gd 배치에 따로 모읍니다.
+    // 지형 메시(TERRAIN.modelUrl)를 불러오면 이 배치만 지형 메시로 바꿉니다 (loadTerrain). 높이 계산(groundY)은 그대로.
+    const Gd = new StaticBatch();
+    // 지면 (기본 도형)
+    Gd.add(cyl(1, 1, 48), mat([0, -0.6, 0], [0, 0, 0], [78, 1.2, 78]), '#ACCF8C');
+    Gd.add(cyl(1, 1, 48), mat([0, -0.62, 0], [0, 0, 0], [95, 1.2, 95]), '#8FBF6E');
     for (let i = 0; i < 26; i++) {
       const a = R() * Math.PI * 2, r = 10 + R() * 55;
-      B.add(cyl(1, 1, 18), mat([Math.cos(a) * r, -0.02, Math.sin(a) * r], [0, 0, 0], [3 + R() * 5, 0.05, 3 + R() * 5]), R() < 0.5 ? '#B8D89A' : '#A3C985');
+      Gd.add(cyl(1, 1, 18), mat([Math.cos(a) * r, -0.02, Math.sin(a) * r], [0, 0, 0], [3 + R() * 5, 0.05, 3 + R() * 5]), R() < 0.5 ? '#B8D89A' : '#A3C985');
     }
     // 먼 산
     for (let i = 0; i < 16; i++) {
@@ -121,7 +127,7 @@ export class World {
     }
     // 산신당 언덕
     const hill = this.board.decor.hill;
-    B.add(sph, mat([hill.center[0], -0.4, hill.center[2]], [0, 0, 0], [hill.radius * 2, hill.height * 2 + 0.6, hill.radius * 2]), '#9CC77E');
+    Gd.add(sph, mat([hill.center[0], -0.4, hill.center[2]], [0, 0, 0], [hill.radius * 2, hill.height * 2 + 0.6, hill.radius * 2]), '#9CC77E');
     // 연못
     const pond = this.board.decor.pond;
     B.add(cyl(1, 1, 36), mat([pond.center[0], 0.02, pond.center[2]], [0, 0, 0], [pond.radius + 1.1, 0.1, pond.radius + 1.1]), '#E9D9B3');
@@ -172,7 +178,9 @@ export class World {
       if (n.branch) this.signpost(B, n);
     }
     this.decorate(B, G, cyl, sph, box, mat, roofCache);
-    this.statics = [...B.build(E), ...W.build(E, { mode: 1, alpha: 0.88 }), ...G.build(E, { mode: 2 }), ...T.build(E, { tex: this.atlas })];
+    this.groundStatics = Gd.build(E);
+    this.statics = [...this.groundStatics, ...B.build(E), ...W.build(E, { mode: 1, alpha: 0.88 }), ...G.build(E, { mode: 2 }), ...T.build(E, { tex: this.atlas })];
+    this.loadTerrain();
     this.buildDynamic();
   }
   clearSeg(x, z, r) {
@@ -386,6 +394,20 @@ export class World {
     }
     // 마을 반짝이 (낮의 꽃잎)
     this.petals = [];
+  }
+  // 지형 메시(지면 + 산신당 언덕)로 기본 도형 지면 교체. 실패하면 기본 도형 지면을 그대로 씁니다.
+  // 비교용: 주소에 ?terrain=old 를 붙이면 기본 도형 지면으로 그립니다.
+  loadTerrain() {
+    let off = false;
+    try { off = new URLSearchParams(location.search).get('terrain') === 'old'; } catch { off = true; }
+    if (off || !TERRAIN.modelUrl) return;
+    fetchModel(this.E, TERRAIN.modelUrl).then((parts) => {
+      const meshes = parts.map(({ gpu, tex }) => ({ gpu, color: [1, 1, 1], emis: [0, 0, 0], alpha: 1, tex, mode: TERRAIN.mode }));
+      const old = new Set(this.groundStatics);
+      this.statics = [...meshes, ...this.statics.filter((s) => !old.has(s))];
+      this.groundStatics = meshes;
+      this.terrainLoaded = true;
+    }).catch((e) => console.warn('[주루마블] 지형 모델을 불러오지 못해 기본 지면을 사용합니다:', TERRAIN.modelUrl, e.message));
   }
   nodePos(id) { return this.nodes.get(id).pos; }
   setNight(n) { this.nightTarget = n ? 1 : 0; }

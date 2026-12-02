@@ -1,0 +1,781 @@
+{
+ "source": "dev re-measure, raycast top surface, glTF coords (Y-up)",
+ "bbox_min": [
+  -95.0,
+  -1.2,
+  -95.0
+ ],
+ "bbox_max": [
+  95.0,
+  4.6,
+  95.0
+ ],
+ "max_vertex_radius_xz": 95.0,
+ "grid_samples": 113189,
+ "grid_hits": 113189,
+ "flat_area(r<92, outside hill r17)": {
+  "n": 102720,
+  "max_abs_y": 0.0,
+  "tol": 0.08
+ },
+ "hill_inside_r15_vs_groundY": {
+  "n": 2827,
+  "max_abs_err": 0.1218,
+  "mean_abs_err": 0.004,
+  "p99_abs_err": 0.0289,
+  "tol": 0.15,
+  "worst_xz": [
+   6.5,
+   -31.5
+  ],
+  "worst_d_over_r": 0.999
+ },
+ "hill_d<0.9_vs_groundY": {
+  "max_abs_err": 0.0075
+ },
+ "hill_toe_r15-17": {
+  "n": 802,
+  "max_y": 0.0,
+  "tol_max_y": 0.25
+ },
+ "peak_y_at_hill_center": 4.6,
+ "pond_keep_flat_r8.6": {
+  "n": 927,
+  "max_abs_y": 0.0
+ },
+ "edge_r92-95": {
+  "max_y": 0.0,
+  "min_y_sampled": -0.6711
+ },
+ "edge_profile_[r,min_y,max_y]": [
+  [
+   90,
+   0.0,
+   0.0
+  ],
+  [
+   92,
+   0.0,
+   0.0
+  ],
+  [
+   93,
+   0.0,
+   0.0
+  ],
+  [
+   94,
+   -0.049,
+   -0.04
+  ],
+  [
+   94.5,
+   -0.22,
+   -0.189
+  ],
+  [
+   94.9,
+   -0.697,
+   -0.57
+  ]
+ ],
+ "node_rule": {
+  "nodes": 50,
+  "max_excess": 0.0,
+  "violations": []
+ },
+ "node_detail": [
+  {
+   "id": 1,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 2,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 3,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 4,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 5,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 6,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 7,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 8,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 9,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 10,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 11,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 12,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 13,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 14,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 15,
+   "node_y": -0.01,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 16,
+   "node_y": -0.07,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 17,
+   "node_y": -0.08,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 18,
+   "node_y": 0.12,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.14
+  },
+  {
+   "id": 19,
+   "node_y": 0.46,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.48
+  },
+  {
+   "id": 20,
+   "node_y": 1.01,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.0272
+  },
+  {
+   "id": 21,
+   "node_y": 1.92,
+   "terrain_at_center": 2.9259,
+   "max_excess_over_limit": -0.0206
+  },
+  {
+   "id": 22,
+   "node_y": 3.14,
+   "terrain_at_center": 3.9384,
+   "max_excess_over_limit": -0.0204
+  },
+  {
+   "id": 23,
+   "node_y": 4.17,
+   "terrain_at_center": 4.3528,
+   "max_excess_over_limit": -0.0202
+  },
+  {
+   "id": 24,
+   "node_y": 4.86,
+   "terrain_at_center": 4.374,
+   "max_excess_over_limit": -0.4026
+  },
+  {
+   "id": 25,
+   "node_y": 4.97,
+   "terrain_at_center": 3.9956,
+   "max_excess_over_limit": -0.8062
+  },
+  {
+   "id": 26,
+   "node_y": 4.27,
+   "terrain_at_center": 3.0813,
+   "max_excess_over_limit": -0.844
+  },
+  {
+   "id": 27,
+   "node_y": 3.3,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -1.6812
+  },
+  {
+   "id": 28,
+   "node_y": 2.28,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -2.3
+  },
+  {
+   "id": 29,
+   "node_y": 1.24,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -1.26
+  },
+  {
+   "id": 30,
+   "node_y": 0.54,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.56
+  },
+  {
+   "id": 31,
+   "node_y": 0.19,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.21
+  },
+  {
+   "id": 32,
+   "node_y": -0.01,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 33,
+   "node_y": -0.06,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 34,
+   "node_y": -0.01,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 35,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 36,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 37,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 38,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 39,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 40,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 41,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 42,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 43,
+   "node_y": 0,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 44,
+   "node_y": -0.03,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 45,
+   "node_y": -0.05,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.02
+  },
+  {
+   "id": 46,
+   "node_y": 4.24,
+   "terrain_at_center": 3.703,
+   "max_excess_over_limit": -0.3151
+  },
+  {
+   "id": 47,
+   "node_y": 5.64,
+   "terrain_at_center": 3.9838,
+   "max_excess_over_limit": -1.4867
+  },
+  {
+   "id": 48,
+   "node_y": 5.76,
+   "terrain_at_center": 4.1928,
+   "max_excess_over_limit": -1.4405
+  },
+  {
+   "id": 49,
+   "node_y": 0.35,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.37
+  },
+  {
+   "id": 50,
+   "node_y": 0.35,
+   "terrain_at_center": 0.0,
+   "max_excess_over_limit": -0.37
+  }
+ ],
+ "nodes_terrain_below_node_y_by_>0.3": [
+  19,
+  20,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  46,
+  47,
+  48,
+  49,
+  50
+ ],
+ "hill_sections_[offset,terrain_y,groundY]": {
+  "X": [
+   [
+    -18.0,
+    0.0,
+    0.0
+   ],
+   [
+    -17.0,
+    0.0,
+    0.0
+   ],
+   [
+    -16.0,
+    0.0,
+    0.0
+   ],
+   [
+    -15.0,
+    0.0,
+    0.0
+   ],
+   [
+    -14.0,
+    1.648,
+    1.651
+   ],
+   [
+    -13.0,
+    2.295,
+    2.295
+   ],
+   [
+    -12.0,
+    2.758,
+    2.76
+   ],
+   [
+    -11.0,
+    3.126,
+    3.127
+   ],
+   [
+    -10.0,
+    3.427,
+    3.429
+   ],
+   [
+    -9.0,
+    3.678,
+    3.68
+   ],
+   [
+    -8.0,
+    3.89,
+    3.891
+   ],
+   [
+    -7.0,
+    4.067,
+    4.068
+   ],
+   [
+    -6.0,
+    4.215,
+    4.216
+   ],
+   [
+    -5.0,
+    4.336,
+    4.337
+   ],
+   [
+    -4.0,
+    4.432,
+    4.433
+   ],
+   [
+    -3.0,
+    4.506,
+    4.507
+   ],
+   [
+    -2.0,
+    4.558,
+    4.559
+   ],
+   [
+    -1.0,
+    4.589,
+    4.59
+   ],
+   [
+    0.0,
+    4.6,
+    4.6
+   ],
+   [
+    1.0,
+    4.589,
+    4.59
+   ],
+   [
+    2.0,
+    4.558,
+    4.559
+   ],
+   [
+    3.0,
+    4.506,
+    4.507
+   ],
+   [
+    4.0,
+    4.432,
+    4.433
+   ],
+   [
+    5.0,
+    4.336,
+    4.337
+   ],
+   [
+    6.0,
+    4.215,
+    4.216
+   ],
+   [
+    7.0,
+    4.067,
+    4.068
+   ],
+   [
+    8.0,
+    3.89,
+    3.891
+   ],
+   [
+    9.0,
+    3.678,
+    3.68
+   ],
+   [
+    10.0,
+    3.427,
+    3.429
+   ],
+   [
+    11.0,
+    3.126,
+    3.127
+   ],
+   [
+    12.0,
+    2.758,
+    2.76
+   ],
+   [
+    13.0,
+    2.295,
+    2.295
+   ],
+   [
+    14.0,
+    1.648,
+    1.651
+   ],
+   [
+    15.0,
+    0.0,
+    0.0
+   ],
+   [
+    16.0,
+    0.0,
+    0.0
+   ],
+   [
+    17.0,
+    0.0,
+    0.0
+   ],
+   [
+    18.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "Z": [
+   [
+    -18.0,
+    0.0,
+    0.0
+   ],
+   [
+    -17.0,
+    0.0,
+    0.0
+   ],
+   [
+    -16.0,
+    0.0,
+    0.0
+   ],
+   [
+    -15.0,
+    0.0,
+    0.0
+   ],
+   [
+    -14.0,
+    1.648,
+    1.651
+   ],
+   [
+    -13.0,
+    2.295,
+    2.295
+   ],
+   [
+    -12.0,
+    2.758,
+    2.76
+   ],
+   [
+    -11.0,
+    3.126,
+    3.127
+   ],
+   [
+    -10.0,
+    3.427,
+    3.429
+   ],
+   [
+    -9.0,
+    3.678,
+    3.68
+   ],
+   [
+    -8.0,
+    3.89,
+    3.891
+   ],
+   [
+    -7.0,
+    4.067,
+    4.068
+   ],
+   [
+    -6.0,
+    4.215,
+    4.216
+   ],
+   [
+    -5.0,
+    4.336,
+    4.337
+   ],
+   [
+    -4.0,
+    4.432,
+    4.433
+   ],
+   [
+    -3.0,
+    4.506,
+    4.507
+   ],
+   [
+    -2.0,
+    4.558,
+    4.559
+   ],
+   [
+    -1.0,
+    4.589,
+    4.59
+   ],
+   [
+    0.0,
+    4.6,
+    4.6
+   ],
+   [
+    1.0,
+    4.589,
+    4.59
+   ],
+   [
+    2.0,
+    4.558,
+    4.559
+   ],
+   [
+    3.0,
+    4.506,
+    4.507
+   ],
+   [
+    4.0,
+    4.432,
+    4.433
+   ],
+   [
+    5.0,
+    4.336,
+    4.337
+   ],
+   [
+    6.0,
+    4.215,
+    4.216
+   ],
+   [
+    7.0,
+    4.067,
+    4.068
+   ],
+   [
+    8.0,
+    3.89,
+    3.891
+   ],
+   [
+    9.0,
+    3.678,
+    3.68
+   ],
+   [
+    10.0,
+    3.427,
+    3.429
+   ],
+   [
+    11.0,
+    3.126,
+    3.127
+   ],
+   [
+    12.0,
+    2.758,
+    2.76
+   ],
+   [
+    13.0,
+    2.295,
+    2.295
+   ],
+   [
+    14.0,
+    1.648,
+    1.651
+   ],
+   [
+    15.0,
+    0.0,
+    0.0
+   ],
+   [
+    16.0,
+    0.0,
+    0.0
+   ],
+   [
+    17.0,
+    0.0,
+    0.0
+   ],
+   [
+    18.0,
+    0.0,
+    0.0
+   ]
+  ]
+ }
+}

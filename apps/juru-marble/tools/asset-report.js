@@ -23,7 +23,7 @@ const ctx2d = new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => ({})), set: 
 globalThis.document = { createElement: () => ({ width: 1, height: 1, getContext: () => ctx2d }) };
 
 const { Engine, Node, StaticBatch } = await import(pathToFileURL(path.join(ROOT, 'client/js/engine.js')).href);
-const { World } = await import(pathToFileURL(path.join(ROOT, 'client/js/world.js')).href);
+const { World, TERRAIN } = await import(pathToFileURL(path.join(ROOT, 'client/js/world.js')).href);
 const { buildCreature, NPCS } = await import(pathToFileURL(path.join(ROOT, 'client/js/characters.js')).href);
 const { CHARACTERS } = await import(pathToFileURL(path.join(ROOT, 'shared/defs.js')).href);
 const { CONFIG } = await import(pathToFileURL(path.join(ROOT, 'shared/config.js')).href).catch(() => ({}));
@@ -97,8 +97,22 @@ const countNode = (n, onlyVisible = false) => {
 };
 
 // ---- 결과 모으기 ----
-const rows = [...stats].map(([label, s]) => ({ label, tris: Math.round(s.tris), verts: s.verts, instances: calls.get(label) || null, parts: s.parts }))
-  .sort((a, b) => b.tris - a.tris);
+let rows = [...stats].map(([label, s]) => ({ label, tris: Math.round(s.tris), verts: s.verts, instances: calls.get(label) || null, parts: s.parts }));
+// 지형 메시가 연결되어 있으면 게임에서는 기본 도형 지면·언덕 대신 그것을 그림 → 리포트도 지형 메시 값으로 바꿔 셈
+let terrainInfo = null;
+if (TERRAIN?.modelUrl) {
+  const file = path.join(ROOT, 'client', TERRAIN.modelUrl);
+  if (fs.existsSync(file)) {
+    const d = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const parts = d.format === 'juru-mesh-2' ? d.parts : [d];
+    const tris = parts.reduce((a, p) => a + p.idx.length / 3, 0), verts = parts.reduce((a, p) => a + p.pos.length / 3, 0);
+    const texs = [...new Set(parts.map((p) => p.texture).filter(Boolean))].map((t) => ({ file: t, ...imageSize(path.join(path.dirname(file), t)), kb: Math.round(fs.statSync(path.join(path.dirname(file), t)).size / 1024) }));
+    terrainInfo = { file: TERRAIN.modelUrl, tris, verts, parts: parts.length, textures: texs, fileKB: Math.round(fs.statSync(file).size / 1024) };
+    rows = rows.filter((r) => !['지면 (기본 도형)', '산신당 언덕'].includes(r.label));
+    rows.push({ label: `지형 메시 (지면 + 산신당 언덕, ${path.basename(file)})`, tris, verts, instances: 1, parts: parts.length });
+  }
+}
+rows.sort((a, b) => b.tris - a.tris);
 const worldTris = rows.reduce((a, r) => a + r.tris, 0);
 const staticDraws = world.statics.length;
 
@@ -157,7 +171,7 @@ const scene = {
 const dirSize = (d) => !fs.existsSync(d) ? 0 : fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? dirSize(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
 const assetsMB = dirSize(path.join(ROOT, 'client/assets')) / 1048576;
 
-const out = { worldTris, staticDraws, rows, npcRows, dyn, charRows, scene, assetsMB, budget: BUDGET, maxPlayersConfig: CONFIG?.maxPlayers };
+const out = { worldTris, staticDraws, rows, terrain: terrainInfo, npcRows, dyn, charRows, scene, assetsMB, budget: BUDGET, maxPlayersConfig: CONFIG?.maxPlayers };
 if (process.argv.includes('--json')) { console.log(JSON.stringify(out, null, 2)); process.exit(0); }
 
 const f = (n) => Math.round(n).toLocaleString('en-US');
@@ -167,6 +181,7 @@ console.log('| 항목 | 개수 | 삼각형 합계 | 1개당 |');
 console.log('|---|---:|---:|---:|');
 for (const r of rows) console.log(`| ${r.label} | ${r.instances ?? '-'} | ${f(r.tris)} | ${r.instances ? f(r.tris / r.instances) : '-'} |`);
 console.log(`| **월드 합계** | | **${f(worldTris)}** | |  (정적 드로우콜 ${staticDraws}, 예산 ${f(BUDGET.worldTris)}${warn(worldTris, BUDGET.worldTris)})`);
+if (terrainInfo) console.log(`지형 메시: ${terrainInfo.file} — 삼각형 ${f(terrainInfo.tris)} (예산 9,000${warn(terrainInfo.tris, 9000)}), 파트 ${terrainInfo.parts}, 텍스처 ${terrainInfo.textures.map((t) => `${t.file} ${t.w}×${t.h} ${t.kb}KB`).join(', ')}, 파일 ${terrainInfo.fileKB}KB`);
 console.log('\n=== 캐릭터 (플레이어) ===');
 for (const r of charRows) {
   const ext = r.kind.startsWith('외부');

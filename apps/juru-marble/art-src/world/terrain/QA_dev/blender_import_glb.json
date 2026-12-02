@@ -1,0 +1,49 @@
+{
+ "file": "Terrain_Candidate_03.glb",
+ "opened": true,
+ "objects": {
+  "MESH": 1
+ },
+ "mesh_count": 1,
+ "armatures": 0,
+ "actions": 0,
+ "shape_keys": 0,
+ "uv_layers": [
+  "UVMap"
+ ],
+ "material_count": 1,
+ "triangles": 7872,
+ "images": [
+  {
+   "name": "Texture_01",
+   "size": [
+    2048,
+    2048
+   ],
+   "loaded": true,
+   "packed": true,
+   "linked_to": [
+    "Base Color@Principled BSDF"
+   ]
+  }
+ ],
+ "vertices": 3938,
+ "bbox_min": [
+  -95.0,
+  -95.0,
+  -1.2
+ ],
+ "bbox_max": [
+  95.0,
+  95.0,
+  4.6
+ ],
+ "size_xyz_blender": [
+  190.0,
+  190.0,
+  5.8
+ ],
+ "radius_xy": 95.0,
+ "height_total": 5.8,
+ "height_to_diameter": 0.0305
+}

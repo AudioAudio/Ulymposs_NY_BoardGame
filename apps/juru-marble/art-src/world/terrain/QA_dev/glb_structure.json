@@ -1,0 +1,1 @@
+{"extensionsUsed":[],"skins":0,"animations":0,"meshes":1,"primitives":1,"nodes":[{"name":"JuruMarble_Terrain","t":[0,0,0],"r":[0,0,0,1],"s":[1,1,1]}],"materials":1,"textures":[{"mime":"image/jpeg","size":[2048,2048],"sha_match_Texture_01":true}],"baseColorLinked":true,"triangles":7872,"attrs":["POSITION","NORMAL","TEXCOORD_0"]}

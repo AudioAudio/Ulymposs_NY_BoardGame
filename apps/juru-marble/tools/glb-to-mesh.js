@@ -1,7 +1,8 @@
 // GLB(glTF 2.0 바이너리) → 주루마블 경량 메시(JSON, juru-mesh-2) 변환기 (개발 도구, 외부 패키지 없음)
-// 사용: node tools/glb-to-mesh.js <입력.glb> <출력.json> [--height 1.9] [--yaw 0] [--texture 파일명.jpg]
+// 사용: node tools/glb-to-mesh.js <입력.glb> <출력.json> [--height 1.9] [--yaw 0] [--texture 파일명.jpg] [--keep]
 //   --height: 전체 높이(받침대 포함). 기본 1.9 = 기존 도형 캐릭터와 비슷한 키
 //   --yaw: 모델이 정면(+Z)을 보지 않으면 Y축으로 돌릴 각도(도)
+//   --keep: 원본 좌표·크기를 그대로 둡니다(가운데 정렬·높이 맞춤 안 함). 게임 좌표로 만든 월드 에셋(지형 등)용.
 //   --texture: 모든 파트에 쓸 텍스처(출력 json 기준 상대 경로). 생략하면 재질의 baseColorTexture 를
 //              GLB 에서 꺼내 출력 폴더에 저장하고 연결합니다.
 // - 엔진은 Base Color 텍스처만 씁니다. 노멀·메탈릭/러프니스·AO 맵은 무시합니다 (AO 는 Base Color 에 구워 넣기).
@@ -16,6 +17,7 @@ const opt = (name) => { const k = rest.indexOf(name); return k >= 0 ? rest[k + 1
 const targetH = Number(opt('--height') || 1.9);
 const yaw = Number(opt('--yaw') || 0) * Math.PI / 180;
 const texOverride = opt('--texture') || null;
+const keep = rest.includes('--keep');
 const outDir = path.dirname(outPath);
 
 const buf = fs.readFileSync(inPath);
@@ -127,17 +129,17 @@ if (yaw) {
 // 정규화: 바닥 y=0, 가운데 정렬(x·z), 목표 높이
 const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
 all(({ pos }) => { for (let i = 0; i < pos.length; i += 3) for (let a = 0; a < 3; a++) { mn[a] = Math.min(mn[a], pos[i + a]); mx[a] = Math.max(mx[a], pos[i + a]); } });
-const s = targetH / (mx[1] - mn[1]);
-const cx = (mn[0] + mx[0]) / 2, cz = (mn[2] + mx[2]) / 2;
+const s = keep ? 1 : targetH / (mx[1] - mn[1]);
+const cx = keep ? 0 : (mn[0] + mx[0]) / 2, cz = keep ? 0 : (mn[2] + mx[2]) / 2, by = keep ? 0 : mn[1];
 const r = (v, d) => Math.round(v * d) / d;
 all((p) => {
   const { pos, nor } = p;
-  for (let i = 0; i < pos.length; i += 3) { pos[i] = (pos[i] - cx) * s; pos[i + 1] = (pos[i + 1] - mn[1]) * s; pos[i + 2] = (pos[i + 2] - cz) * s; }
+  for (let i = 0; i < pos.length; i += 3) { pos[i] = (pos[i] - cx) * s; pos[i + 1] = (pos[i + 1] - by) * s; pos[i + 2] = (pos[i + 2] - cz) * s; }
   for (let i = 0; i < nor.length; i += 3) { const l = Math.hypot(nor[i], nor[i + 1], nor[i + 2]) || 1; nor[i] /= l; nor[i + 1] /= l; nor[i + 2] /= l; }
   p.pos = pos.map((v) => r(v, 1e4)); p.nor = nor.map((v) => r(v, 1e3)); p.uv = p.uv.map((v) => r(v, 1e4));
 });
 
 fs.writeFileSync(outPath, JSON.stringify({ format: 'juru-mesh-2', source: path.basename(inPath), parts: out }));
 const verts = out.reduce((a, p) => a + p.pos.length / 3, 0);
-console.log(`GLB → ${outPath}: 파트 ${out.length}개, 꼭짓점 ${verts}, 삼각형 ${total}, 원본 크기 ${(mx[0] - mn[0]).toFixed(3)}×${(mx[1] - mn[1]).toFixed(3)}×${(mx[2] - mn[2]).toFixed(3)} → 높이 ${targetH}`);
+console.log(`GLB → ${outPath}: 파트 ${out.length}개, 꼭짓점 ${verts}, 삼각형 ${total}, 원본 크기 ${(mx[0] - mn[0]).toFixed(3)}×${(mx[1] - mn[1]).toFixed(3)}×${(mx[2] - mn[2]).toFixed(3)} → ${keep ? '원본 좌표 유지' : `높이 ${targetH}`}`);
 for (const p of out) console.log(`  - ${p.name}: 삼각형 ${p.idx.length / 3}, 텍스처 ${p.texture || '(없음)'}`);
