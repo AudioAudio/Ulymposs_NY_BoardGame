@@ -11,6 +11,7 @@ const SPECIES = {
   bear: { ears: 'bear', fur: '#B9875A', inner: '#8A5E3B', muzzle: '#E9CFA9' },
   hamster: { ears: 'hamster', fur: '#F4C98F', inner: '#FFB8B8', muzzle: '#FFF5E6' },
   jeuls: { ears: 'none', fur: '#FFE3C8', inner: '#FFE3C8', muzzle: '#FFE3C8' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
+  sseopaistos: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
 };
 
 export const NPCS = {

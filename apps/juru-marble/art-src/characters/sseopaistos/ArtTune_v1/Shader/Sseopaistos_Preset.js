@@ -1,0 +1,26 @@
+// Add to CHARACTER_SHADERS under the approved character ID; existing mode 4.
+export const SOFT_CLAY_V1_SSEOPAISTOS = {
+  "shadingMix": 1,
+  "ambK": 0.79,
+  "sunK": 0.24,
+  "toonAmt": 0.08,
+  "bands": 3,
+  "th": 0.12,
+  "soft": 0.22,
+  "wrap": 0.46,
+  "shadowColor": "#B5B8DD",
+  "shadowStr": 0.1,
+  "rimK": 0.045,
+  "rimPow": 3.2,
+  "rimColor": "#FFF3ED",
+  "rimLitOnly": true,
+  "outline": 0,
+  "outlineColor": "#4a2c2a",
+  "texBright": 1.03,
+  "texSat": 0.96,
+  "sunAz": -30,
+  "sunEl": 50,
+  "sun": "#FFF1DA",
+  "sky": "#F1F4FF",
+  "ground": "#EEDDE0"
+};

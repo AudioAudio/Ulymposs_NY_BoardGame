@@ -12,5 +12,14 @@ export const SOFT_CLAY_V1 = {
 //   비교 검수: docs/art/characters/jeuls/v1/REVIEW.md
 export const SOFT_CLAY_V1_JEULS = { ...SOFT_CLAY_V1, texBright: 1.04, texSat: 0.85 };
 
+// 써파이스토스 v1 — 아트 AI ArtTune v1 납품값 그대로 (art-src/characters/sseopaistos/ArtTune_v1/Shader/Sseopaistos_Preset.js)
+//   비교 검수: docs/art/characters/sseopaistos/v1/REVIEW.md
+export const SOFT_CLAY_V1_SSEOPAISTOS = {
+  shadingMix: 1, ambK: 0.79, sunK: 0.24, toonAmt: 0.08, bands: 3, th: 0.12, soft: 0.22, wrap: 0.46,
+  shadowColor: '#B5B8DD', shadowStr: 0.1, rimK: 0.045, rimPow: 3.2, rimColor: '#FFF3ED', rimLitOnly: true,
+  outline: 0, outlineColor: '#4a2c2a', texBright: 1.03, texSat: 0.96,
+  sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#F1F4FF', ground: '#EEDDE0',
+};
+
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
-export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS };
+export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS };

@@ -1,0 +1,200 @@
+{
+    "asset":  "Sseopaistos",
+    "studio_task_id":  "01a23630-6a6b-73f5-98d9-74eacad25e76",
+    "studio_model":  "v3.1-20260211",
+    "static":  true,
+    "source_heading_adjustment_degrees":  -90.0,
+    "triangle_target":  8000,
+    "triangle_limit":  8999,
+    "triangles":  7960,
+    "triangle_target_met":  true,
+    "files":  {
+                  "Models/Sseopaistos.fbx":  {
+                                                 "bytes":  3897596,
+                                                 "sha256":  "6312cf2f3a8605b10138270ff8418ff9ad1449e5ab98333bbf45aa0b27f3b576",
+                                                 "triangles":  7960,
+                                                 "meshes":  1,
+                                                 "uv_layer_counts":  [
+                                                                         1
+                                                                     ],
+                                                 "pivot_at_world_origin":  true,
+                                                 "bounds_blender_z_up":  [
+                                                                             [
+                                                                                 -0.2920105755329132,
+                                                                                 -0.27822527289390564,
+                                                                                 9.7961034839499916E-09
+                                                                             ],
+                                                                             [
+                                                                                 0.38930511474609375,
+                                                                                 0.29562389850616455,
+                                                                                 1.001372218132019
+                                                                             ]
+                                                                         ],
+                                                 "base_center_xy_offset":  [
+                                                                               -2.8759241104125977E-05,
+                                                                               0.0002921372652053833
+                                                                           ],
+                                                 "base_center_tolerance":  0.015020583125038733,
+                                                 "armatures":  0,
+                                                 "actions":  0,
+                                                 "embedded_png_dimensions":  [
+                                                                                 [
+                                                                                     1024,
+                                                                                     1024
+                                                                                 ],
+                                                                                 [
+                                                                                     1024,
+                                                                                     1024
+                                                                                 ],
+                                                                                 [
+                                                                                     1024,
+                                                                                     1024
+                                                                                 ],
+                                                                                 [
+                                                                                     1024,
+                                                                                     1024
+                                                                                 ]
+                                                                             ],
+                                                 "material_property_connections":  [
+                                                                                       "DiffuseColor",
+                                                                                       "NormalMap",
+                                                                                       "ReflectionFactor",
+                                                                                       "ShininessExponent"
+                                                                                   ]
+                                             },
+                  "Models/Sseopaistos.glb":  {
+                                                 "bytes":  3694884,
+                                                 "sha256":  "fff0f399f8e596433c90a92733f2aea00ce1bc4ed0e7655bfa0f5c23108f4c35",
+                                                 "triangles":  7960,
+                                                 "meshes":  1,
+                                                 "uv_layer_counts":  [
+                                                                         1
+                                                                     ],
+                                                 "pivot_at_world_origin":  true,
+                                                 "bounds_blender_z_up":  [
+                                                                             [
+                                                                                 -0.2920105755329132,
+                                                                                 -0.27822527289390564,
+                                                                                 0.0
+                                                                             ],
+                                                                             [
+                                                                                 0.38930511474609375,
+                                                                                 0.295623779296875,
+                                                                                 1.001372218132019
+                                                                             ]
+                                                                         ],
+                                                 "base_center_xy_offset":  [
+                                                                               -2.8759241104125977E-05,
+                                                                               0.0002921372652053833
+                                                                           ],
+                                                 "base_center_tolerance":  0.015020583271980284,
+                                                 "armatures":  0,
+                                                 "actions":  0,
+                                                 "embedded_pbr_image_dimensions":  [
+                                                                                       [
+                                                                                           1024,
+                                                                                           1024
+                                                                                       ],
+                                                                                       [
+                                                                                           1024,
+                                                                                           1024
+                                                                                       ],
+                                                                                       [
+                                                                                           1024,
+                                                                                           1024
+                                                                                       ]
+                                                                                   ]
+                                             },
+                  "Textures/Sseopaistos_BaseColor.png":  {
+                                                             "bytes":  1659690,
+                                                             "sha256":  "e177156442abc29da8f2c96a4d713262fc8ba6b038f9a3791ac58960e59cbf7b",
+                                                             "dimensions":  [
+                                                                                1024,
+                                                                                1024
+                                                                            ]
+                                                         },
+                  "Textures/Sseopaistos_Metallic.png":  {
+                                                            "bytes":  632607,
+                                                            "sha256":  "7f656e7c7490f8c827e5346d6662a7b7fafa65bb9072ab7d9a6124832d83a156",
+                                                            "dimensions":  [
+                                                                               1024,
+                                                                               1024
+                                                                           ]
+                                                        },
+                  "Textures/Sseopaistos_MetallicRoughness.png":  {
+                                                                     "bytes":  1172431,
+                                                                     "sha256":  "27c77772067d5bad106c96fdb73dcae41fa6b5e6a6c0de8fd1d4b639c57f5c00",
+                                                                     "dimensions":  [
+                                                                                        1024,
+                                                                                        1024
+                                                                                    ]
+                                                                 },
+                  "Textures/Sseopaistos_Normal.png":  {
+                                                          "bytes":  628108,
+                                                          "sha256":  "b1a54cec1f238bee613762ed77cf8639cc597831b407a2ae8824e9a0538adf7c",
+                                                          "dimensions":  [
+                                                                             1024,
+                                                                             1024
+                                                                         ]
+                                                      },
+                  "Textures/Sseopaistos_Roughness.png":  {
+                                                             "bytes":  695153,
+                                                             "sha256":  "5c36d510c7d25dc1f243f3830c75ef71a80ef6f29d475931ed96f8fc07c875c1",
+                                                             "dimensions":  [
+                                                                                1024,
+                                                                                1024
+                                                                            ]
+                                                         },
+                  "Preview/Sseopaistos_back.png":  {
+                                                       "bytes":  677146,
+                                                       "sha256":  "75a0e1715111ac4c05a44ae82291e2be34b94a9a9a63c5fda805130b1f749807",
+                                                       "dimensions":  [
+                                                                          768,
+                                                                          768
+                                                                      ]
+                                                   },
+                  "Preview/Sseopaistos_front.png":  {
+                                                        "bytes":  738173,
+                                                        "sha256":  "950a4675c99eeec7959afd05fbee43c578288fcfde68da5fdca26acbb6dff90c",
+                                                        "dimensions":  [
+                                                                           768,
+                                                                           768
+                                                                       ]
+                                                    },
+                  "Preview/Sseopaistos_left.png":  {
+                                                       "bytes":  677125,
+                                                       "sha256":  "454873e9d3fe9f1c13a8de3e077e1fb1f86c9ec0e4c4d3ba3f1dfade0937a028",
+                                                       "dimensions":  [
+                                                                          768,
+                                                                          768
+                                                                      ]
+                                                   },
+                  "Preview/Sseopaistos_right.png":  {
+                                                        "bytes":  666309,
+                                                        "sha256":  "8ea7298a291651bdf7ad57ee74e3dc601c8c3611e6b30a27507b5d68cca750a8",
+                                                        "dimensions":  [
+                                                                           768,
+                                                                           768
+                                                                       ]
+                                                    }
+              },
+    "art_review":  "pending",
+    "render_review":  {
+                          "checked_views":  [
+                                                "front",
+                                                "left",
+                                                "right",
+                                                "back"
+                                            ],
+                          "confirmed":  [
+                                            "Hammer in character left hand",
+                                            "Open forward-facing character right hand",
+                                            "Silver-lavender bob",
+                                            "Blue hanbok with apron",
+                                            "Blue circular pedestal"
+                                        ],
+                          "reference_differences":  [
+                                                        "The gold pedestal emblem repeats around the sides on the generated model."
+                                                    ]
+                      }
+}
