@@ -33,12 +33,14 @@ export const ZONES = {
 
 // 캐릭터 정의 — modelUrl 에 변환된 메시(JSON) 경로(index.html 기준)를 지정하면 외부 모델로 교체
 //   FBX → JSON 변환: node tools/fbx-to-mesh.js (로더: client/js/characters.js loadExternalModel)
+//   portraitUrl 에 일러스트 얼굴 이미지를 지정하면 초상화(대기실·HUD·미니게임·결과)를 SVG 대신 그 이미지로 그림
 export const CHARACTERS = {
   cat:     { name: '고양이', color: '#F7A8C4', accent: '#E86A9A', hanbok: '#FFD1E3', skirt: '#E86A9A', modelUrl: null },
   dog:     { name: '강아지', color: '#F3DDB8', accent: '#7EC4EA', hanbok: '#BFE6FA', skirt: '#4FA7D8', modelUrl: null },
   rabbit:  { name: '토끼',   color: '#FFFFFF', accent: '#B9A2E8', hanbok: '#DCCEF7', skirt: '#9B7FE0', modelUrl: 'assets/characters/rabbit/rabbit.json' },
   bear:    { name: '곰',     color: '#B9875A', accent: '#F4CD62', hanbok: '#FBE7A6', skirt: '#E7B533', modelUrl: null },
   hamster: { name: '햄스터', color: '#F4C98F', accent: '#9CCB78', hanbok: '#D9EFC6', skirt: '#79B653', modelUrl: null },
+  jeuls:   { name: '제울스', color: '#FFE3C8', accent: '#E8B230', hanbok: '#FBF1DC', skirt: '#E8B230', modelUrl: 'assets/characters/jeuls/jeuls.json', portraitUrl: 'assets/characters/jeuls/jeuls_portrait.jpg' },
 };
 export const CHARACTER_IDS = Object.keys(CHARACTERS);
 export const MINIGAME_IDS = ['yut', 'alkkagi', 'jegi', 'tuho', 'top', 'marble', 'land', 'kite'];

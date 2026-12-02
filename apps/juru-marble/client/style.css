@@ -56,6 +56,7 @@ h1, h2, h3 { margin: 0; font-weight: normal; }
 /* ---------- 초상화 ---------- */
 .portrait { width: 96px; height: 96px; border-radius: 50%; background: #FFFBF2; border: 4px solid var(--wood); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
 .portrait svg { width: 100%; height: 100%; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---------- 대기실 ---------- */
 #scr-lobby .lobby-left { position: absolute; left: 60px; top: 60px; width: 640px; bottom: 60px; padding: 46px 36px 30px; display: flex; flex-direction: column; gap: 18px; }

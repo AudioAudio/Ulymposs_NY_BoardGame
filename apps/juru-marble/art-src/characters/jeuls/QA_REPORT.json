@@ -1,0 +1,281 @@
+{
+  "status": "technical_pass_art_review_pending",
+  "limits": {
+    "triangle_target": 8000,
+    "triangle_max": 8999
+  },
+  "studio": {
+    "geometry": {
+      "task_id": "01a235de-ea8f-71b0-9683-d0f90ede968d",
+      "model_id": "01a235df-1de8-77a6-84d6-ec1fcb180438"
+    },
+    "texture": {
+      "task_id": "01a235df-ee85-7ad2-99d4-7b3b0c4bd077",
+      "model_id": "01a235e0-82bc-7619-88da-c916d4f3cc9b"
+    },
+    "pbr": {
+      "task_id": "01a235e1-1a60-7cf1-91fa-26718a8971ec",
+      "model_id": "01a235e1-69f5-71f9-881f-b311c9cac66a"
+    }
+  },
+  "models": {
+    "Models/Jeuls.glb": {
+      "triangles": 7936,
+      "parts": 1,
+      "uv_layers": [
+        1
+      ],
+      "armatures": 0,
+      "actions": 0,
+      "vertex_groups": 0,
+      "bounds_blender_z_up": {
+        "min": [
+          -0.314453,
+          -0.273438,
+          0.0
+        ],
+        "max": [
+          0.277344,
+          0.302734,
+          0.998047
+        ]
+      },
+      "origins_blender_z_up": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Jeuls_Atlas",
+          "image_nodes": [
+            {
+              "name": "Jeuls_BaseColor",
+              "size": [
+                1024,
+                1024
+              ]
+            },
+            {
+              "name": "Jeuls_MetallicRoughness",
+              "size": [
+                1024,
+                1024
+              ]
+            },
+            {
+              "name": "Jeuls_Normal",
+              "size": [
+                1024,
+                1024
+              ]
+            }
+          ]
+        }
+      ],
+      "bytes": 3688908,
+      "native_glb_position_bounds": [
+        {
+          "min": [
+            -0.314453125,
+            0,
+            -0.302734375
+          ],
+          "max": [
+            0.27734375,
+            0.998046875,
+            0.2734375
+          ]
+        }
+      ]
+    },
+    "Models/Jeuls.fbx": {
+      "triangles": 7936,
+      "parts": 1,
+      "uv_layers": [
+        1
+      ],
+      "armatures": 0,
+      "actions": 0,
+      "vertex_groups": 0,
+      "bounds_blender_z_up": {
+        "min": [
+          -0.314453,
+          -0.273437,
+          -0.0
+        ],
+        "max": [
+          0.277344,
+          0.302734,
+          0.998047
+        ]
+      },
+      "origins_blender_z_up": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Jeuls_Atlas",
+          "image_nodes": [
+            {
+              "name": "Jeuls_BaseColor.png",
+              "size": [
+                1024,
+                1024
+              ]
+            },
+            {
+              "name": "Jeuls_Normal.png",
+              "size": [
+                1024,
+                1024
+              ]
+            }
+          ]
+        }
+      ],
+      "bytes": 2412556,
+      "axis_metadata": {
+        "UpAxis": 1,
+        "UpAxisSign": 1,
+        "FrontAxis": 2,
+        "FrontAxisSign": 1,
+        "CoordAxis": 0,
+        "CoordAxisSign": 1
+      }
+    },
+    "Runtime/Jeuls_Runtime.glb": {
+      "triangles": 7936,
+      "parts": 1,
+      "uv_layers": [
+        1
+      ],
+      "armatures": 0,
+      "actions": 0,
+      "vertex_groups": 0,
+      "bounds_blender_z_up": {
+        "min": [
+          -0.314453,
+          -0.273438,
+          0.0
+        ],
+        "max": [
+          0.277344,
+          0.302734,
+          0.998047
+        ]
+      },
+      "origins_blender_z_up": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Jeuls_Atlas",
+          "image_nodes": [
+            {
+              "name": "Jeuls_BaseColor",
+              "size": [
+                1024,
+                1024
+              ]
+            }
+          ]
+        }
+      ],
+      "bytes": 553560
+    }
+  },
+  "textures": {
+    "Textures/Jeuls_BaseColor.png": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1504179
+    },
+    "Textures/Jeuls_Metallic.png": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 746228
+    },
+    "Textures/Jeuls_MetallicRoughness.png": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1278153
+    },
+    "Textures/Jeuls_Normal.png": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 557873
+    },
+    "Textures/Jeuls_Roughness.png": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 842183
+    },
+    "Runtime/Jeuls_BaseColor.jpg": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 205169
+    }
+  },
+  "preview": {
+    "type": "orthographic",
+    "width": 640,
+    "height": 640,
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right"
+    ]
+  },
+  "orientation": {
+    "glb_up": "+Y",
+    "glb_front": "+Z",
+    "pivot": "bottom center of pedestal",
+    "game_height_verification": "pending engine integration"
+  },
+  "visual_review": {
+    "front": "short lightning staff in character left hand, on screen right",
+    "back": "staff on screen left; rear pedestal decoration is less defined than source",
+    "left": "short lightning staff visible",
+    "right": "staff and far hand protrude beyond face contour; source hides them (art reference mismatch)",
+    "floating_sparks": "none visible",
+    "base": "present; same mesh object as character and staff"
+  },
+  "limitations": [
+    "FBX shader interpretation varies by importer; use standalone maps for PBR reconstruction.",
+    "Runtime preview assets total 758729 bytes including the standalone JPG; engine import is pending integration.",
+    "Art AI review pending."
+  ],
+  "sha256": {
+    "Models/Jeuls.fbx": "25e04a019b41488e996afab9d6c4c4750412bb20db11dfae1d422a87acb1c6db",
+    "Models/Jeuls.glb": "c3477d8c6f15ea5a6b9edab56aaf74862577c9f3e04a33a836189b63f54151a4",
+    "Preview/Jeuls_back.png": "5f28b0eacb8c772737ccf6147bff34161ca13358fd6a1137ca02546876420b1e",
+    "Preview/Jeuls_front.png": "4cbad5fed2b674a0a192038a85dae7d200b0956fcd1a5e8a03ab734de51171d8",
+    "Preview/Jeuls_left.png": "284e28b5b273b0b92cfb96cb6f3ad3da471075d1b26a427c081b687b01b0a2d2",
+    "Preview/Jeuls_right.png": "fbf53360945bdefb32c96698bac0a0e157a2a7a8e0887c7a78de3677e85852aa",
+    "README.md": "cf9c0533024a4661cb84ecb5ef29e15a448073624f7ba004f525c0fbe9a3a8cc",
+    "Reference/back.png": "46fa047629db72b6918c7665e23173a8e4a87ecbf30606657b79531349b6a67b",
+    "Reference/front.png": "267b65860d0ef06971436e8a4d7341d459ff675746f5df9bb201c166ab2d6d90",
+    "Reference/left.png": "d65b9a2c57f9f155c6fa9db6e98e8c0035d797fd676a7b5a6755273028d4adba",
+    "Reference/reference_sheet.png": "4af2575ad66d1282ee8d487102cbe169b6eb3234aad8ee52617bb8e9f2a535a8",
+    "Reference/right.png": "c8a2a2d122ab8fea58e2164717c97eeea22d02bd30e552609d12d636c8d9cf7a",
+    "Runtime/Jeuls_BaseColor.jpg": "1d450a428ae79dc2b4cc0e4b841f50c03ce1e14c5e23144c3d1025178b4af428",
+    "Runtime/Jeuls_Runtime.glb": "2691573c445e13afed8abaf2fc9332fe6dff982886ce67f63a36db06672b7170",
+    "Textures/Jeuls_BaseColor.png": "eea56d69ee3c31dedee4980441fcfb7d47fcb57df9c406012bc83d9a65cfbc5f",
+    "Textures/Jeuls_Metallic.png": "2347e78099c960e1b54a44eb4bc69e2b1973d0f8faac8704a42349cd122e5d4c",
+    "Textures/Jeuls_MetallicRoughness.png": "72a0fa07d6d140117b3dbcde567de650469c899c7ea8480328eaffd48f44a2c8",
+    "Textures/Jeuls_Normal.png": "b2af0b8aadf85503008c9e91d2a29af35fbfb50e13a7d68214f935d5a4411b5a",
+    "Textures/Jeuls_Roughness.png": "357c13b0686cbac5564a74f664dbdba3fb81c39505576e580878876e5abe4b61"
+  }
+}

@@ -70,9 +70,10 @@ while (jsQueue.length) {
     if (abs.endsWith('.js')) jsQueue.push(abs); else need.add(abs);
   }
 }
-// 캐릭터 외부 모델 + 텍스처
+// 캐릭터 외부 모델 + 텍스처 + 일러스트 초상화
 const { CHARACTERS } = await import(new URL('../shared/defs.js', import.meta.url));
 for (const def of Object.values(CHARACTERS)) {
+  if (def.portraitUrl) need.add('/' + def.portraitUrl.replace(/^\.?\//, ''));
   if (!def.modelUrl) continue;
   const u = '/' + def.modelUrl.replace(/^\.?\//, '');
   need.add(u);

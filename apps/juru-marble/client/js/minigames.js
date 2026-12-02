@@ -28,6 +28,8 @@ export class MinigameScreen {
   player(id) { return this.state?.players.find((p) => p.id === id); }
   img(char) {
     if (this.portraitImgs[char]) return this.portraitImgs[char];
+    const url = CHARACTERS[char]?.portraitUrl; // 일러스트 초상화가 있으면 그 이미지를 그대로 씀
+    if (url) { const im = new Image(); im.src = url; this.portraitImgs[char] = im; return im; }
     const svg = portrait(char).replace(/^<span[^>]*>/, '').replace(/<\/span>$/, '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" ');
     const im = new Image();
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);

@@ -11,6 +11,8 @@ export { MG_ICON };
 
 export function portrait(charId, cls = '') {
   const c = portraitColors(charId);
+  // 일러스트 초상화가 있는 캐릭터(예: 제울스)는 SVG 대신 그 이미지를 씀
+  if (c.portraitUrl) return `<span class="portrait ${cls}" style="border-color:${c.accent}"><img src="${c.portraitUrl}" alt="${esc(c.name)}" draggable="false"></span>`;
   const ears = {
     cat: `<path d="M18 38 L24 8 L42 26Z" fill="${c.fur}"/><path d="M82 38 L76 8 L58 26Z" fill="${c.fur}"/><path d="M24 30 L26 16 L36 26Z" fill="${c.inner}"/><path d="M76 30 L74 16 L64 26Z" fill="${c.inner}"/>`,
     dog: `<ellipse cx="16" cy="52" rx="11" ry="22" fill="${c.inner}" transform="rotate(20 16 52)"/><ellipse cx="84" cy="52" rx="11" ry="22" fill="${c.inner}" transform="rotate(-20 84 52)"/>`,
