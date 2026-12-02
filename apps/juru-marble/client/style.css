@@ -79,6 +79,10 @@ h1, h2, h3 { margin: 0; font-weight: normal; }
 .char-pick .opt.sel { border-color: var(--red); background: #FFE7E3; }
 .char-pick .opt.taken { opacity: .38; cursor: not-allowed; }
 .char-pick .opt small { font-size: 18px; color: #8B6A50; }
+/* 캐릭터 선택 창: 8종이 창 안쪽(860px) 한 줄에 들어가도록 */
+.mbox .char-pick { gap: 8px; }
+.mbox .char-pick .opt { width: 100px; box-sizing: border-box; padding: 8px 2px; font-size: 20px; line-height: 1.1; text-align: center; }
+.mbox .char-pick .opt .portrait { width: 80px; height: 80px; }
 .setting-row { display: flex; align-items: center; justify-content: space-between; font-size: 28px; }
 .seg { display: inline-flex; border-radius: 14px; overflow: hidden; border: 3px solid var(--wood); }
 .seg button { font-size: 24px; padding: 8px 18px; border: none; background: #FFFBF2; color: var(--ink); }
@@ -248,10 +252,10 @@ body.big-text .name-tag { font-size: calc(26px * var(--ui)); }
 /* 대기실 압축 */
 #scr-lobby .lobby-left { gap: 10px; padding: 40px 32px 24px; overflow-y: auto; }
 #scr-lobby .room-code { font-size: 62px; padding: 0 20px; }
-/* 캐릭터 7종이 대기실 왼쪽 칸(568px) 한 줄에 들어가도록 — 긴 이름(써파이스토스)은 두 줄 */
-#scr-lobby .char-pick { gap: 4px; }
-#scr-lobby .char-pick .opt { padding: 6px 2px; font-size: 18px; width: 77px; line-height: 1.1; text-align: center; }
-#scr-lobby .char-pick .opt .portrait { width: 64px; height: 64px; }
+/* 캐릭터 8종이 대기실 왼쪽 칸(568px) 한 줄에 들어가도록 — 긴 이름(써파이스토스)은 줄바꿈 */
+#scr-lobby .char-pick { gap: 3px; }
+#scr-lobby .char-pick .opt { padding: 6px 1px; font-size: 16px; width: 68px; line-height: 1.1; text-align: center; }
+#scr-lobby .char-pick .opt .portrait { width: 58px; height: 58px; border-width: 3px; }
 #scr-lobby .setting-row { font-size: 26px; }
 #scr-lobby .field { font-size: 26px; padding: 8px 14px; }
 #scr-lobby .toggle { transform: scale(.85); }

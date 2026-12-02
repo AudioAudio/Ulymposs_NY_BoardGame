@@ -1,0 +1,54 @@
+﻿{
+    "source_task_id":  "01a23796-43c6-7585-852d-11f60e6cbdb4",
+    "source_model_id":  "01a23797-64d7-7b8e-b25a-360933404419",
+    "studio_source_triangles":  9103,
+    "game_triangle_limit":  8000,
+    "delivery_triangle_ceiling":  8999,
+    "scene_triangles":  7983,
+    "triangles_by_mesh":  {
+                              "Sseopaistos v2 - character and hammer":  6447,
+                              "Open palm":  120,
+                              "Finger 1":  120,
+                              "Finger 2":  120,
+                              "Finger 3":  120,
+                              "Finger 4":  120,
+                              "Thumb":  120,
+                              "Blue round pedestal":  764,
+                              "Front gold anvil":  52
+                          },
+    "pbr_maps":  {
+                     "Sseopaistos_BaseColor.png":  [
+                                                       1024,
+                                                       1024
+                                                   ],
+                     "Sseopaistos_Normal.png":  [
+                                                    1024,
+                                                    1024
+                                                ],
+                     "Sseopaistos_OcclusionRoughnessMetallic.png":  [
+                                                                        1024,
+                                                                        1024
+                                                                    ]
+                 },
+    "material_finish":  "Matte clay, character roughness remapped to 0.72–0.91",
+    "visual_review":  {
+                          "small_smile":  "Visible in front",
+                          "left_hand_hammer":  "Visible in front, left and back",
+                          "open_right_hand":  "Rebuilt locally because the input front view cropped the hand",
+                          "blue_round_pedestal_and_front_anvil":  "Modeled locally from the full reference sheet"
+                      },
+    "reference_views":  [
+                            "front",
+                            "back",
+                            "left",
+                            "right"
+                        ],
+    "rigging":  false,
+    "animation":  false,
+    "zeus_material_comparison":  "No Zeus reference was available in the workspace",
+    "glb_reimport_triangles":  7983,
+    "fbx_reimport_triangles":  7983,
+    "visual_limitations":  [
+                               "Small texture flecks remain on the hair and skirt in side and rear views."
+                           ]
+}

@@ -42,6 +42,7 @@ export const CHARACTERS = {
   hamster: { name: '햄스터', color: '#F4C98F', accent: '#9CCB78', hanbok: '#D9EFC6', skirt: '#79B653', modelUrl: null },
   jeuls:   { name: '제울스', color: '#FFE3C8', accent: '#E8B230', hanbok: '#FBF1DC', skirt: '#E8B230', modelUrl: 'assets/characters/jeuls/jeuls.json', portraitUrl: 'assets/characters/jeuls/jeuls_portrait.jpg' },
   sseopaistos: { name: '써파이스토스', color: '#DCE3F5', accent: '#4F78D0', hanbok: '#F6EEDC', skirt: '#5B86D6', modelUrl: 'assets/characters/sseopaistos/sseopaistos.json', portraitUrl: 'assets/characters/sseopaistos/sseopaistos_portrait.jpg' },
+  sseopaistos_v2: { name: '써파이스토스 ver.2', color: '#DCE3F5', accent: '#3E63B8', hanbok: '#F6EEDC', skirt: '#4A74C8', modelUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2.json', portraitUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2_portrait.jpg' },
 };
 export const CHARACTER_IDS = Object.keys(CHARACTERS);
 export const MINIGAME_IDS = ['yut', 'alkkagi', 'jegi', 'tuho', 'top', 'marble', 'land', 'kite'];
