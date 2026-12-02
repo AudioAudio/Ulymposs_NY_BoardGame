@@ -86,6 +86,7 @@ export class UI {
         <button class="btn big" id="m-start">🏮 게임 시작</button>
         <div class="row"><button class="btn sky" id="m-create" style="flex:1">방 만들기</button><button class="btn lime" id="m-join" style="flex:1">방 참가하기</button></div>
         <div class="row"><button class="btn yellow small" id="m-char" style="flex:1">캐릭터 선택</button><button class="btn wood-btn small" id="m-set" style="flex:1">환경설정</button></div>
+        <div class="row"><button class="btn small" id="m-solo" style="flex:1">🤖 솔로 플레이 (검수용 · 봇 3명)</button></div>
         <div class="row"><button class="btn wood-btn small" id="m-help" style="flex:1">게임 설명</button><button class="btn wood-btn small" id="m-quit" style="flex:1">종료</button></div>
       </div>
       <div class="menu-right hanji dc" style="font-size:24px;line-height:1.5">
@@ -99,6 +100,7 @@ export class UI {
     $('#m-join').onclick = () => { if (need()) this.joinDialog(false); };
     $('#m-char').onclick = () => this.charDialog();
     $('#m-set').onclick = () => this.settingsDialog();
+    $('#m-solo').onclick = () => { if (need()) this.app.solo(); }; // 검수용 솔로 플레이 — 나중에 이 줄과 #m-solo 버튼, main.js 의 solo 부분을 지우면 됨
     $('#m-help').onclick = () => this.howtoDialog();
     $('#m-quit').onclick = () => { window.close(); this.toast('브라우저 창/탭을 닫으면 종료됩니다.'); };
   }

@@ -69,6 +69,16 @@ class App {
   me() { return this.state?.players.find((p) => p.id === this.you); }
   nickOf(id) { return this.state?.players.find((p) => p.id === id)?.nick ?? ''; }
   create() { this.net.send({ t: 'create', nick: this.ui.prefs.nick, char: this.ui.prefs.char }); }
+  // ---- 검수용 솔로 플레이 (나중에 뺄 기능): 방을 만들고 최소 인원까지 봇을 채운 뒤 바로 시작 ----
+  solo() { this.soloRun = { count: 0, wait: false }; this.create(); }
+  soloStep(m) {
+    const s = this.soloRun;
+    if (!s || m.phase !== 'LOBBY' || m.hostId !== this.you) return;
+    if (m.players.length !== s.count) { s.count = m.players.length; s.wait = false; }
+    if (m.players.length >= m.minPlayers) { this.soloRun = null; this.net.send({ t: 'start' }); return; }
+    if (!s.wait) { s.wait = true; this.net.send({ t: 'addBot' }); }
+  }
+  // ---- 검수용 솔로 플레이 끝 ----
   join(code) { this.net.send({ t: 'join', code, nick: this.ui.prefs.nick, char: this.ui.prefs.char }); }
   spectate(code) { this.net.send({ t: 'spectate', code }); }
   leave() {
@@ -113,6 +123,7 @@ class App {
 
   onRoom(m) {
     this.room = m;
+    if (this.soloRun) this.soloStep(m); // 검수용 솔로 플레이
     if (m.phase === 'LOBBY') {
       this.boot(false);
       this.state = null;
