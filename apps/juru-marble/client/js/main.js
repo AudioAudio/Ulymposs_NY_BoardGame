@@ -7,7 +7,7 @@ import { UI, esc } from './ui.js';
 import { MinigameScreen } from './minigames.js';
 import { audio } from './audio.js';
 import { CONFIG } from '/shared/config.js';
-import { TILE_TYPES } from '/shared/defs.js';
+import { TILE_TYPES, MINIGAME_IDS } from '/shared/defs.js';
 
 const MG_PHASES = new Set(['MINIGAME_INSTRUCTION', 'MINIGAME_READY', 'MINIGAME_COUNTDOWN', 'MINIGAME_PLAY', 'MINIGAME_RESULT']);
 
@@ -32,6 +32,7 @@ class App {
     await this.net.connect();
     if (window.__JURU_LOCAL__) this.ui.toast('체험판: 방을 만들면 봇 3명이 자동으로 들어옵니다!');
     if (this.net.session) this.net.send({ t: 'resume', code: this.net.session.code, token: this.net.session.token });
+    else if (this.mgTestId()) { if (!this.ui.prefs.nick) this.ui.prefs.nick = '테스터'; this.solo(this.mgTestId()); } // 미니게임 단위 테스트
     let last = performance.now();
     const loop = (t) => {
       const dt = Math.min(0.05, (t - last) / 1000); last = t;
@@ -70,12 +71,14 @@ class App {
   nickOf(id) { return this.state?.players.find((p) => p.id === id)?.nick ?? ''; }
   create() { this.net.send({ t: 'create', nick: this.ui.prefs.nick, char: this.ui.prefs.char }); }
   // ---- 검수용 솔로 플레이 (나중에 뺄 기능): 방을 만들고 최소 인원까지 봇을 채운 뒤 바로 시작 ----
-  solo() { this.soloRun = { count: 0, wait: false }; this.create(); }
+  solo(mgTest = null) { this.soloRun = { count: 0, wait: false, mgTest }; this.create(); }
+  // 미니게임 단위 테스트: 주소 뒤에 ?mg=tuho 처럼 붙이면 보드 없이 그 미니게임만 봇과 반복
+  mgTestId() { try { const id = new URLSearchParams(location.search).get('mg'); return MINIGAME_IDS.includes(id) ? id : null; } catch { return null; } }
   soloStep(m) {
     const s = this.soloRun;
     if (!s || m.phase !== 'LOBBY' || m.hostId !== this.you) return;
     if (m.players.length !== s.count) { s.count = m.players.length; s.wait = false; }
-    if (m.players.length >= m.minPlayers) { this.soloRun = null; this.net.send({ t: 'start' }); return; }
+    if (m.players.length >= m.minPlayers) { this.soloRun = null; this.net.send(s.mgTest ? { t: 'start', mgTest: s.mgTest } : { t: 'start' }); return; }
     if (!s.wait) { s.wait = true; this.net.send({ t: 'addBot' }); }
   }
   // ---- 검수용 솔로 플레이 끝 ----

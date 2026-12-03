@@ -34,6 +34,7 @@ export const GOLDEN_KEYS = [
   { id: 'loan', title: '주막 외상', desc: '지금 300C를 빌리고, 다음 내 차례에 갚습니다.' },
 ];
 
+const MG_TEST_ROUNDS = 30;
 class Aborted extends Error { constructor() { super('aborted'); } }
 
 export class Game {
@@ -202,6 +203,7 @@ export class Game {
     try {
       this.addLog('주루마블 시작! 주루마을에 오신 것을 환영합니다.', 'big');
       this.setPhase('GAME_START');
+      if (this.settings.mgTest) return await this.mgTestLoop();
       this.fx({ type: 'intro' });
       await this.sleep(CONFIG.anim.intro);
       await this.decideOrder();
@@ -802,6 +804,17 @@ export class Game {
     return this.lastMg;
   }
 
+  // 미니게임 단위 테스트: 보드·턴 없이 같은 미니게임을 반복 (최대 MG_TEST_ROUNDS 판 뒤 종료)
+  async mgTestLoop() {
+    this.turn = 1;
+    this.addLog(`🧪 미니게임 테스트: ${CONFIG.minigames[this.settings.mgTest].name}`, 'big');
+    for (let i = 0; i < MG_TEST_ROUNDS; i++) {
+      await this.minigameRound();
+      await this.sleep(800);
+    }
+    this.finish();
+  }
+
   async minigameRound() {
     const id = this.nextMinigame();
     const ids = this.players.map((p) => p.id);
@@ -809,7 +822,7 @@ export class Game {
     this.setPhase('MINIGAME_SELECT');
     this.fx({ type: 'mgSelect', id, pool: this.settings.minigames });
     this.addLog(`🎪 미니게임: ${CONFIG.minigames[id].name}!`, 'big');
-    await this.sleep(CONFIG.anim.mgSelect);
+    await this.sleep(this.settings.mgTest ? 300 : CONFIG.anim.mgSelect);
 
     this.mgInfo = { id, stage: 'instruction' };
     this.setPhase('MINIGAME_INSTRUCTION');

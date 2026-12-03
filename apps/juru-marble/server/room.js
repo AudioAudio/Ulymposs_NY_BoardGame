@@ -228,7 +228,8 @@ export class Room {
           if (!isHost) return this.error(ctx, '방장만 시작할 수 있습니다.');
           const err = this.canStart();
           if (err) return this.error(ctx, err);
-          this.startGame();
+          // mgTest: 미니게임 단위 테스트(주소 ?mg=<id>) — 보드 진행 없이 그 미니게임만 반복
+          this.startGame(MINIGAME_IDS.includes(msg.mgTest) ? msg.mgTest : null);
           return;
         }
         case 'leave':
@@ -280,9 +281,10 @@ export class Room {
     if (new Set(chars).size !== chars.length) return '캐릭터가 중복되었습니다.';
     return null;
   }
-  startGame() {
+  startGame(mgTest = null) {
     this.phase = 'GAME';
-    this.game = new Game(this, { ...this.settings, minigames: [...this.settings.minigames] });
+    const settings = mgTest ? { ...this.settings, minigames: [mgTest], drink: false, mgTest } : { ...this.settings, minigames: [...this.settings.minigames] };
+    this.game = new Game(this, settings);
     this.broadcastRoom();
     const g = this.game;
     g.run().catch((e) => {

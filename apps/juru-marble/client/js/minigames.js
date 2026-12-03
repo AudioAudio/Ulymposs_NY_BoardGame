@@ -71,7 +71,7 @@ export class MinigameScreen {
     const pos = (e) => { const r = this.cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * 1920, y: ((e.clientY - r.top) / r.height) * 1080 }; };
     this.cv.addEventListener('pointerdown', (e) => { if (!this.playing()) return; const p = pos(e); Object.assign(this.mouse, p, { down: true, downAt: performance.now(), sx: p.x, sy: p.y }); this.onDown(p); });
     window.addEventListener('pointermove', (e) => { const p = pos(e); this.mouse.x = p.x; this.mouse.y = p.y; });
-    window.addEventListener('pointerup', () => { if (this.mouse.down) { this.mouse.down = false; if (this.playing()) this.onUp(); } });
+    window.addEventListener('pointerup', () => { if (this.mouse.down) { const held = performance.now() - this.mouse.downAt; this.mouse.down = false; if (this.playing()) this.onUp(held); } });
     this.cv.addEventListener('click', () => { if (this.playing() && this.id === 'yut') this.send({ a: 'throw' }); if (this.playing() && this.id === 'jegi') { this.send({ a: 'kick' }); this.kickAnim = performance.now(); } });
   }
   dir() {
@@ -95,7 +95,7 @@ export class MinigameScreen {
       this.akSel = st ? st[0] : null;
     }
   }
-  onUp() {
+  onUp(held = 0) {
     const m = this.mouse;
     if (this.id === 'alkkagi' && this.akSel != null) {
       const L = this.akLayout();
@@ -107,7 +107,7 @@ export class MinigameScreen {
     }
     if (this.id === 'tuho') {
       const { angle } = this.tuhoAim();
-      this.send({ a: 'throw', angle, power: this.tuhoPower() });
+      this.send({ a: 'throw', angle, power: this.tuhoPower(held) }); // down 이 이미 꺼진 뒤라 누른 시간을 직접 넘김
     }
     if (this.id === 'marble') {
       const L = this.mbLayout(), sh = L.start;
@@ -378,7 +378,7 @@ export class MinigameScreen {
     const a = Math.max(-0.7, Math.min(0.7, Math.atan2(this.mouse.x - 960, 990 - this.mouse.y)));
     return { angle: a };
   }
-  tuhoPower() { if (!this.mouse.down) return 0; const t = (performance.now() - this.mouse.downAt) / 1300; return Math.min(1, t); }
+  tuhoPower(held) { if (held == null) { if (!this.mouse.down) return 0; held = performance.now() - this.mouse.downAt; } return Math.min(1, held / 1300); }
   draw_tuho(ctx, s, now) {
     const X = (x) => 960 + x * 62, Y = (y) => 990 - y * 52;
     ctx.fillStyle = 'rgba(227,201,160,.9)'; ctx.beginPath(); ctx.moveTo(560, 1080); ctx.lineTo(760, 160); ctx.lineTo(1160, 160); ctx.lineTo(1360, 1080); ctx.fill();
