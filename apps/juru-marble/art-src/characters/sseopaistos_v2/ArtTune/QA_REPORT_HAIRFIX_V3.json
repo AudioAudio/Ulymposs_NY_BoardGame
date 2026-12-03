@@ -1,0 +1,315 @@
+{
+  "version": "Sseopaistos ver.2 HairFix v3",
+  "status": "candidate; CPU preview only; game GPU approval pending",
+  "baseline": "HairFix v1 from delivered archive (not fetched from live repository)",
+  "runtime_texture": [
+    1024,
+    1024
+  ],
+  "runtime_jpg_bytes": 348321,
+  "runtime_jpg_budget_bytes": 350000,
+  "runtime_jpg_budget_pass": true,
+  "v1_jpg_bytes": 401077,
+  "v2_jpg_bytes": 421024,
+  "runtime_json_bytes": 600547,
+  "runtime_total_bytes": 948868,
+  "baseline_texture_sha256": "90410fed59632619696ef2cb939251201ffeafc02d2d73d77df22cddf28d4049",
+  "output_texture_sha256": "0e0dba5ab53a68620b9363ea241a0bbab83f70b9a993e142f4900d9b734cf69a",
+  "unchanged_mesh_sha256": "770c1e3c416d5fede4b5d3586b8960dd0cb70c231f03110720a2af9de6ba0c5b",
+  "unchanged_shader_preset_sha256": "9ddd7f33d025c88813502d7f33cc57578c5b0dbb3ff3df7f1695c05f844ca7f8",
+  "runtime_triangles": 7983,
+  "runtime_vertices": 8944,
+  "texture_encoding": "JPEG progressive, original quantization tables; selective DCT coefficient updates + optimized Huffman tables",
+  "pixel_verification": {
+    "pixel_count": 1048576,
+    "hair_mask_pixels": 230121,
+    "protected_uv_mask_pixels": 361985,
+    "changed_pixels_total": 405172,
+    "changed_hair_mask_pixels": 223198,
+    "changed_protected_uv_pixels": 0,
+    "changed_unassigned_atlas_pixels": 181974,
+    "protected_uv_max_abs_rgb_diff": 0,
+    "decoder": "Pillow/libjpeg RGB",
+    "mask_method": "Runtime triangle UV raster + 3D head geometry + cool-color classification + explicit solid hair swatch; padding allowed, conservative preservation of non-hair UV. Semantic mask estimated, not artist-authored."
+  },
+  "hair_color": {
+    "target": "#E9F5FF",
+    "v1": {
+      "per_channel_p90_rgb": [
+        225.0,
+        230.0,
+        255.0
+      ],
+      "brightest_decile_mean_rgb": [
+        230.47,
+        233.69,
+        254.25
+      ]
+    },
+    "v2": {
+      "per_channel_p90_rgb": [
+        229.0,
+        240.0,
+        255.0
+      ],
+      "brightest_decile_mean_rgb": [
+        231.09,
+        241.72,
+        253.83
+      ]
+    },
+    "v3": {
+      "per_channel_p90_rgb": [
+        235.0,
+        248.0,
+        255.0
+      ],
+      "brightest_decile_mean_rgb": [
+        235.98,
+        248.38,
+        254.77
+      ]
+    },
+    "note": "Texture sample statistics, not exact screen RGB; CPU approximate shader render statistics below."
+  },
+  "cpu_preview_stats": {
+    "Original ArtTune": {
+      "0": {
+        "hair_pixels": 13052,
+        "hair_median_rgb": [
+          194.5,
+          191.8,
+          232.1
+        ],
+        "hair_bright_p90_rgb": [
+          209.9,
+          207.1,
+          244.5
+        ],
+        "clipped_fraction": 1.014034233795733e-05
+      },
+      "90": {
+        "hair_pixels": 17211,
+        "hair_median_rgb": [
+          180.8,
+          177.0,
+          214.8
+        ],
+        "hair_bright_p90_rgb": [
+          197.2,
+          194.8,
+          235.6
+        ],
+        "clipped_fraction": 0.0013080280219849325
+      },
+      "-90": {
+        "hair_pixels": 6598,
+        "hair_median_rgb": [
+          192.1,
+          188.7,
+          231.0
+        ],
+        "hair_bright_p90_rgb": [
+          213.2,
+          208.8,
+          246.6
+        ],
+        "clipped_fraction": 0.0003521613905344049
+      },
+      "180": {
+        "hair_pixels": 17200,
+        "hair_median_rgb": [
+          171.5,
+          167.4,
+          205.9
+        ],
+        "hair_bright_p90_rgb": [
+          189.0,
+          187.6,
+          229.3
+        ],
+        "clipped_fraction": 0.00013182445039344528
+      }
+    },
+    "HairFix v1 (current)": {
+      "0": {
+        "hair_pixels": 16515,
+        "hair_median_rgb": [
+          204.3,
+          203.7,
+          231.9
+        ],
+        "hair_bright_p90_rgb": [
+          218.3,
+          217.6,
+          245.5
+        ],
+        "clipped_fraction": 1.014034233795733e-05
+      },
+      "90": {
+        "hair_pixels": 20915,
+        "hair_median_rgb": [
+          186.1,
+          185.3,
+          214.0
+        ],
+        "hair_bright_p90_rgb": [
+          207.0,
+          207.9,
+          235.7
+        ],
+        "clipped_fraction": 0.0015218402948093926
+      },
+      "-90": {
+        "hair_pixels": 7707,
+        "hair_median_rgb": [
+          200.6,
+          201.1,
+          231.0
+        ],
+        "hair_bright_p90_rgb": [
+          221.6,
+          221.4,
+          247.8
+        ],
+        "clipped_fraction": 0.0005156648932825215
+      },
+      "180": {
+        "hair_pixels": 20719,
+        "hair_median_rgb": [
+          177.2,
+          176.0,
+          205.3
+        ],
+        "hair_bright_p90_rgb": [
+          198.1,
+          200.1,
+          228.9
+        ],
+        "clipped_fraction": 0.0002028068467591466
+      }
+    },
+    "HairFix v2 (held)": {
+      "0": {
+        "hair_pixels": 17309,
+        "hair_median_rgb": [
+          212.3,
+          216.2,
+          231.8
+        ],
+        "hair_bright_p90_rgb": [
+          222.9,
+          229.1,
+          245.1
+        ],
+        "clipped_fraction": 1.014034233795733e-05
+      },
+      "90": {
+        "hair_pixels": 21120,
+        "hair_median_rgb": [
+          192.4,
+          196.4,
+          214.0
+        ],
+        "hair_bright_p90_rgb": [
+          212.9,
+          219.3,
+          235.8
+        ],
+        "clipped_fraction": 0.0015469946798475644
+      },
+      "-90": {
+        "hair_pixels": 7766,
+        "hair_median_rgb": [
+          210.2,
+          215.0,
+          231.6
+        ],
+        "hair_bright_p90_rgb": [
+          226.7,
+          232.8,
+          247.9
+        ],
+        "clipped_fraction": 0.0005533964708397791
+      },
+      "180": {
+        "hair_pixels": 20957,
+        "hair_median_rgb": [
+          183.0,
+          186.5,
+          205.0
+        ],
+        "hair_bright_p90_rgb": [
+          204.6,
+          211.5,
+          229.0
+        ],
+        "clipped_fraction": 0.0002332278737730186
+      }
+    },
+    "HairFix v3 (candidate)": {
+      "0": {
+        "hair_pixels": 17049,
+        "hair_median_rgb": [
+          217.1,
+          221.5,
+          233.1
+        ],
+        "hair_bright_p90_rgb": [
+          228.4,
+          235.6,
+          245.9
+        ],
+        "clipped_fraction": 1.014034233795733e-05
+      },
+      "90": {
+        "hair_pixels": 21068,
+        "hair_median_rgb": [
+          197.1,
+          201.2,
+          215.3
+        ],
+        "hair_bright_p90_rgb": [
+          218.1,
+          224.5,
+          236.5
+        ],
+        "clipped_fraction": 0.0022387402683972882
+      },
+      "-90": {
+        "hair_pixels": 7769,
+        "hair_median_rgb": [
+          214.6,
+          219.8,
+          232.6
+        ],
+        "hair_bright_p90_rgb": [
+          232.0,
+          239.6,
+          248.8
+        ],
+        "clipped_fraction": 0.0009432894389314417
+      },
+      "180": {
+        "hair_pixels": 20847,
+        "hair_median_rgb": [
+          187.4,
+          191.4,
+          206.1
+        ],
+        "hair_bright_p90_rgb": [
+          209.4,
+          217.0,
+          229.8
+        ],
+        "clipped_fraction": 0.00036505232416646384
+      }
+    }
+  },
+  "limitations": [
+    "Non-hair UV mask classification estimated; projected 4-view mask checked visually. Unassigned atlas padding changes, not guaranteed identical entire atlas outside hair mask.",
+    "Subtle residual lavender/UV seam variations remain in hair because mixed JPEG blocks are constrained to protect other surfaces.",
+    "No GPU/WebGL/night/mipmap test. Exact in-game displayed color and pixel equality with filtering not guaranteed.",
+    "Runtime mesh and shader not included or modified; apply only JPG."
+  ]
+}

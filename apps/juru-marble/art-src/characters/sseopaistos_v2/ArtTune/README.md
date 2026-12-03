@@ -12,3 +12,23 @@
 - Goal: shift hair from purple-lavender toward very light sky blue / near-white while preserving existing shading and the rest of the character.
 - No mesh, UV, pivot, scale, animation, or shader logic changes.
 - This hotfix is intended for sseopaistos_v2 only.
+
+
+## Hair color hotfix v3
+
+HairFix v1 납품 ZIP의 JPG를 기준으로, 실제 Runtime 메시의 UV와 머리 위치 및 색상 조건을 결합하여 헤어 마스크를 구성했습니다. JPEG 계수 편집으로 보호 UV의 RGB를 보존하고 progressive/Huffman 최적화했습니다.
+
+- 교체 파일: Runtime/sseopaistos_v2_basecolor.jpg (1024×1024, 348,321 bytes)
+- 보호 UV 마스크 내 RGB 변화: 0/361,985 픽셀 (Pillow/libjpeg 디코딩)
+- 헤어 마스크 내 변경: 223,198/230,121 픽셀
+- 실제 UV 미할당/패딩 변경: 181,974 픽셀. 전체 텍스처 픽셀 변경 405,172.
+- 헤어 밝은 10% 평균 RGB: v1 (230.47,233.69,254.25), v2 (231.09,241.72,253.83), v3 (235.98,248.38,254.77). 목표 #E9F5FF=(233,245,255).
+- 메시, UV, 셰이더, ID 변경 없음. 기존 파일은 패키지에 넣지 않았습니다.
+
+주의: 헤어 마스크는 자동 기하/색상 분류 후 4방향 시각 확인한 추정 마스크입니다. 실제 화면에서 필터링/밉맵 및 밤 조명 영향을 받으며, 일부 머리 UV 경계에 미세한 색상 잔상이 남아 있습니다. 실제 GPU 검수 후 승인 바랍니다.
+
+Preview/UV_Diff_Annotated.png: 녹색=헤어 변경, 파랑=미할당 패딩 변경, 빨강=보호 UV 변경(0).
+Preview/Exact_RGB_Diff.png: 흰색=실제 RGB 변경, 검정=동일.
+Preview/Hair_UV_Mask.png 및 Protected_UV_Mask.png: 흰색=대상.
+Preview/Comparison_4Versions.png: 동일 카메라/셰이더의 CPU 근사 비교.
+Preview/Mask_Projected_4Views.png: 녹색=헤어 마스크.
