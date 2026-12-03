@@ -1,0 +1,441 @@
+{
+ "task": "써파이스토스 ver.2 텍스처 문제 B(정수리 뒤 주황 점) — 메시 UV 최소 수정",
+ "approval": "기획 승인: 오디오 2026-12-03 \"uv 수정을 해도 괜찮은데, 대신 기존 아트에 손상이 많이 가면 안돼\"",
+ "branch_only": "claude/project-thread-9cwdrr (main = HairFix v3 유지, 푸시 안 함)",
+ "change": {
+  "triangle": 2638,
+  "old_vertices": [
+   3093,
+   3259,
+   2654
+  ],
+  "new_vertices": [
+   8944,
+   8945,
+   8946
+  ],
+  "method": "정점 3개를 복제(위치·노멀 그대로)해 삼각형 2638 만 새 정점을 쓰게 하고, 두 정점(3093·2654 복제본)의 UV u 를 +9/1024 (9 텍셀 오른쪽) 이동. 3259 복제본 UV 는 그대로.",
+  "uv_before_px": [
+   [
+    410.9,
+    510.5
+   ],
+   [
+    449.0,
+    513.8
+   ],
+   [
+    414.3,
+    494.7
+   ]
+  ],
+  "uv_after_px": [
+   [
+    419.9,
+    510.5
+   ],
+   [
+    449.0,
+    513.8
+   ],
+   [
+    423.3,
+    494.7
+   ]
+  ],
+  "neighbors_unchanged": "이웃 삼각형 2604·2631·2636·2637·2639–2642 는 원래 정점 그대로 → 모양·UV·이음새 변화 없음",
+  "vertex_count": [
+   8944,
+   8947
+  ],
+  "triangle_count": [
+   7983,
+   7983
+  ],
+  "json_bytes": [
+   600547,
+   600716
+  ],
+  "other_arrays": "pos·nor·uv 기존 값 0개 변경(끝에 추가만), idx 는 2638 의 3개 값만 변경"
+ },
+ "shift_search": {
+  "original": {
+   "covered_texels": 311,
+   "orange": 95,
+   "non_hair_shared": 42
+  },
+  "dx8": "주황 1텍셀 남음",
+  "dx9": {
+   "covered_texels": 243,
+   "orange": 0,
+   "non_hair_shared": 0,
+   "mask_zero": 0,
+   "mean": "#E6EEFD"
+  }
+ },
+ "texture_jpg": "수정 안 함 (sha256 0e0dba5ab53a68620b9363ea241a0bbab83f70b9a993e142f4900d9b734cf69a, 348,321 B)",
+ "hair_mask": "수정 안 함. 새 메시로 마스크를 다시 만들면 옛 주황 영역 15텍셀만 빠지는 차이(추가 0) — 그 텍셀은 이제 머리 쪽이 쓰지 않으므로 기존 마스크 그대로 유지 (sha256 7229a7c54b5d7ff8d1fb9cca8efc29d3f7df110e8ee43721a9d7f7030a532c34)",
+ "mesh_sha256": {
+  "before": "770c1e3c416d5fede4b5d3586b8960dd0cb70c231f03110720a2af9de6ba0c5b",
+  "after": "a9a7db01dc83aa10de2ebf382fd46a362c7189574c089572ab826e43149cddbe"
+ },
+ "qa_cpu_exact": [
+  {
+   "view": "front",
+   "changed_px": 0,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 0,
+   "tris_in_diff": []
+  },
+  {
+   "view": "left",
+   "changed_px": 48,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 60,
+   "tris_in_diff": [
+    2638
+   ]
+  },
+  {
+   "view": "back",
+   "changed_px": 74,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 90,
+   "tris_in_diff": [
+    2638
+   ]
+  },
+  {
+   "view": "right",
+   "changed_px": 0,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 0,
+   "tris_in_diff": []
+  },
+  {
+   "view": "back_left",
+   "changed_px": 519,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 629,
+   "tris_in_diff": [
+    2638
+   ]
+  },
+  {
+   "view": "spot_close",
+   "changed_px": 4232,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 5132,
+   "tris_in_diff": [
+    2638
+   ]
+  },
+  {
+   "view": "spot_close2",
+   "changed_px": 3665,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 4448,
+   "tris_in_diff": [
+    2638
+   ]
+  },
+  {
+   "view": "hammer_front",
+   "changed_px": 0,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 0,
+   "tris_in_diff": []
+  },
+  {
+   "view": "hammer_back",
+   "changed_px": 298,
+   "changed_outside_tri2638": 0,
+   "tri2638_px": 366,
+   "tris_in_diff": [
+    2638
+   ]
+  }
+ ],
+ "qa_cpu_note": "텍스처 NEAREST 직교 렌더, 같은 카메라 전후. 바뀐 픽셀은 9개 시점 모두 삼각형 2638 위뿐(밖 0px). 망치 장식 6153·6154 는 UV 그대로라 변화 0.",
+ "qa_game_same_frame": {
+  "back/off": {
+   "px": 598,
+   "bbox": [
+    901,
+    262,
+    929,
+    320
+   ]
+  },
+  "back/v2B": {
+   "px": 521,
+   "bbox": [
+    903,
+    262,
+    929,
+    315
+   ]
+  },
+  "back/dbg": {
+   "px": 555,
+   "bbox": [
+    902,
+    262,
+    929,
+    318
+   ]
+  },
+  "backhair/off": {
+   "px": 2840,
+   "bbox": [
+    1039,
+    245,
+    1096,
+    383
+   ]
+  },
+  "backhair/v2B": {
+   "px": 2435,
+   "bbox": [
+    1044,
+    245,
+    1096,
+    370
+   ]
+  },
+  "backhair/dbg": {
+   "px": 2640,
+   "bbox": [
+    1039,
+    245,
+    1096,
+    384
+   ]
+  },
+  "bangs/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "bangs/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "bangs/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "board_follow/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "board_follow/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "board_follow/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "board_overview/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "board_overview/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "board_overview/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "close/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "close/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "close/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "close_back/off": {
+   "px": 1186,
+   "bbox": [
+    824,
+    239,
+    872,
+    314
+   ]
+  },
+  "close_back/v2B": {
+   "px": 1036,
+   "bbox": [
+    830,
+    239,
+    872,
+    297
+   ]
+  },
+  "close_back/dbg": {
+   "px": 1146,
+   "bbox": [
+    823,
+    239,
+    872,
+    314
+   ]
+  },
+  "close_night/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "close_night/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "close_night/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "front/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "front/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "front/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "left/off": {
+   "px": 272,
+   "bbox": [
+    599,
+    291,
+    618,
+    341
+   ]
+  },
+  "left/v2B": {
+   "px": 243,
+   "bbox": [
+    600,
+    291,
+    618,
+    341
+   ]
+  },
+  "left/dbg": {
+   "px": 258,
+   "bbox": [
+    598,
+    291,
+    618,
+    345
+   ]
+  },
+  "lineup_day/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "lineup_day/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "lineup_day/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "lineup_night/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "lineup_night/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "lineup_night/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "right/off": {
+   "px": 0,
+   "bbox": null
+  },
+  "right/v2B": {
+   "px": 0,
+   "bbox": null
+  },
+  "right/dbg": {
+   "px": 0,
+   "bbox": null
+  },
+  "spot_close/off": {
+   "px": 8979,
+   "bbox": [
+    735,
+    260,
+    878,
+    468
+   ]
+  },
+  "spot_close/v2B": {
+   "px": 7796,
+   "bbox": [
+    751,
+    260,
+    878,
+    449
+   ]
+  },
+  "spot_close/dbg": {
+   "px": 8425,
+   "bbox": [
+    735,
+    260,
+    878,
+    472
+   ]
+  },
+  "spot_mid/off": {
+   "px": 1524,
+   "bbox": [
+    773,
+    274,
+    832,
+    358
+   ]
+  },
+  "spot_mid/v2B": {
+   "px": 1318,
+   "bbox": [
+    781,
+    274,
+    832,
+    344
+   ]
+  },
+  "spot_mid/dbg": {
+   "px": 1455,
+   "bbox": [
+    773,
+    274,
+    832,
+    359
+   ]
+  }
+ },
+ "qa_game_note": "실제 게임 화면(오프라인 서버, SwiftShader) 같은 프레임에서 메시 버퍼만 바꿔 렌더. 16컷 × (마스크 OFF / v2 B안 / 마스크 디버그). 정면·측면(오른쪽)·앞머리·근접 정면·밤·나란히·보드 화면은 0px. 뒤·왼쪽 컷의 변화는 주황 점 자리 작은 영역(bbox)에만 있음.",
+ "orange_after": "근접 컷에서 주황 사라지고 주변 머리색으로 이어짐 (01·02)",
+ "checks": {
+  "npm_run_check": "통과",
+  "asset_report": "삼각형 7,983 / 드로우콜 1 / 파일 947KB 그대로"
+ },
+ "not_run": [
+  "실제 GPU·FPS (SwiftShader 만)"
+ ]
+}
