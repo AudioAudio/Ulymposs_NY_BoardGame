@@ -42,7 +42,7 @@ export const CHARACTERS = {
   hamster: { name: '햄스터', color: '#F4C98F', accent: '#9CCB78', hanbok: '#D9EFC6', skirt: '#79B653', modelUrl: null, hidden: true }, // 숨김(기획 결정 2026-12-03): 묵아레스로 대체, 정의는 남김
   jeuls:   { name: '제울스', color: '#FFE3C8', accent: '#E8B230', hanbok: '#FBF1DC', skirt: '#E8B230', modelUrl: 'assets/characters/jeuls/jeuls.json', portraitUrl: 'assets/characters/jeuls/jeuls_portrait.jpg' },
   sseopaistos: { name: '써파이스토스', color: '#DCE3F5', accent: '#4F78D0', hanbok: '#F6EEDC', skirt: '#5B86D6', modelUrl: 'assets/characters/sseopaistos/sseopaistos.json', portraitUrl: 'assets/characters/sseopaistos/sseopaistos_portrait.jpg', hidden: true }, // 숨김(기획 결정 2026-12-03): 파일은 남기고 게임 선택지에서만 뺌
-  sseopaistos_v2: { name: '써파이스토스 ver.2', color: '#DCE3F5', accent: '#3E63B8', hanbok: '#F6EEDC', skirt: '#4A74C8', modelUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2.json', portraitUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2_portrait.jpg' },
+  sseopaistos_v2: { name: '써파이스토스', color: '#DCE3F5', accent: '#3E63B8', hanbok: '#F6EEDC', skirt: '#4A74C8', modelUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2.json', portraitUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2_portrait.jpg' },
   mugares: { name: '묵아레스', color: '#E9A86A', accent: '#D8A93A', hanbok: '#F6E7D0', skirt: '#9E1F2C', modelUrl: 'assets/characters/mugares/mugares.json', portraitUrl: 'assets/characters/mugares/mugares_portrait.jpg' },
 };
 // 게임에서 고를 수 있는 캐릭터 (hidden: true 는 저장소에만 남기고 선택·배정에서 제외)
