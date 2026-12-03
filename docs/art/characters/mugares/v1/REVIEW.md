@@ -69,7 +69,7 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FFF5F3', ground: '#F3DAD0'
 |---|---|
 | `npm run offline` | http://localhost:8787 에서 모델·텍스처·초상화·셰이더 로드, 헤드리스 Chrome 으로 캡처·방 생성(묵아레스)·봇 3명·게임 시작까지 진행 |
 | `npm run asset-report` | `mugares 묵아레스: 외부 모델 (파트 1), 삼각형 7,959, 드로우콜 1, 텍스처 1장 (1024px), 영상 메모리 5.3MB, 파일 741KB` |
-| `npm run check` | 아래 결과 참고 |
+| `npm run check` | 풀게임 시뮬레이션(Node)·재접속·오프라인 파일 검사 통과. Cloudflare 테스트는 캡처와 동시에 돌린 첫 실행에서 WebSocket 연결 오류로 실패했고, 다른 작업 없이 `npm run test:cf` 를 다시 돌려 통과 (시뮬레이션·재접속 모두) |
 
 ## 5. 남은 일
 
