@@ -1,0 +1,220 @@
+{
+    "asset":  "Mugares",
+    "studio_task_id":  "01a23be0-c472-7e33-b16a-ab907c4149a5",
+    "studio_model":  "v3.1-20260211",
+    "static":  true,
+    "source_heading_adjustment_degrees":  -90.0,
+    "height_target_asset_units":  1.9,
+    "material_style":  {
+                           "reference":  "Jeuls runtime",
+                           "roughness_target":  0.9,
+                           "metallic_target":  0.0,
+                           "normal_map_intensity":  0.35
+                       },
+    "triangle_target":  8000,
+    "triangle_limit":  8000,
+    "triangles":  7959,
+    "triangle_target_met":  true,
+    "files":  {
+                  "Models/Mugares.fbx":  {
+                                             "bytes":  2073116,
+                                             "sha256":  "a7f2b3c5c317aac07e1ad863b99b8b2b8d998ed4d19f19f41d3871da04304a77",
+                                             "triangles":  7959,
+                                             "meshes":  1,
+                                             "uv_layer_counts":  [
+                                                                     1
+                                                                 ],
+                                             "pivot_at_world_origin":  true,
+                                             "bounds_blender_z_up":  [
+                                                                         [
+                                                                             -0.6278510093688965,
+                                                                             -0.48834189772605896,
+                                                                             1.7232528293220639E-08
+                                                                         ],
+                                                                         [
+                                                                             0.5131011009216309,
+                                                                             0.5343512296676636,
+                                                                             1.9000000953674316
+                                                                         ]
+                                                                     ],
+                                             "height_asset_units":  1.9000000781349033,
+                                             "base_center_xy_offset":  [
+                                                                           1.4901161193847656E-08,
+                                                                           1.4901161193847656E-08
+                                                                       ],
+                                             "base_center_tolerance":  1E-05,
+                                             "armatures":  0,
+                                             "actions":  0,
+                                             "embedded_png_dimensions":  [
+                                                                             [
+                                                                                 1024,
+                                                                                 1024
+                                                                             ],
+                                                                             [
+                                                                                 1024,
+                                                                                 1024
+                                                                             ],
+                                                                             [
+                                                                                 1024,
+                                                                                 1024
+                                                                             ],
+                                                                             [
+                                                                                 1024,
+                                                                                 1024
+                                                                             ]
+                                                                         ],
+                                             "material_property_connections":  [
+                                                                                   "DiffuseColor",
+                                                                                   "NormalMap",
+                                                                                   "ReflectionFactor",
+                                                                                   "ShininessExponent"
+                                                                               ]
+                                         },
+                  "Models/Mugares.glb":  {
+                                             "bytes":  2304120,
+                                             "sha256":  "c7f1479a4ed8f52f4abab5043656b1132490683bf56aa73f1516d4c6244df308",
+                                             "triangles":  7959,
+                                             "meshes":  1,
+                                             "uv_layer_counts":  [
+                                                                     1
+                                                                 ],
+                                             "pivot_at_world_origin":  true,
+                                             "bounds_blender_z_up":  [
+                                                                         [
+                                                                             -0.6263862252235413,
+                                                                             -0.48834189772605896,
+                                                                             0.0
+                                                                         ],
+                                                                         [
+                                                                             0.5131011009216309,
+                                                                             0.534351110458374,
+                                                                             1.9000000953674316
+                                                                         ]
+                                                                     ],
+                                             "height_asset_units":  1.9000000953674316,
+                                             "base_center_xy_offset":  [
+                                                                           1.4901161193847656E-08,
+                                                                           1.4901161193847656E-08
+                                                                       ],
+                                             "base_center_tolerance":  1E-05,
+                                             "armatures":  0,
+                                             "actions":  0,
+                                             "embedded_pbr_image_dimensions":  [
+                                                                                   [
+                                                                                       1024,
+                                                                                       1024
+                                                                                   ],
+                                                                                   [
+                                                                                       1024,
+                                                                                       1024
+                                                                                   ],
+                                                                                   [
+                                                                                       1024,
+                                                                                       1024
+                                                                                   ]
+                                                                               ]
+                                         },
+                  "Textures/Mugares_BaseColor.png":  {
+                                                         "bytes":  1463897,
+                                                         "sha256":  "e2bafbfc04b1ec9c18070a3728ff83b1863e37867db43d14332157439e7b37bd",
+                                                         "dimensions":  [
+                                                                            1024,
+                                                                            1024
+                                                                        ]
+                                                     },
+                  "Textures/Mugares_Metallic.png":  {
+                                                        "bytes":  13922,
+                                                        "sha256":  "6dc277ac7171be615c76ca0ffe7a721b2f0692c07b51120a0e28824da4c685ad",
+                                                        "dimensions":  [
+                                                                           1024,
+                                                                           1024
+                                                                       ],
+                                                        "channel_range":  [
+                                                                              0.0,
+                                                                              0.0
+                                                                          ]
+                                                    },
+                  "Textures/Mugares_MetallicRoughness.png":  {
+                                                                 "bytes":  307515,
+                                                                 "sha256":  "9daff1cf4748f7d556f225d4719dc948a6feb2f53a9e43753a71f0463eaeffc0",
+                                                                 "dimensions":  [
+                                                                                    1024,
+                                                                                    1024
+                                                                                ]
+                                                             },
+                  "Textures/Mugares_Normal.png":  {
+                                                      "bytes":  297883,
+                                                      "sha256":  "6924963fba750d0baf6a24fae377ed0a75db842c8a4bfeb76d7b9f8b0ee8441c",
+                                                      "dimensions":  [
+                                                                         1024,
+                                                                         1024
+                                                                     ]
+                                                  },
+                  "Textures/Mugares_Roughness.png":  {
+                                                         "bytes":  15888,
+                                                         "sha256":  "65c88545f41743cf67286d6c9d89bdde5a7e628478d63b7cd86aaacd90bb6f79",
+                                                         "dimensions":  [
+                                                                            1024,
+                                                                            1024
+                                                                        ],
+                                                         "channel_range":  [
+                                                                               0.9019608497619629,
+                                                                               0.9019608497619629
+                                                                           ]
+                                                     },
+                  "Preview/Mugares_back.png":  {
+                                                   "bytes":  633311,
+                                                   "sha256":  "5cd199666ac914718f002a00b56ecf8d7c6e8afde46d2501bcef3a21ce1fcd7e",
+                                                   "dimensions":  [
+                                                                      768,
+                                                                      768
+                                                                  ]
+                                               },
+                  "Preview/Mugares_front.png":  {
+                                                    "bytes":  697315,
+                                                    "sha256":  "76eda002e330a2120665a1053ae741672d7477c4665ae6a103e24d5efc214a45",
+                                                    "dimensions":  [
+                                                                       768,
+                                                                       768
+                                                                   ]
+                                                },
+                  "Preview/Mugares_left.png":  {
+                                                   "bytes":  646811,
+                                                   "sha256":  "edff9990b75936c0e6f69af1cc8fef15249ff5cdf1553f8ecbe31cb2d0471e1e",
+                                                   "dimensions":  [
+                                                                      768,
+                                                                      768
+                                                                  ]
+                                               },
+                  "Preview/Mugares_right.png":  {
+                                                    "bytes":  666565,
+                                                    "sha256":  "4c3278b7680e30cb14bad9df1af76abe5f411bc79884c045cc741e58253d9207",
+                                                    "dimensions":  [
+                                                                       768,
+                                                                       768
+                                                                   ]
+                                                }
+              },
+    "art_review":  "pending",
+    "render_review":  {
+                          "checked_views":  [
+                                                "front",
+                                                "left",
+                                                "right",
+                                                "back"
+                                            ],
+                          "confirmed":  [
+                                            "Default slight smile",
+                                            "Horse and laurel motif on the shield held in the character left hand",
+                                            "Three principal rear hair masses",
+                                            "Red hanbok and red pedestal",
+                                            "Matte clay finish"
+                                        ],
+                          "repair":  [
+                                         "Trimmed a secondary surface generated beside the bow and patched the exposed mesh locally."
+                                     ],
+                          "remaining_art_notes":  [
+                                                      "The bow edge and nearby hair curl retain minor contour irregularities from the repair."
+                                                  ]
+                      }
+}

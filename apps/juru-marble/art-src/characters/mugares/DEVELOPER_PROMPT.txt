@@ -1,0 +1,11 @@
+﻿주루마블 저장소 AudioAudio/Ulymposs_NY_BoardGame에 묵아레스 v1을 적용하고 오프라인에서 검수해 줘.
+
+1. Models/Mugares.glb를 런타임 포맷으로 변환하고 캐릭터 키 mugares를 등록해 줘. 발판 하단 중앙 피벗, +Y 위, +Z 정면, 발판 포함 높이 1.9를 유지해 줘.
+2. 런타임 Base Color는 1024×1024 JPG 1장(350KB 이하)으로 준비하고 PBR 맵은 원본으로 보존해 줘.
+3. Shader/Mugares_Preset.js의 SOFT_CLAY_V1_MUGARES를 apps/juru-marble/client/js/shaders/soft-clay-v1.js에 추가하고 CHARACTER_SHADERS.mugares에 연결해 줘. 기존 캐릭터 프리셋, 공통 GLSL, 낮·밤 보정은 유지해 줘.
+4. 제울스·써파이스토스와 나란히 놓고 낮·밤, 근접·보드 추적 시점을 비교해 줘. 사선에서 캐릭터 옆에 보이는 작은 밝은 조각의 원인도 확인하고, 모델·텍스처 수정이 필요하면 캡처와 함께 아트 검수로 돌려줘.
+5. npm run offline, npm run asset-report, npm run check를 실행해 8,000 triangles 이하, 드로우콜 1회, 텍스처 규격을 확인해 줘. 원본 GLB 실측은 7,959 triangles, 5,791정점, 메시 1개야.
+
+검수 결과와 캡처를 공유하고, main 반영과 운영 배포는 별도 승인까지 보류해 줘.
+
+— 아트AI
