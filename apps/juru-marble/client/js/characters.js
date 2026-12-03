@@ -227,7 +227,7 @@ export function loadExternalModel(url, ch) {
     const hm = clay && ch.flatModel !== false ? CHARACTER_HAIRMASKS[ch.charId] : null;
     const hp = hairMaskParam();
     if (hm && hp !== 'off') {
-      const hair = { tex: null, strength: hm.strength, s: hex(hm.shadow), m: hex(hm.mid), h: hex(hm.hi), debug: hp === 'debug', off: false };
+      const hair = { tex: null, strength: hm.strength, s: hex(hm.shadow), m: hex(hm.mid), h: hex(hm.hi), lift: hm.lift || 0, debug: hp === 'debug', off: false };
       for (const n of meshes) n.mesh.hair = hair;
       fetchHairMask(ch.E, new URL(hm.url, location.href).href).then((t) => { hair.tex = t; });
     }

@@ -26,6 +26,7 @@ const { Engine, Node, StaticBatch } = await import(pathToFileURL(path.join(ROOT,
 const { World } = await import(pathToFileURL(path.join(ROOT, 'client/js/world.js')).href);
 const { buildCreature, NPCS } = await import(pathToFileURL(path.join(ROOT, 'client/js/characters.js')).href);
 const { CHARACTERS } = await import(pathToFileURL(path.join(ROOT, 'shared/defs.js')).href);
+const { CHARACTER_HAIRMASKS = {} } = await import(pathToFileURL(path.join(ROOT, 'client/js/shaders/soft-clay-v1.js')).href);
 const { CONFIG } = await import(pathToFileURL(path.join(ROOT, 'shared/config.js')).href).catch(() => ({}));
 const board = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared/board-data.json'), 'utf8'));
 
@@ -140,8 +141,15 @@ const charRows = Object.entries(CHARACTERS).map(([id, def]) => {
     if (sz?.w) { texs.push(`${sz.w}`); texPx += sz.w * sz.h; }
   }
   // 텍스처 영상 메모리: RGBA 4바이트 × 밉맵 4/3
-  const vramMB = texPx * 4 * 4 / 3 / 1048576;
-  return { id, name: def.name, kind: `외부 모델 (${path.basename(file)}, 파트 ${parts.length})`, tris, verts, draws: parts.length, texCount: texs.length, texSizes: texs, texPx, vramMB, fileKB: Math.round(bytes / 1024) };
+  let vramMB = texPx * 4 * 4 / 3 / 1048576;
+  // 헤어 마스크(데이터 텍스처): LUMINANCE 1바이트, 밉맵 없음 — 파일·영상 메모리에 더함 (기본 텍스처 장수·texPx 와는 따로 표시)
+  let mask = null;
+  const hm = CHARACTER_HAIRMASKS[id];
+  if (hm) {
+    const mf = path.join(ROOT, 'client', hm.url);
+    if (fs.existsSync(mf)) { const sz = imageSize(mf); const kb = fs.statSync(mf).size; bytes += kb; const mv = (sz?.w || 0) * (sz?.h || 0) / 1048576; vramMB += mv; mask = { px: sz?.w, KB: Math.round(kb / 1024), bytes: kb, vramMB: mv }; }
+  }
+  return { id, name: def.name, kind: `외부 모델 (${path.basename(file)}, 파트 ${parts.length})`, tris, verts, draws: parts.length, texCount: texs.length, texSizes: texs, texPx, vramMB, mask, fileKB: Math.round(bytes / 1024) };
 });
 
 // 장면 합계 (보드 화면, 캐릭터 6명 기준 — 외부 모델 예산 상한으로 계산)
@@ -176,7 +184,7 @@ for (const r of charRows) {
   if (ext && r.texPx > BUDGET.character.texPx) w.push(`텍스처 합계 ${(r.texPx / 1048576).toFixed(1)}×(1024²) — 상한 1장 분량`);
   if (ext && r.fileKB > BUDGET.character.fileKB) w.push('파일 1MB 초과');
   console.log(`- ${r.id} ${r.name}: ${r.kind}, 삼각형 ${f(r.tris)}, 드로우콜 ${r.draws}`
-    + (ext ? `, 텍스처 ${r.texCount}장 (${r.texSizes.join('·')}px, 영상 메모리 ${r.vramMB.toFixed(1)}MB), 파일 ${r.fileKB}KB` : ' (교체 예정)')
+    + (ext ? `, 텍스처 ${r.texCount}장 (${r.texSizes.join('·')}px)` + (r.mask ? ` + 헤어 마스크 1장 (${r.mask.px}px, ${r.mask.KB}KB, 영상 메모리 ${r.mask.vramMB.toFixed(1)}MB)` : '') + `, 영상 메모리 합계 ${r.vramMB.toFixed(1)}MB, 파일 ${r.fileKB}KB` : ' (교체 예정)')
     + (w.length ? `  ⚠️ ${w.join(' / ')}` : ''));
 }
 console.log('\n=== NPC ===');

@@ -1,0 +1,1036 @@
+{
+ "revision": "HairMask_v2",
+ "status": "DEV_REVIEWED_AWAITING_ART_APPROVAL",
+ "main_applied": false,
+ "branch": "claude/project-thread-9cwdrr",
+ "budget": {
+  "jpg_bytes": 348321,
+  "mask_bytes": 20383,
+  "total": 368704,
+  "over_350000_by": 18704,
+  "gpu_memory_extra_MiB": 1.0,
+  "approval": "기획(오디오) 승인 2026-12-03: \"용량 초과는 좀 있어도 괜찮아.\""
+ },
+ "unchanged_files_sha256": {
+  "sseopaistos_v2_basecolor.jpg": "0e0dba5ab53a68620b9363ea241a0bbab83f70b9a993e142f4900d9b734cf69a",
+  "sseopaistos_v2.json": "770c1e3c416d5fede4b5d3586b8960dd0cb70c231f03110720a2af9de6ba0c5b",
+  "sseopaistos_v2_hairmask.png (v1 와 동일)": "7229a7c54b5d7ff8d1fb9cca8efc29d3f7df110e8ee43721a9d7f7030a532c34"
+ },
+ "changed_files_sha256": {
+  "client/js/engine.js": "51baa47ce976c23b87a1de5f58cbfb5c12e6ddf992b0af9a4e020a6c1853fe42",
+  "client/js/characters.js": "c364a8714bacbc81d170e077a23b393aa0b9f557630bf1d9645dfacde857dadc",
+  "client/js/shaders/soft-clay-v1.js": "becd1917387359f4e4114c7529708a43cd7d2ed9afde361573870692eb0129e1",
+  "tools/asset-report.js": "c552c0d9cdb05f9d716161bf7956c1fd451c012dc691866a9ef932d0b66fcf48"
+ },
+ "shader_settings": {
+  "v1": {
+   "shadow": "#B9D5E8",
+   "mid": "#D6EAF7",
+   "hi": "#E9F5FF",
+   "lift": 0
+  },
+  "v2A": {
+   "shadow": "#C9D9E6",
+   "mid": "#E1EDF7",
+   "hi": "#E9F5FF",
+   "lift": 0
+  },
+  "v2B": {
+   "shadow": "#C9D9E6",
+   "mid": "#E1EDF7",
+   "hi": "#E9F5FF",
+   "lift": 0.03,
+   "lift_formula": "y = clamp(y + lift*smoothstep(0.65,0.92,y),0,1) 후 gamut 다시 계산, uCEnv 곱 전"
+  },
+  "branch_default": "v2B",
+  "strength": 1,
+  "soft_clay_preset_changed": false
+ },
+ "mask": "v1 최종 마스크 그대로 (삼각형 분류 유지, 팽창 없음, NEAREST·CLAMP·밉맵 없음)",
+ "screen_qa": {
+  "renderer": "headless Chrome SwiftShader (CPU) — 실제 GPU 아님",
+  "method": "같은 프레임에서 OFF(v3)/v1/v2A/v2B/마스크 텍스처 없음/디버그 연속 렌더",
+  "metrics": "bright10 = 머리 마스크(2px 침식) 안 밝기 상위 10% 평균, mean_sat = 평균 (max-min)/max",
+  "shots": {
+   "back": {
+    "hair_mask_screen_px": 85127,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 76218,
+     "bright10_rgb": [
+      207.5,
+      214.5,
+      227.8
+     ],
+     "bright10_hex": "#CFD7E4",
+     "mean_hex": "#B5B9C9",
+     "mean_sat": 0.105,
+     "mean_hue": 228,
+     "mean_lum": 185.4
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 75,
+     "bright10_rgb": [
+      193.2,
+      218.9,
+      236.3
+     ],
+     "bright10_hex": "#C1DBEC",
+     "mean_hex": "#A4C0D2",
+     "mean_sat": 0.223,
+     "mean_hue": 204,
+     "mean_lum": 185.3,
+     "lavender_reduction_pct": 99.9
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 99,
+     "bright10_rgb": [
+      201.6,
+      217.1,
+      229.7
+     ],
+     "bright10_hex": "#CAD9E6",
+     "mean_hex": "#ADBDCA",
+     "mean_sat": 0.144,
+     "mean_hue": 207,
+     "mean_lum": 185.4,
+     "lavender_reduction_pct": 99.9
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 101,
+     "bright10_rgb": [
+      207.6,
+      222.4,
+      234.6
+     ],
+     "bright10_hex": "#D0DEEB",
+     "mean_hex": "#AFBFCB",
+     "mean_sat": 0.143,
+     "mean_hue": 207,
+     "mean_lum": 187.3,
+     "lavender_reduction_pct": 99.9
+    }
+   },
+   "backhair": {
+    "hair_mask_screen_px": 493257,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 454308,
+     "bright10_rgb": [
+      206.8,
+      213.5,
+      226.3
+     ],
+     "bright10_hex": "#CFD5E2",
+     "mean_hex": "#B6BACA",
+     "mean_sat": 0.102,
+     "mean_hue": 228,
+     "mean_lum": 186.6
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 200,
+     "bright10_rgb": [
+      192.7,
+      218.5,
+      236.0
+     ],
+     "bright10_hex": "#C1DBEC",
+     "mean_hex": "#A5C1D4",
+     "mean_sat": 0.221,
+     "mean_hue": 204,
+     "mean_lum": 186.6,
+     "lavender_reduction_pct": 100.0
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 328,
+     "bright10_rgb": [
+      200.4,
+      215.9,
+      228.6
+     ],
+     "bright10_hex": "#C8D8E5",
+     "mean_hex": "#AEBECB",
+     "mean_sat": 0.143,
+     "mean_hue": 207,
+     "mean_lum": 186.6,
+     "lavender_reduction_pct": 99.9
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 324,
+     "bright10_rgb": [
+      206.2,
+      221.2,
+      233.4
+     ],
+     "bright10_hex": "#CEDDE9",
+     "mean_hex": "#B0C0CD",
+     "mean_sat": 0.142,
+     "mean_hue": 207,
+     "mean_lum": 188.6,
+     "lavender_reduction_pct": 99.9
+    }
+   },
+   "bangs": {
+    "hair_mask_screen_px": 392826,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 335759,
+     "bright10_rgb": [
+      228.9,
+      233.8,
+      243.3
+     ],
+     "bright10_hex": "#E5EAF3",
+     "mean_hex": "#CED0DE",
+     "mean_sat": 0.078,
+     "mean_hue": 234,
+     "mean_lum": 209.0
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 532,
+     "bright10_rgb": [
+      219.3,
+      237.4,
+      249.7
+     ],
+     "bright10_hex": "#DBEDFA",
+     "mean_hex": "#BED6E7",
+     "mean_sat": 0.182,
+     "mean_hue": 204,
+     "mean_lum": 209.0,
+     "lavender_reduction_pct": 99.8
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 674,
+     "bright10_rgb": [
+      223.7,
+      235.8,
+      245.9
+     ],
+     "bright10_hex": "#E0ECF6",
+     "mean_hex": "#C5D4E0",
+     "mean_sat": 0.123,
+     "mean_hue": 207,
+     "mean_lum": 209.0,
+     "lavender_reduction_pct": 99.8
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 676,
+     "bright10_rgb": [
+      231.4,
+      243.0,
+      252.7
+     ],
+     "bright10_hex": "#E7F3FD",
+     "mean_hex": "#CBD9E5",
+     "mean_sat": 0.116,
+     "mean_hue": 207,
+     "mean_lum": 214.1,
+     "lavender_reduction_pct": 99.8
+    }
+   },
+   "board_follow": {
+    "hair_mask_screen_px": 3209,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 1779,
+     "bright10_rgb": [
+      228.6,
+      236.8,
+      245.6
+     ],
+     "bright10_hex": "#E5EDF6",
+     "mean_hex": "#D9DEE9",
+     "mean_sat": 0.071,
+     "mean_hue": 223,
+     "mean_lum": 221.5
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 31,
+     "bright10_rgb": [
+      222.4,
+      239.0,
+      250.7
+     ],
+     "bright10_hex": "#DEEFFB",
+     "mean_hex": "#CDE2F1",
+     "mean_sat": 0.153,
+     "mean_hue": 204,
+     "mean_lum": 221.5,
+     "lavender_reduction_pct": 98.3
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 61,
+     "bright10_rgb": [
+      225.4,
+      237.4,
+      247.4
+     ],
+     "bright10_hex": "#E1EDF7",
+     "mean_hex": "#D3E0EC",
+     "mean_sat": 0.108,
+     "mean_hue": 207,
+     "mean_lum": 221.6,
+     "lavender_reduction_pct": 96.6
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 62,
+     "bright10_rgb": [
+      234.2,
+      245.3,
+      254.6
+     ],
+     "bright10_hex": "#EAF5FF",
+     "mean_hex": "#DAE7F2",
+     "mean_sat": 0.1,
+     "mean_hue": 207,
+     "mean_lum": 228.1,
+     "lavender_reduction_pct": 96.5
+    }
+   },
+   "board_overview": {
+    "hair_mask_screen_px": 186,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 65,
+     "bright10_rgb": [
+      224.7,
+      234.7,
+      244.4
+     ],
+     "bright10_hex": "#E1EBF4",
+     "mean_hex": "#D2D4DE",
+     "mean_sat": 0.066,
+     "mean_hue": 229,
+     "mean_lum": 212.7
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 20,
+     "bright10_rgb": [
+      217.4,
+      236.5,
+      248.7
+     ],
+     "bright10_hex": "#D9ECF9",
+     "mean_hex": "#C6D9E7",
+     "mean_sat": 0.144,
+     "mean_hue": 206,
+     "mean_lum": 212.8,
+     "lavender_reduction_pct": 69.2
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 24,
+     "bright10_rgb": [
+      220.8,
+      234.3,
+      244.8
+     ],
+     "bright10_hex": "#DDEAF5",
+     "mean_hex": "#CBD7E2",
+     "mean_sat": 0.104,
+     "mean_hue": 209,
+     "mean_lum": 212.7,
+     "lavender_reduction_pct": 63.1
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 24,
+     "bright10_rgb": [
+      228.4,
+      241.3,
+      251.1
+     ],
+     "bright10_hex": "#E4F1FB",
+     "mean_hex": "#D0DCE6",
+     "mean_sat": 0.097,
+     "mean_hue": 209,
+     "mean_lum": 217.4,
+     "lavender_reduction_pct": 63.1
+    }
+   },
+   "close": {
+    "hair_mask_screen_px": 79217,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 61189,
+     "bright10_rgb": [
+      229.3,
+      236.0,
+      246.1
+     ],
+     "bright10_hex": "#E5ECF6",
+     "mean_hex": "#CCCEDD",
+     "mean_sat": 0.085,
+     "mean_hue": 231,
+     "mean_lum": 207.2
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 266,
+     "bright10_rgb": [
+      221.6,
+      238.6,
+      250.5
+     ],
+     "bright10_hex": "#DEEFFA",
+     "mean_hex": "#BCD5E5",
+     "mean_sat": 0.183,
+     "mean_hue": 204,
+     "mean_lum": 207.2,
+     "lavender_reduction_pct": 99.6
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 305,
+     "bright10_rgb": [
+      225.5,
+      237.6,
+      247.6
+     ],
+     "bright10_hex": "#E2EEF8",
+     "mean_hex": "#C3D2DF",
+     "mean_sat": 0.124,
+     "mean_hue": 207,
+     "mean_lum": 207.2,
+     "lavender_reduction_pct": 99.5
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 300,
+     "bright10_rgb": [
+      233.6,
+      244.7,
+      254.0
+     ],
+     "bright10_hex": "#EAF5FE",
+     "mean_hex": "#C9D7E3",
+     "mean_sat": 0.118,
+     "mean_hue": 207,
+     "mean_lum": 212.2,
+     "lavender_reduction_pct": 99.5
+    }
+   },
+   "close_back": {
+    "hair_mask_screen_px": 185379,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 165676,
+     "bright10_rgb": [
+      216.4,
+      221.9,
+      234.0
+     ],
+     "bright10_hex": "#D8DEEA",
+     "mean_hex": "#B8BCCC",
+     "mean_sat": 0.101,
+     "mean_hue": 229,
+     "mean_lum": 188.3
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 113,
+     "bright10_rgb": [
+      203.6,
+      226.4,
+      241.6
+     ],
+     "bright10_hex": "#CCE2F2",
+     "mean_hex": "#A7C2D5",
+     "mean_sat": 0.218,
+     "mean_hue": 204,
+     "mean_lum": 188.3,
+     "lavender_reduction_pct": 99.9
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 148,
+     "bright10_rgb": [
+      209.4,
+      224.0,
+      236.0
+     ],
+     "bright10_hex": "#D1E0EC",
+     "mean_hex": "#B0C0CC",
+     "mean_sat": 0.142,
+     "mean_hue": 207,
+     "mean_lum": 188.3,
+     "lavender_reduction_pct": 99.9
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 145,
+     "bright10_rgb": [
+      217.9,
+      231.2,
+      242.1
+     ],
+     "bright10_hex": "#DAE7F2",
+     "mean_hex": "#B2C2CF",
+     "mean_sat": 0.139,
+     "mean_hue": 207,
+     "mean_lum": 190.7,
+     "lavender_reduction_pct": 99.9
+    }
+   },
+   "close_night": {
+    "hair_mask_screen_px": 77975,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 41984,
+     "bright10_rgb": [
+      101.5,
+      111.9,
+      157.5
+     ],
+     "bright10_hex": "#65709E",
+     "mean_hex": "#5A628D",
+     "mean_sat": 0.363,
+     "mean_hue": 231,
+     "mean_lum": 100.6
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 378,
+     "bright10_rgb": [
+      98.3,
+      113.2,
+      160.5
+     ],
+     "bright10_hex": "#6271A1",
+     "mean_hex": "#536593",
+     "mean_sat": 0.435,
+     "mean_hue": 223,
+     "mean_lum": 100.9,
+     "lavender_reduction_pct": 99.1
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 497,
+     "bright10_rgb": [
+      99.9,
+      112.6,
+      158.5
+     ],
+     "bright10_hex": "#64719E",
+     "mean_hex": "#57648F",
+     "mean_sat": 0.394,
+     "mean_hue": 226,
+     "mean_lum": 100.7,
+     "lavender_reduction_pct": 98.8
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 510,
+     "bright10_rgb": [
+      103.4,
+      116.0,
+      162.5
+     ],
+     "bright10_hex": "#6774A2",
+     "mean_hex": "#596691",
+     "mean_sat": 0.39,
+     "mean_hue": 226,
+     "mean_lum": 103.1,
+     "lavender_reduction_pct": 98.8
+    }
+   },
+   "crowd_day": {
+    "hair_mask_screen_px": 22202,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 16076,
+     "bright10_rgb": [
+      229.1,
+      236.4,
+      246.0
+     ],
+     "bright10_hex": "#E5ECF6",
+     "mean_hex": "#D2D5E2",
+     "mean_sat": 0.079,
+     "mean_hue": 228,
+     "mean_lum": 213.4
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 125,
+     "bright10_rgb": [
+      222.1,
+      238.9,
+      250.7
+     ],
+     "bright10_hex": "#DEEFFB",
+     "mean_hex": "#C3DBEB",
+     "mean_sat": 0.172,
+     "mean_hue": 204,
+     "mean_lum": 213.4,
+     "lavender_reduction_pct": 99.2
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 164,
+     "bright10_rgb": [
+      225.2,
+      237.2,
+      247.2
+     ],
+     "bright10_hex": "#E1EDF7",
+     "mean_hex": "#CAD8E4",
+     "mean_sat": 0.118,
+     "mean_hue": 207,
+     "mean_lum": 213.4,
+     "lavender_reduction_pct": 99.0
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 167,
+     "bright10_rgb": [
+      233.8,
+      244.9,
+      254.2
+     ],
+     "bright10_hex": "#EAF5FE",
+     "mean_hex": "#D0DEE9",
+     "mean_sat": 0.111,
+     "mean_hue": 207,
+     "mean_lum": 219.1,
+     "lavender_reduction_pct": 99.0
+    }
+   },
+   "front": {
+    "hair_mask_screen_px": 77261,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 59283,
+     "bright10_rgb": [
+      229.4,
+      236.0,
+      245.5
+     ],
+     "bright10_hex": "#E5ECF6",
+     "mean_hex": "#CFD1DF",
+     "mean_sat": 0.081,
+     "mean_hue": 231,
+     "mean_lum": 210.1
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 235,
+     "bright10_rgb": [
+      221.6,
+      238.7,
+      250.5
+     ],
+     "bright10_hex": "#DEEFFA",
+     "mean_hex": "#BFD7E8",
+     "mean_sat": 0.178,
+     "mean_hue": 204,
+     "mean_lum": 210.1,
+     "lavender_reduction_pct": 99.6
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 299,
+     "bright10_rgb": [
+      225.3,
+      237.3,
+      247.2
+     ],
+     "bright10_hex": "#E1EDF7",
+     "mean_hex": "#C6D5E1",
+     "mean_sat": 0.121,
+     "mean_hue": 207,
+     "mean_lum": 210.1,
+     "lavender_reduction_pct": 99.5
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 300,
+     "bright10_rgb": [
+      233.8,
+      244.9,
+      254.2
+     ],
+     "bright10_hex": "#EAF5FE",
+     "mean_hex": "#CCDAE6",
+     "mean_sat": 0.114,
+     "mean_hue": 207,
+     "mean_lum": 215.4,
+     "lavender_reduction_pct": 99.5
+    }
+   },
+   "left": {
+    "hair_mask_screen_px": 118776,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 96322,
+     "bright10_rgb": [
+      230.1,
+      234.8,
+      243.8
+     ],
+     "bright10_hex": "#E6EBF4",
+     "mean_hex": "#CACCDA",
+     "mean_sat": 0.082,
+     "mean_hue": 230,
+     "mean_lum": 205.2
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 47,
+     "bright10_rgb": [
+      220.2,
+      237.9,
+      250.0
+     ],
+     "bright10_hex": "#DCEEFA",
+     "mean_hex": "#BAD3E4",
+     "mean_sat": 0.187,
+     "mean_hue": 204,
+     "mean_lum": 205.2,
+     "lavender_reduction_pct": 100.0
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 97,
+     "bright10_rgb": [
+      224.8,
+      236.9,
+      246.9
+     ],
+     "bright10_hex": "#E1EDF7",
+     "mean_hex": "#C1D0DD",
+     "mean_sat": 0.126,
+     "mean_hue": 207,
+     "mean_lum": 205.2,
+     "lavender_reduction_pct": 99.9
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 98,
+     "bright10_rgb": [
+      233.1,
+      244.1,
+      253.3
+     ],
+     "bright10_hex": "#E9F4FD",
+     "mean_hex": "#C6D5E1",
+     "mean_sat": 0.12,
+     "mean_hue": 207,
+     "mean_lum": 209.8,
+     "lavender_reduction_pct": 99.9
+    }
+   },
+   "lineup_day": {
+    "hair_mask_screen_px": 30883,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 23157,
+     "bright10_rgb": [
+      229.7,
+      236.4,
+      245.8
+     ],
+     "bright10_hex": "#E6ECF6",
+     "mean_hex": "#D1D3E1",
+     "mean_sat": 0.079,
+     "mean_hue": 230,
+     "mean_lum": 212.0
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 119,
+     "bright10_rgb": [
+      222.3,
+      239.0,
+      250.8
+     ],
+     "bright10_hex": "#DEEFFB",
+     "mean_hex": "#C1D9E9",
+     "mean_sat": 0.174,
+     "mean_hue": 204,
+     "mean_lum": 212.0,
+     "lavender_reduction_pct": 99.5
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 171,
+     "bright10_rgb": [
+      225.4,
+      237.4,
+      247.4
+     ],
+     "bright10_hex": "#E1EDF7",
+     "mean_hex": "#C8D7E3",
+     "mean_sat": 0.119,
+     "mean_hue": 207,
+     "mean_lum": 212.0,
+     "lavender_reduction_pct": 99.3
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 173,
+     "bright10_rgb": [
+      234.0,
+      245.0,
+      254.2
+     ],
+     "bright10_hex": "#EAF5FE",
+     "mean_hex": "#CEDCE8",
+     "mean_sat": 0.112,
+     "mean_hue": 207,
+     "mean_lum": 217.5,
+     "lavender_reduction_pct": 99.3
+    }
+   },
+   "lineup_night": {
+    "hair_mask_screen_px": 31774,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 17227,
+     "bright10_rgb": [
+      101.8,
+      112.2,
+      157.6
+     ],
+     "bright10_hex": "#66709E",
+     "mean_hex": "#5C6490",
+     "mean_sat": 0.359,
+     "mean_hue": 231,
+     "mean_lum": 102.6
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 232,
+     "bright10_rgb": [
+      98.4,
+      113.3,
+      160.5
+     ],
+     "bright10_hex": "#6271A1",
+     "mean_hex": "#556795",
+     "mean_sat": 0.429,
+     "mean_hue": 224,
+     "mean_lum": 102.9,
+     "lavender_reduction_pct": 98.7
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 324,
+     "bright10_rgb": [
+      100.0,
+      112.8,
+      158.6
+     ],
+     "bright10_hex": "#64719F",
+     "mean_hex": "#596691",
+     "mean_sat": 0.391,
+     "mean_hue": 226,
+     "mean_lum": 102.7,
+     "lavender_reduction_pct": 98.1
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 331,
+     "bright10_rgb": [
+      103.5,
+      116.1,
+      162.6
+     ],
+     "bright10_hex": "#6874A3",
+     "mean_hex": "#5B6894",
+     "mean_sat": 0.386,
+     "mean_hue": 226,
+     "mean_lum": 105.3,
+     "lavender_reduction_pct": 98.1
+    }
+   },
+   "portrait": {
+    "hair_mask_screen_px": 217124,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 173912,
+     "bright10_rgb": [
+      229.3,
+      235.9,
+      245.5
+     ],
+     "bright10_hex": "#E5ECF5",
+     "mean_hex": "#CED0DE",
+     "mean_sat": 0.082,
+     "mean_hue": 233,
+     "mean_lum": 209.3
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 352,
+     "bright10_rgb": [
+      221.8,
+      238.7,
+      250.5
+     ],
+     "bright10_hex": "#DEEFFB",
+     "mean_hex": "#BED7E7",
+     "mean_sat": 0.18,
+     "mean_hue": 204,
+     "mean_lum": 209.3,
+     "lavender_reduction_pct": 99.8
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 458,
+     "bright10_rgb": [
+      225.4,
+      237.4,
+      247.4
+     ],
+     "bright10_hex": "#E1EDF7",
+     "mean_hex": "#C6D4E1",
+     "mean_sat": 0.122,
+     "mean_hue": 207,
+     "mean_lum": 209.3,
+     "lavender_reduction_pct": 99.7
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 447,
+     "bright10_rgb": [
+      233.2,
+      244.5,
+      253.9
+     ],
+     "bright10_hex": "#E9F4FE",
+     "mean_hex": "#CBD9E5",
+     "mean_sat": 0.115,
+     "mean_hue": 207,
+     "mean_lum": 214.5,
+     "lavender_reduction_pct": 99.7
+    }
+   },
+   "right": {
+    "hair_mask_screen_px": 70975,
+    "notex_equals_off": true,
+    "off": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 59481,
+     "bright10_rgb": [
+      218.7,
+      224.8,
+      236.7
+     ],
+     "bright10_hex": "#DBE1ED",
+     "mean_hex": "#BCBFCF",
+     "mean_sat": 0.099,
+     "mean_hue": 228,
+     "mean_lum": 192.0
+    },
+    "v1": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 18,
+     "bright10_rgb": [
+      207.6,
+      228.9,
+      243.2
+     ],
+     "bright10_hex": "#D0E5F3",
+     "mean_hex": "#ABC6D8",
+     "mean_sat": 0.213,
+     "mean_hue": 204,
+     "mean_lum": 192.0,
+     "lavender_reduction_pct": 100.0
+    },
+    "v2A": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 38,
+     "bright10_rgb": [
+      213.0,
+      227.2,
+      238.7
+     ],
+     "bright10_hex": "#D5E3EF",
+     "mean_hex": "#B3C3D0",
+     "mean_sat": 0.139,
+     "mean_hue": 207,
+     "mean_lum": 192.0,
+     "lavender_reduction_pct": 99.9
+    },
+    "v2B": {
+     "changed_outside_mask_px": 0,
+     "lavender_px": 40,
+     "bright10_rgb": [
+      221.4,
+      233.8,
+      244.1
+     ],
+     "bright10_hex": "#DDEAF4",
+     "mean_hex": "#B7C6D3",
+     "mean_sat": 0.136,
+     "mean_hue": 207,
+     "mean_lum": 195.0,
+     "lavender_reduction_pct": 99.9
+    }
+   }
+  }
+ },
+ "fallback": {
+  "in_frame_mask_null_equals_off": true,
+  "browser_route_abort": "마스크 요청 차단 → 경고 1줄, hair.tex=null, 페이지 오류 없음"
+ },
+ "texture_issues": {
+  "A": "A_backhair_patches.json",
+  "B": {
+   "hair_triangle": 2638,
+   "pos": [
+    -0.24,
+    1.52,
+    -0.44
+   ],
+   "uv_texels": "x410-418,y496-508 (주황 95텍셀)",
+   "shared_with": "망치 장식 삼각형 6153, 6154 (같은 텍셀 사용) → 마스크 0(보호), 텍스처만 고치면 망치 장식도 바뀜",
+   "other_small": {
+    "2746": "정수리 12텍셀 (7 보정됨)",
+    "5253": "4텍셀 보정됨",
+    "5052": "5텍셀 보정됨",
+    "1267": "5텍셀 보정됨"
+   }
+  },
+  "C": "C_bangs_residual.json"
+ },
+ "tests": {
+  "npm run check": "통과",
+  "npm run asset-report": "sseopaistos_v2 + 헤어 마스크 1장 (20KB, 1.0MB) 포함, 영상 메모리 합계 6.3MB, 파일 947KB",
+  "gpu_fps": "미측정 (실제 GPU 없음)",
+  "multi_character": "4명 동시(v2·제울스·v1·고양이) 화면 비교만, FPS 미측정"
+ },
+ "changelog": [
+  "v1: 삼각형 단위 마스크 + hairCorrect (팔레트 #B9D5E8/#D6EAF7/#E9F5FF)",
+  "v2: 팔레트 #C9D9E6/#E1EDF7/#E9F5FF, uHairLift(B안 0.03) 추가, 브랜치 기본값 B안, asset-report 에 마스크 집계"
+ ]
+}

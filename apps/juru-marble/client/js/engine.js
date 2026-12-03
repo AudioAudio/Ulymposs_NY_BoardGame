@@ -161,10 +161,11 @@ uniform vec3 uCSun, uCSky, uCGround, uCShadow, uCRim, uCSunDir, uCEnv;
 uniform float uCMix, uCAmbK, uCSunK, uCToon, uCBands, uCTh, uCSoft, uCWrap, uCShadowS, uCRimK, uCRimP, uCRimLit, uCBright, uCSat;
 // 헤어 마스크 보정 (캐릭터 전용, 지금은 써파이스토스 ver.2 만) — 마스크(흑백 PNG, 텍스처 2번)가 흰 곳의 최종 클레이 색을
 // 밝기는 그대로 두고 색조만 헤어 팔레트(그림자→중간→하이라이트)로 바꿈. uHair = 0 이면 기존 식과 완전히 같음.
-uniform float uHair, uHairDbg; uniform sampler2D uHairMask; uniform vec3 uHairS, uHairM, uHairH;
+uniform float uHair, uHairDbg, uHairLift; uniform sampler2D uHairMask; uniform vec3 uHairS, uHairM, uHairH;
 vec3 hairCorrect(vec3 c) {
   const vec3 W = vec3(0.299, 0.587, 0.114);
   float y = clamp(dot(c, W), 0.0, 1.0);
+  y = clamp(y + uHairLift * smoothstep(0.65, 0.92, y), 0.0, 1.0); // 밝은 머리만 살짝 밝힘 (uHairLift 0 = 밝기 그대로)
   vec3 pal = mix(uHairS, uHairM, smoothstep(dot(uHairS, W), dot(uHairM, W), y));
   pal = mix(pal, uHairH, smoothstep(dot(uHairM, W), dot(uHairH, W), y));
   vec3 ch = pal - vec3(dot(pal, W));
@@ -256,7 +257,7 @@ export class Engine {
     for (const n of ['aPos', 'aNor', 'aUV', 'aCol']) this.loc[n] = gl.getAttribLocation(this.prog, n);
     for (const n of ['uVP', 'uM', 'uTime', 'uColor', 'uEmis', 'uAlpha', 'uUseTex', 'uTex', 'uSunDir', 'uSun', 'uSky', 'uGround', 'uFog', 'uFogR', 'uEye', 'uMode', 'uGlow',
       'uCSun', 'uCSky', 'uCGround', 'uCShadow', 'uCRim', 'uCSunDir', 'uCEnv', 'uCMix', 'uCAmbK', 'uCSunK', 'uCToon', 'uCBands', 'uCTh', 'uCSoft', 'uCWrap', 'uCShadowS', 'uCRimK', 'uCRimP', 'uCRimLit', 'uCBright', 'uCSat',
-      'uHair', 'uHairDbg', 'uHairMask', 'uHairS', 'uHairM', 'uHairH']) this.loc[n] = gl.getUniformLocation(this.prog, n);
+      'uHair', 'uHairDbg', 'uHairLift', 'uHairMask', 'uHairS', 'uHairM', 'uHairH']) this.loc[n] = gl.getUniformLocation(this.prog, n);
     this.root = new Node();
     this.cam = { pos: [0, 40, 50], target: [0, 0, 0], fov: 0.75 };
     this.env = { sunDir: [0.4, 0.9, 0.3], sun: hex('#FFF1D6'), sky: hex('#BFE3F5'), ground: hex('#C9B48A'), fog: hex('#CFEAF7'), fogR: [60, 140], glow: 0 };
@@ -406,7 +407,7 @@ export class Engine {
       gl.bindTexture(gl.TEXTURE_2D, hr ? hr.tex : this.white);
       gl.uniform1f(L.uHair, hr && !hr.off ? hr.strength : 0);
       gl.uniform1f(L.uHairDbg, hr && hr.debug ? 1 : 0);
-      if (hr) { gl.uniform3fv(L.uHairS, hr.s); gl.uniform3fv(L.uHairM, hr.m); gl.uniform3fv(L.uHairH, hr.h); }
+      if (hr) { gl.uniform3fv(L.uHairS, hr.s); gl.uniform3fv(L.uHairM, hr.m); gl.uniform3fv(L.uHairH, hr.h); gl.uniform1f(L.uHairLift, hr.lift || 0); }
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, m.tex || this.white);
       gl.uniform1f(L.uUseTex, m.tex ? 1 : 0);
