@@ -32,3 +32,14 @@ export const SOFT_CLAY_V1_SSEOPAISTOS_V2 = {
 
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
 export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2 };
+
+// 헤어 마스크 보정 (캐릭터 전용, 셰이더 프리셋 값과 별개) — 마스크 흰 곳의 최종 클레이 색을 밝기 유지 + 헤어 팔레트 색조로 바꿈.
+//   써파이스토스 ver.2: HairFix v3 JPG 는 그대로 두고 머리카락의 라벤더 얼룩만 지움 (아트 AI HairMask v1, 기획 승인 2026-12-03)
+//   검수: docs/art/characters/sseopaistos/v2/REVIEW_HAIRMASK.md · 끄기: 주소에 ?hairmask=off · 마스크 확인: ?hairmask=debug
+//   마스크를 못 불러오면 보정 없이 기존 v3 출력 그대로. strength 0 = 완전 원복.
+export const CHARACTER_HAIRMASKS = {
+  sseopaistos_v2: {
+    url: 'assets/characters/sseopaistos_v2/sseopaistos_v2_hairmask.png',
+    strength: 1, shadow: '#B9D5E8', mid: '#D6EAF7', hi: '#E9F5FF',
+  },
+};

@@ -2,7 +2,7 @@
 // 외부 모델: shared/defs.js 의 modelUrl (loadExternalModel 참고). 완전히 다른 모델로 교체할 때는 같은 인터페이스를 구현하는 클래스를 만들어 createCharacter 에서 반환하면 됩니다.
 import { Node, Geo, hex } from './engine.js';
 import { CHARACTERS } from '/shared/defs.js';
-import { CHARACTER_SHADERS } from './shaders/soft-clay-v1.js';
+import { CHARACTER_SHADERS, CHARACTER_HAIRMASKS } from './shaders/soft-clay-v1.js';
 
 const SPECIES = {
   cat: { ears: 'cat', fur: '#F7A8C4', inner: '#FFE0EC', muzzle: '#FFF3F7' },
@@ -204,6 +204,15 @@ function fetchModel(E, url) {
   return m.get(url);
 }
 function shaderOff() { try { return new URLSearchParams(location.search).get('shader') === 'flat'; } catch { return false; } }
+function hairMaskParam() { try { return new URLSearchParams(location.search).get('hairmask') || ''; } catch { return ''; } }
+// 헤어 마스크(데이터 텍스처)는 엔진마다 1번만 불러옴. 실패하면 null → 보정 꺼짐(기존 출력)
+const maskCache = new WeakMap();
+function fetchHairMask(E, url) {
+  let m = maskCache.get(E);
+  if (!m) { m = new Map(); maskCache.set(E, m); }
+  if (!m.has(url)) m.set(url, loadImage(url).then((img) => E.texData(img)).catch((e) => { console.warn('[주루마블] 헤어 마스크를 불러오지 못해 보정 없이 그립니다:', url, e.message); return null; }));
+  return m.get(url);
+}
 export function loadExternalModel(url, ch) {
   fetchModel(ch.E, url).then((parts) => {
     const hide = (n) => { if (n.mesh) n.visible = false; n.children.forEach(hide); };
@@ -214,6 +223,14 @@ export function loadExternalModel(url, ch) {
     // 비교·복원용: 주소에 ?shader=flat 을 붙이면 전용 셰이더를 끄고 mode 3 으로 그립니다.
     const clay = shaderOff() ? null : (ch.clayPreset !== undefined ? ch.clayPreset : CHARACTER_SHADERS[ch.charId]) || null;
     const meshes = parts.map(({ gpu, tex }) => ch.E.mesh(gpu, '#ffffff', { tex, mode: ch.flatModel === false ? 0 : clay ? 4 : 3, clay }));
+    // 헤어 마스크 보정: 전용 셰이더(mode 4)일 때만. ?hairmask=off 로 끄고 ?hairmask=debug 로 마스크를 자홍색으로 표시
+    const hm = clay && ch.flatModel !== false ? CHARACTER_HAIRMASKS[ch.charId] : null;
+    const hp = hairMaskParam();
+    if (hm && hp !== 'off') {
+      const hair = { tex: null, strength: hm.strength, s: hex(hm.shadow), m: hex(hm.mid), h: hex(hm.hi), debug: hp === 'debug', off: false };
+      for (const n of meshes) n.mesh.hair = hair;
+      fetchHairMask(ch.E, new URL(hm.url, location.href).href).then((t) => { hair.tex = t; });
+    }
     model.add(...meshes);
     ch.P.body.add(model);
     // 화내기 붉은 빛은 모델 전체에 (update 가 P.headMesh.mesh.emis 를 바꾸면 모든 파트가 같은 값을 쓰도록)

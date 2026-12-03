@@ -159,6 +159,22 @@ uniform vec3 uEye; uniform float uMode; uniform float uTime; uniform float uGlow
 // mode 4 (soft-clay-v1, 캐릭터 전용 머티리얼) — 값은 머티리얼(mesh.clay)에서 옴
 uniform vec3 uCSun, uCSky, uCGround, uCShadow, uCRim, uCSunDir, uCEnv;
 uniform float uCMix, uCAmbK, uCSunK, uCToon, uCBands, uCTh, uCSoft, uCWrap, uCShadowS, uCRimK, uCRimP, uCRimLit, uCBright, uCSat;
+// 헤어 마스크 보정 (캐릭터 전용, 지금은 써파이스토스 ver.2 만) — 마스크(흑백 PNG, 텍스처 2번)가 흰 곳의 최종 클레이 색을
+// 밝기는 그대로 두고 색조만 헤어 팔레트(그림자→중간→하이라이트)로 바꿈. uHair = 0 이면 기존 식과 완전히 같음.
+uniform float uHair, uHairDbg; uniform sampler2D uHairMask; uniform vec3 uHairS, uHairM, uHairH;
+vec3 hairCorrect(vec3 c) {
+  const vec3 W = vec3(0.299, 0.587, 0.114);
+  float y = clamp(dot(c, W), 0.0, 1.0);
+  vec3 pal = mix(uHairS, uHairM, smoothstep(dot(uHairS, W), dot(uHairM, W), y));
+  pal = mix(pal, uHairH, smoothstep(dot(uHairM, W), dot(uHairH, W), y));
+  vec3 ch = pal - vec3(dot(pal, W));
+  float k = 1.0;
+  for (int i = 0; i < 3; i++) {
+    if (ch[i] > 0.0) k = min(k, (1.0 - y) / ch[i]);
+    if (ch[i] < 0.0) k = min(k, y / (-ch[i]));
+  }
+  return vec3(y) + ch * clamp(k, 0.0, 1.0);
+}
 vec3 softClay(vec3 base, vec3 n, vec3 v) { // ToonLab v1 fragment 와 같은 식 (docs/art/shader/soft-clay-v1)
   float lum = dot(base, vec3(0.299,0.587,0.114));
   base = mix(vec3(lum), base, uCSat) * uCBright;
@@ -176,7 +192,9 @@ vec3 softClay(vec3 base, vec3 n, vec3 v) { // ToonLab v1 fragment 와 같은 식
   vec3 envC = (uCSun*0.5 + uCSky*0.5) / 0.9;
   vec3 lt = mix(vec3(dot(envC, vec3(0.299,0.587,0.114))), envC, 0.6);
   vec3 flatC = base * lt * (0.9 + 0.14*(ndl*0.5 + 0.5));
-  return (mix(flatC, base * light, uCMix) + rim*uCRim) * uCEnv; // uCEnv: 낮 = 1, 밤 = 장면 밝기·색 비율
+  vec3 clay = mix(flatC, base * light, uCMix) + rim*uCRim;
+  if (uHair > 0.0) { float m = texture2D(uHairMask, vUV).r; if (m > 0.0) clay = mix(clay, hairCorrect(clay), clamp(m * uHair, 0.0, 1.0)); }
+  return clay * uCEnv; // uCEnv: 낮 = 1, 밤 = 장면 밝기·색 비율
 }
 void main(){
   vec3 n = normalize(vN);
@@ -206,6 +224,7 @@ void main(){
   float dist = length(uEye - vW);
   float f = clamp((dist - uFogR.x)/(uFogR.y - uFogR.x), 0.0, 1.0);
   col = mix(col, uFog, f*f*0.85);
+  if (uHairDbg > 0.5) col = mix(col, vec3(1.0, 0.0, 1.0), 0.65 * texture2D(uHairMask, vUV).r); // ?hairmask=debug: 마스크 흰 곳 = 자홍
   gl_FragColor = vec4(col, a);
 }`;
 
@@ -236,7 +255,8 @@ export class Engine {
     this.loc = {};
     for (const n of ['aPos', 'aNor', 'aUV', 'aCol']) this.loc[n] = gl.getAttribLocation(this.prog, n);
     for (const n of ['uVP', 'uM', 'uTime', 'uColor', 'uEmis', 'uAlpha', 'uUseTex', 'uTex', 'uSunDir', 'uSun', 'uSky', 'uGround', 'uFog', 'uFogR', 'uEye', 'uMode', 'uGlow',
-      'uCSun', 'uCSky', 'uCGround', 'uCShadow', 'uCRim', 'uCSunDir', 'uCEnv', 'uCMix', 'uCAmbK', 'uCSunK', 'uCToon', 'uCBands', 'uCTh', 'uCSoft', 'uCWrap', 'uCShadowS', 'uCRimK', 'uCRimP', 'uCRimLit', 'uCBright', 'uCSat']) this.loc[n] = gl.getUniformLocation(this.prog, n);
+      'uCSun', 'uCSky', 'uCGround', 'uCShadow', 'uCRim', 'uCSunDir', 'uCEnv', 'uCMix', 'uCAmbK', 'uCSunK', 'uCToon', 'uCBands', 'uCTh', 'uCSoft', 'uCWrap', 'uCShadowS', 'uCRimK', 'uCRimP', 'uCRimLit', 'uCBright', 'uCSat',
+      'uHair', 'uHairDbg', 'uHairMask', 'uHairS', 'uHairM', 'uHairH']) this.loc[n] = gl.getUniformLocation(this.prog, n);
     this.root = new Node();
     this.cam = { pos: [0, 40, 50], target: [0, 0, 0], fov: 0.75 };
     this.env = { sunDir: [0.4, 0.9, 0.3], sun: hex('#FFF1D6'), sky: hex('#BFE3F5'), ground: hex('#C9B48A'), fog: hex('#CFEAF7'), fogR: [60, 140], glow: 0 };
@@ -266,6 +286,17 @@ export class Engine {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     return t;
   }
+  // 데이터 텍스처(헤어 마스크 등): 색공간 변환·프리멀티플라이 없음, NEAREST·CLAMP·밉맵 없음 → 텍셀 값을 그대로 읽음
+  texData(img) {
+    const gl = this.gl, t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, img);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.BROWSER_DEFAULT_WEBGL);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return t;
+  }
   // Geo → GPU 버퍼 (vertex colors 기본 흰색)
   upload(geo, colors = null) {
     const gl = this.gl;
@@ -293,7 +324,7 @@ export class Engine {
   }
   mesh(gpu, color = '#ffffff', opts = {}) {
     opts = opts || {};
-    return new Node({ gpu, color: typeof color === 'string' ? hex(color) : color, emis: opts.emis || [0, 0, 0], alpha: opts.alpha ?? 1, tex: opts.tex || null, mode: opts.mode || 0, clay: opts.clay || null });
+    return new Node({ gpu, color: typeof color === 'string' ? hex(color) : color, emis: opts.emis || [0, 0, 0], alpha: opts.alpha ?? 1, tex: opts.tex || null, mode: opts.mode || 0, clay: opts.clay || null, hair: opts.hair || null });
   }
   sphere(r, color, o) { const n = this.mesh(this.shape('sph', () => geoSphere(0.5)), color, o); n.scale = [r * 2, r * 2, r * 2]; return n; }
   box(w, h, d, color, o) { const n = this.mesh(this.shape('box', () => geoBox(1, 1, 1)), color, o); n.scale = [w, h, d]; return n; }
@@ -350,7 +381,7 @@ export class Engine {
     gl.uniform1f(L.uTime, this.time);
     gl.uniform3fv(L.uSunDir, E.sunDir); gl.uniform3fv(L.uSun, E.sun); gl.uniform3fv(L.uSky, E.sky); gl.uniform3fv(L.uGround, E.ground);
     gl.uniform3fv(L.uFog, E.fog); gl.uniform2fv(L.uFogR, E.fogR); gl.uniform3fv(L.uEye, this.cam.pos); gl.uniform1f(L.uGlow, E.glow);
-    gl.uniform1i(L.uTex, 0);
+    gl.uniform1i(L.uTex, 0); gl.uniform1i(L.uHairMask, 1);
     // mode 4: 낮/밤 정책은 그대로 따르도록, 지금 장면 빛을 낮 기준과 비교한 비율을 곱함 (mode 3 과 같은 밝기·색 계산)
     const envLt = (sun, sky) => { const c = [0, 1, 2].map((i) => (sun[i] * 0.5 + sky[i] * 0.5) / 0.9); const l = c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114; return c.map((x) => l + (x - l) * 0.6); };
     const nowLt = envLt(E.sun, E.sky), dayLt = envLt(this.envDay.sun, this.envDay.sky);
@@ -369,6 +400,13 @@ export class Engine {
       gl.uniform1f(L.uAlpha, m.alpha ?? 1);
       gl.uniform1f(L.uMode, m.mode || 0);
       if (m.clay) this.setClay(m.clay, it.world);
+      // 헤어 마스크: 마스크가 준비된 메시만 켬. 그 외에는 매번 끄고 1번 유닛을 흰 1×1 로 되돌려 다른 메시로 새지 않게 함
+      const hr = m.hair && m.hair.tex && m.mode === 4 ? m.hair : null;
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, hr ? hr.tex : this.white);
+      gl.uniform1f(L.uHair, hr && !hr.off ? hr.strength : 0);
+      gl.uniform1f(L.uHairDbg, hr && hr.debug ? 1 : 0);
+      if (hr) { gl.uniform3fv(L.uHairS, hr.s); gl.uniform3fv(L.uHairM, hr.m); gl.uniform3fv(L.uHairH, hr.h); }
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, m.tex || this.white);
       gl.uniform1f(L.uUseTex, m.tex ? 1 : 0);

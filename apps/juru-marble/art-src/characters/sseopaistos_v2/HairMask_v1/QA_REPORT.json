@@ -1,0 +1,1374 @@
+{
+ "revision": "HairMask_v1",
+ "status": "DEV_REVIEWED_AWAITING_ART_APPROVAL",
+ "main_applied": false,
+ "baseline_texture_sha256": "0e0dba5ab53a68620b9363ea241a0bbab83f70b9a993e142f4900d9b734cf69a",
+ "baseline_texture_bytes": 348321,
+ "baseline_texture_modified": false,
+ "mesh_sha256": "770c1e3c416d5fede4b5d3586b8960dd0cb70c231f03110720a2af9de6ba0c5b",
+ "mesh_modified": false,
+ "mask": {
+  "path": "apps/juru-marble/client/assets/characters/sseopaistos_v2/sseopaistos_v2_hairmask.png",
+  "sha256": "7229a7c54b5d7ff8d1fb9cca8efc29d3f7df110e8ee43721a9d7f7030a532c34",
+  "bytes": 20383,
+  "size": [
+   1024,
+   1024
+  ],
+  "encoding": "1-bit PNG (0/255)",
+  "white_pixels": 302333,
+  "gpu_format": "LUMINANCE 8-bit, NEAREST, CLAMP_TO_EDGE, no mipmap, no colorspace conversion",
+  "gpu_memory_bytes": 1048576,
+  "art_candidate_sha256": "0dd9d99bfadbea386d1738d23eea938f3985984b8c6fb661e792f4d10242831b",
+  "art_candidate_white_pixels": 219366
+ },
+ "mask_method": [
+  "아트 후보 마스크로 삼각형(7,983개)을 분류: 후보 텍셀 50% 이상이면 머리. 텍셀이 거의 없는 작은 삼각형은 이웃 삼각형 다수결.",
+  "후보에서 빠진 머리: 머리색·머리 위치·머리와 맞닿은 묶음만 추가(옆머리 가닥, 측면 사각 패치, 안쪽 작은 조각). 망치 패널·망치 구슬·눈·볼은 CPU 투영 렌더로 확인 후 제외.",
+  "앞머리 끝 경계 69개 삼각형은 텍셀 색으로 판단(밝고 채도 낮은 푸른/흰 텍셀만). 눈썹·속눈썹·피부·눈동자 텍셀 제외.",
+  "UV 래스터: 비헤어 삼각형이 닿는 텍셀(1텍셀 팽창)은 항상 0 → NEAREST 샘플에서 비헤어 표면 보정 0 보장. 머리 쪽만 2텍셀 여백 확장."
+ ],
+ "classification": {
+  "hair_triangles": 2589,
+  "partial_triangles": 69,
+  "added_vs_candidate_triangles": 130,
+  "candidate_partial_triangles_before": 1789
+ },
+ "shader": {
+  "files": [
+   "apps/juru-marble/client/js/engine.js (FS hairCorrect, softClay 마지막 uCEnv 곱 직전, draw 에서 TEXTURE1 바인딩/복원, texData)",
+   "apps/juru-marble/client/js/characters.js (loadExternalModel: 마스크 로드·실패 시 끔, ?hairmask=off|debug)",
+   "apps/juru-marble/client/js/shaders/soft-clay-v1.js (CHARACTER_HAIRMASKS.sseopaistos_v2)"
+  ],
+  "values": {
+   "strength": 1,
+   "shadow": "#B9D5E8",
+   "mid": "#D6EAF7",
+   "hi": "#E9F5FF"
+  },
+  "soft_clay_preset_changed": false,
+  "other_characters": "hair 설정 없음 → uHair=0, 기존 식과 동일",
+  "extra_draw_calls": 0,
+  "toggles": [
+   "?hairmask=off",
+   "?hairmask=debug",
+   "?shader=flat (mode 3, 보정 없음)"
+  ]
+ },
+ "screen_qa": {
+  "renderer": "headless Chrome SwiftShader (CPU), 실제 GPU 아님",
+  "method": "같은 프레임에서 OFF/ON/마스크 디버그/아트 보호 마스크 디버그를 연속 렌더해 픽셀 비교",
+  "shots": {
+   "back": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 85097,
+    "changed_px": 85095,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 102684,
+      "overlap_with_hair_mask_px": 500,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 500
+     },
+     "hammer_panel_handle": {
+      "screen_px": 25441,
+      "overlap_with_hair_mask_px": 253,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 253
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 284,
+      "overlap_with_hair_mask_px": 11,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 11
+     },
+     "face": {
+      "screen_px": 598,
+      "overlap_with_hair_mask_px": 11,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 11
+     },
+     "apron": {
+      "screen_px": 5544,
+      "overlap_with_hair_mask_px": 29,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 29
+     },
+     "shoes": {
+      "screen_px": 22348,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "hanbok": {
+      "screen_px": 83442,
+      "overlap_with_hair_mask_px": 160,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 160
+     },
+     "pedestal": {
+      "screen_px": 6706,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 30031,
+      "overlap_with_hair_mask_px": 211,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 211
+     }
+    },
+    "lavender_px_in_hair_off": 76170,
+    "lavender_px_in_hair_on": 72,
+    "lavender_reduction_pct": 99.9
+   },
+   "board_follow": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 3214,
+    "changed_px": 3214,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 4154,
+      "overlap_with_hair_mask_px": 169,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 169
+     },
+     "hammer_panel_handle": {
+      "screen_px": 1140,
+      "overlap_with_hair_mask_px": 32,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 32
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 642,
+      "overlap_with_hair_mask_px": 118,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 118
+     },
+     "face": {
+      "screen_px": 783,
+      "overlap_with_hair_mask_px": 133,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 133
+     },
+     "apron": {
+      "screen_px": 2754,
+      "overlap_with_hair_mask_px": 41,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 41
+     },
+     "shoes": {
+      "screen_px": 687,
+      "overlap_with_hair_mask_px": 4,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 4
+     },
+     "hanbok": {
+      "screen_px": 2948,
+      "overlap_with_hair_mask_px": 61,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 61
+     },
+     "pedestal": {
+      "screen_px": 16,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 1599,
+      "overlap_with_hair_mask_px": 44,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 44
+     }
+    },
+    "lavender_px_in_hair_off": 1767,
+    "lavender_px_in_hair_on": 29,
+    "lavender_reduction_pct": 98.4
+   },
+   "board_overview": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 181,
+    "changed_px": 181,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 143,
+      "overlap_with_hair_mask_px": 37,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 37
+     },
+     "hammer_panel_handle": {
+      "screen_px": 38,
+      "overlap_with_hair_mask_px": 9,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 9
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 16,
+      "overlap_with_hair_mask_px": 8,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 8
+     },
+     "face": {
+      "screen_px": 18,
+      "overlap_with_hair_mask_px": 10,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 10
+     },
+     "apron": {
+      "screen_px": 93,
+      "overlap_with_hair_mask_px": 21,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 21
+     },
+     "shoes": {
+      "screen_px": 37,
+      "overlap_with_hair_mask_px": 6,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 6
+     },
+     "hanbok": {
+      "screen_px": 120,
+      "overlap_with_hair_mask_px": 28,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 28
+     },
+     "pedestal": {
+      "screen_px": 4,
+      "overlap_with_hair_mask_px": 2,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 2
+     },
+     "gold_trim": {
+      "screen_px": 67,
+      "overlap_with_hair_mask_px": 16,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 16
+     }
+    },
+    "lavender_px_in_hair_off": 69,
+    "lavender_px_in_hair_on": 15,
+    "lavender_reduction_pct": 78.3
+   },
+   "close": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 78417,
+    "changed_px": 78386,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 225156,
+      "overlap_with_hair_mask_px": 5768,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5768
+     },
+     "hammer_panel_handle": {
+      "screen_px": 60559,
+      "overlap_with_hair_mask_px": 279,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 279
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 41566,
+      "overlap_with_hair_mask_px": 5444,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5444
+     },
+     "face": {
+      "screen_px": 49036,
+      "overlap_with_hair_mask_px": 5610,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5610
+     },
+     "apron": {
+      "screen_px": 135399,
+      "overlap_with_hair_mask_px": 30,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 30
+     },
+     "shoes": {
+      "screen_px": 42193,
+      "overlap_with_hair_mask_px": 7,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 7
+     },
+     "hanbok": {
+      "screen_px": 150370,
+      "overlap_with_hair_mask_px": 1320,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1320
+     },
+     "pedestal": {
+      "screen_px": 7867,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 80431,
+      "overlap_with_hair_mask_px": 308,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 308
+     }
+    },
+    "lavender_px_in_hair_off": 60784,
+    "lavender_px_in_hair_on": 270,
+    "lavender_reduction_pct": 99.6
+   },
+   "close_back": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 187499,
+    "changed_px": 187498,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 157422,
+      "overlap_with_hair_mask_px": 705,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 705
+     },
+     "hammer_panel_handle": {
+      "screen_px": 17363,
+      "overlap_with_hair_mask_px": 210,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 210
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 8,
+      "overlap_with_hair_mask_px": 6,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 6
+     },
+     "face": {
+      "screen_px": 153,
+      "overlap_with_hair_mask_px": 42,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 42
+     },
+     "apron": {
+      "screen_px": 14569,
+      "overlap_with_hair_mask_px": 95,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 95
+     },
+     "shoes": {
+      "screen_px": 35906,
+      "overlap_with_hair_mask_px": 2,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 2
+     },
+     "hanbok": {
+      "screen_px": 145157,
+      "overlap_with_hair_mask_px": 250,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 250
+     },
+     "pedestal": {
+      "screen_px": 5735,
+      "overlap_with_hair_mask_px": 1,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1
+     },
+     "gold_trim": {
+      "screen_px": 42041,
+      "overlap_with_hair_mask_px": 393,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 393
+     }
+    },
+    "lavender_px_in_hair_off": 167399,
+    "lavender_px_in_hair_on": 97,
+    "lavender_reduction_pct": 99.9
+   },
+   "close_left": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 219271,
+    "changed_px": 219149,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 117408,
+      "overlap_with_hair_mask_px": 1202,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1202
+     },
+     "hammer_panel_handle": {
+      "screen_px": 655,
+      "overlap_with_hair_mask_px": 35,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 35
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 1151,
+      "overlap_with_hair_mask_px": 906,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 906
+     },
+     "face": {
+      "screen_px": 4260,
+      "overlap_with_hair_mask_px": 1002,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1002
+     },
+     "apron": {
+      "screen_px": 59012,
+      "overlap_with_hair_mask_px": 54,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 54
+     },
+     "shoes": {
+      "screen_px": 5854,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "hanbok": {
+      "screen_px": 116505,
+      "overlap_with_hair_mask_px": 612,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 612
+     },
+     "pedestal": {
+      "screen_px": 0,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 14111,
+      "overlap_with_hair_mask_px": 144,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 144
+     }
+    },
+    "lavender_px_in_hair_off": 180726,
+    "lavender_px_in_hair_on": 49,
+    "lavender_reduction_pct": 100.0
+   },
+   "close_night": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 78063,
+    "changed_px": 78004,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 223876,
+      "overlap_with_hair_mask_px": 5692,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5692
+     },
+     "hammer_panel_handle": {
+      "screen_px": 60151,
+      "overlap_with_hair_mask_px": 276,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 276
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 41225,
+      "overlap_with_hair_mask_px": 5381,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5381
+     },
+     "face": {
+      "screen_px": 48676,
+      "overlap_with_hair_mask_px": 5535,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5535
+     },
+     "apron": {
+      "screen_px": 134955,
+      "overlap_with_hair_mask_px": 27,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 27
+     },
+     "shoes": {
+      "screen_px": 41844,
+      "overlap_with_hair_mask_px": 4,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 4
+     },
+     "hanbok": {
+      "screen_px": 149737,
+      "overlap_with_hair_mask_px": 1290,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1290
+     },
+     "pedestal": {
+      "screen_px": 7653,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 79850,
+      "overlap_with_hair_mask_px": 284,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 284
+     }
+    },
+    "lavender_px_in_hair_off": 41980,
+    "lavender_px_in_hair_on": 391,
+    "lavender_reduction_pct": 99.1
+   },
+   "close_right": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 119976,
+    "changed_px": 119954,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 185142,
+      "overlap_with_hair_mask_px": 3616,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 3616
+     },
+     "hammer_panel_handle": {
+      "screen_px": 90914,
+      "overlap_with_hair_mask_px": 3453,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 3453
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 353,
+      "overlap_with_hair_mask_px": 81,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 81
+     },
+     "face": {
+      "screen_px": 1311,
+      "overlap_with_hair_mask_px": 105,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 105
+     },
+     "apron": {
+      "screen_px": 73215,
+      "overlap_with_hair_mask_px": 12,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 12
+     },
+     "shoes": {
+      "screen_px": 25054,
+      "overlap_with_hair_mask_px": 13,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 13
+     },
+     "hanbok": {
+      "screen_px": 140052,
+      "overlap_with_hair_mask_px": 87,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 87
+     },
+     "pedestal": {
+      "screen_px": 3,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 64109,
+      "overlap_with_hair_mask_px": 288,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 288
+     }
+    },
+    "lavender_px_in_hair_off": 101602,
+    "lavender_px_in_hair_on": 29,
+    "lavender_reduction_pct": 100.0
+   },
+   "front": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 75387,
+    "changed_px": 75299,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 174598,
+      "overlap_with_hair_mask_px": 5058,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5058
+     },
+     "hammer_panel_handle": {
+      "screen_px": 40341,
+      "overlap_with_hair_mask_px": 195,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 195
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 34381,
+      "overlap_with_hair_mask_px": 4851,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 4851
+     },
+     "face": {
+      "screen_px": 41245,
+      "overlap_with_hair_mask_px": 4969,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 4969
+     },
+     "apron": {
+      "screen_px": 110960,
+      "overlap_with_hair_mask_px": 23,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 23
+     },
+     "shoes": {
+      "screen_px": 32665,
+      "overlap_with_hair_mask_px": 5,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5
+     },
+     "hanbok": {
+      "screen_px": 119458,
+      "overlap_with_hair_mask_px": 1145,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1145
+     },
+     "pedestal": {
+      "screen_px": 5852,
+      "overlap_with_hair_mask_px": 2,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 2
+     },
+     "gold_trim": {
+      "screen_px": 62415,
+      "overlap_with_hair_mask_px": 201,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 201
+     }
+    },
+    "lavender_px_in_hair_off": 57940,
+    "lavender_px_in_hair_on": 218,
+    "lavender_reduction_pct": 99.6
+   },
+   "left": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 118514,
+    "changed_px": 118449,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 87469,
+      "overlap_with_hair_mask_px": 910,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 910
+     },
+     "hammer_panel_handle": {
+      "screen_px": 532,
+      "overlap_with_hair_mask_px": 29,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 29
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 806,
+      "overlap_with_hair_mask_px": 685,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 685
+     },
+     "face": {
+      "screen_px": 2626,
+      "overlap_with_hair_mask_px": 751,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 751
+     },
+     "apron": {
+      "screen_px": 40395,
+      "overlap_with_hair_mask_px": 41,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 41
+     },
+     "shoes": {
+      "screen_px": 26907,
+      "overlap_with_hair_mask_px": 12,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 12
+     },
+     "hanbok": {
+      "screen_px": 81082,
+      "overlap_with_hair_mask_px": 392,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 392
+     },
+     "pedestal": {
+      "screen_px": 9122,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 23923,
+      "overlap_with_hair_mask_px": 103,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 103
+     }
+    },
+    "lavender_px_in_hair_off": 96120,
+    "lavender_px_in_hair_on": 49,
+    "lavender_reduction_pct": 99.9
+   },
+   "lineup_day": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 31629,
+    "changed_px": 31615,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 66126,
+      "overlap_with_hair_mask_px": 1999,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1998
+     },
+     "hammer_panel_handle": {
+      "screen_px": 15737,
+      "overlap_with_hair_mask_px": 96,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 95
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 13021,
+      "overlap_with_hair_mask_px": 1885,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1885
+     },
+     "face": {
+      "screen_px": 15599,
+      "overlap_with_hair_mask_px": 1942,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1942
+     },
+     "apron": {
+      "screen_px": 40384,
+      "overlap_with_hair_mask_px": 21,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 20
+     },
+     "shoes": {
+      "screen_px": 12840,
+      "overlap_with_hair_mask_px": 4,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 4
+     },
+     "hanbok": {
+      "screen_px": 44269,
+      "overlap_with_hair_mask_px": 480,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 479
+     },
+     "pedestal": {
+      "screen_px": 3333,
+      "overlap_with_hair_mask_px": 1,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1
+     },
+     "gold_trim": {
+      "screen_px": 23557,
+      "overlap_with_hair_mask_px": 135,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 135
+     }
+    },
+    "lavender_px_in_hair_off": 23715,
+    "lavender_px_in_hair_on": 118,
+    "lavender_reduction_pct": 99.5
+   },
+   "lineup_night": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 30847,
+    "changed_px": 30812,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 64480,
+      "overlap_with_hair_mask_px": 1947,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1947
+     },
+     "hammer_panel_handle": {
+      "screen_px": 15354,
+      "overlap_with_hair_mask_px": 97,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 97
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 12666,
+      "overlap_with_hair_mask_px": 1825,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1825
+     },
+     "face": {
+      "screen_px": 15194,
+      "overlap_with_hair_mask_px": 1888,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1888
+     },
+     "apron": {
+      "screen_px": 39473,
+      "overlap_with_hair_mask_px": 23,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 23
+     },
+     "shoes": {
+      "screen_px": 12473,
+      "overlap_with_hair_mask_px": 5,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5
+     },
+     "hanbok": {
+      "screen_px": 43183,
+      "overlap_with_hair_mask_px": 463,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 463
+     },
+     "pedestal": {
+      "screen_px": 3179,
+      "overlap_with_hair_mask_px": 1,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1
+     },
+     "gold_trim": {
+      "screen_px": 22988,
+      "overlap_with_hair_mask_px": 133,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 133
+     }
+    },
+    "lavender_px_in_hair_off": 16642,
+    "lavender_px_in_hair_on": 212,
+    "lavender_reduction_pct": 98.7
+   },
+   "portrait": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 217275,
+    "changed_px": 217194,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 365285,
+      "overlap_with_hair_mask_px": 17568,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 17568
+     },
+     "hammer_panel_handle": {
+      "screen_px": 131690,
+      "overlap_with_hair_mask_px": 452,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 452
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 120206,
+      "overlap_with_hair_mask_px": 17159,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 17159
+     },
+     "face": {
+      "screen_px": 144183,
+      "overlap_with_hair_mask_px": 17439,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 17439
+     },
+     "apron": {
+      "screen_px": 172938,
+      "overlap_with_hair_mask_px": 11,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 11
+     },
+     "shoes": {
+      "screen_px": 1,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "hanbok": {
+      "screen_px": 199233,
+      "overlap_with_hair_mask_px": 3720,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 3720
+     },
+     "pedestal": {
+      "screen_px": 0,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 138848,
+      "overlap_with_hair_mask_px": 339,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 339
+     }
+    },
+    "lavender_px_in_hair_off": 174263,
+    "lavender_px_in_hair_on": 369,
+    "lavender_reduction_pct": 99.8
+   },
+   "q34": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 55320,
+    "changed_px": 55278,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 165207,
+      "overlap_with_hair_mask_px": 3503,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 3503
+     },
+     "hammer_panel_handle": {
+      "screen_px": 51504,
+      "overlap_with_hair_mask_px": 341,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 341
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 24853,
+      "overlap_with_hair_mask_px": 3109,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 3109
+     },
+     "face": {
+      "screen_px": 29571,
+      "overlap_with_hair_mask_px": 3225,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 3225
+     },
+     "apron": {
+      "screen_px": 92641,
+      "overlap_with_hair_mask_px": 29,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 29
+     },
+     "shoes": {
+      "screen_px": 31537,
+      "overlap_with_hair_mask_px": 11,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 11
+     },
+     "hanbok": {
+      "screen_px": 109814,
+      "overlap_with_hair_mask_px": 798,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 798
+     },
+     "pedestal": {
+      "screen_px": 6768,
+      "overlap_with_hair_mask_px": 4,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 4
+     },
+     "gold_trim": {
+      "screen_px": 59322,
+      "overlap_with_hair_mask_px": 345,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 345
+     }
+    },
+    "lavender_px_in_hair_off": 41368,
+    "lavender_px_in_hair_on": 146,
+    "lavender_reduction_pct": 99.6
+   },
+   "q34b": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 97028,
+    "changed_px": 97028,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 120498,
+      "overlap_with_hair_mask_px": 1273,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1273
+     },
+     "hammer_panel_handle": {
+      "screen_px": 43457,
+      "overlap_with_hair_mask_px": 1172,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1172
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 206,
+      "overlap_with_hair_mask_px": 2,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 2
+     },
+     "face": {
+      "screen_px": 503,
+      "overlap_with_hair_mask_px": 4,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 4
+     },
+     "apron": {
+      "screen_px": 14508,
+      "overlap_with_hair_mask_px": 8,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 8
+     },
+     "shoes": {
+      "screen_px": 25540,
+      "overlap_with_hair_mask_px": 5,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 5
+     },
+     "hanbok": {
+      "screen_px": 91120,
+      "overlap_with_hair_mask_px": 86,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 86
+     },
+     "pedestal": {
+      "screen_px": 8029,
+      "overlap_with_hair_mask_px": 2,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 2
+     },
+     "gold_trim": {
+      "screen_px": 40508,
+      "overlap_with_hair_mask_px": 65,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 65
+     }
+    },
+    "lavender_px_in_hair_off": 86815,
+    "lavender_px_in_hair_on": 82,
+    "lavender_reduction_pct": 99.9
+   },
+   "right": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 72509,
+    "changed_px": 72495,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 112950,
+      "overlap_with_hair_mask_px": 2030,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 2030
+     },
+     "hammer_panel_handle": {
+      "screen_px": 48902,
+      "overlap_with_hair_mask_px": 1905,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1905
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 366,
+      "overlap_with_hair_mask_px": 76,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 76
+     },
+     "face": {
+      "screen_px": 885,
+      "overlap_with_hair_mask_px": 96,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 96
+     },
+     "apron": {
+      "screen_px": 43009,
+      "overlap_with_hair_mask_px": 4,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 4
+     },
+     "shoes": {
+      "screen_px": 26148,
+      "overlap_with_hair_mask_px": 3,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 3
+     },
+     "hanbok": {
+      "screen_px": 83832,
+      "overlap_with_hair_mask_px": 55,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 55
+     },
+     "pedestal": {
+      "screen_px": 8343,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 41112,
+      "overlap_with_hair_mask_px": 191,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 191
+     }
+    },
+    "lavender_px_in_hair_off": 60455,
+    "lavender_px_in_hair_on": 24,
+    "lavender_reduction_pct": 100.0
+   },
+   "top": {
+    "pixels": 1440000,
+    "hair_mask_screen_px": 227465,
+    "changed_px": 227462,
+    "changed_outside_hair_mask_px": 0,
+    "max_diff_outside_hair_mask": 0,
+    "on_repeat_identical": true,
+    "art_regions": {
+     "Protected_Surface": {
+      "screen_px": 244394,
+      "overlap_with_hair_mask_px": 6769,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 6769
+     },
+     "hammer_panel_handle": {
+      "screen_px": 97234,
+      "overlap_with_hair_mask_px": 350,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 350
+     },
+     "eyes_eyebrows_eyelashes": {
+      "screen_px": 55478,
+      "overlap_with_hair_mask_px": 6322,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 6322
+     },
+     "face": {
+      "screen_px": 65182,
+      "overlap_with_hair_mask_px": 6629,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 6629
+     },
+     "apron": {
+      "screen_px": 125250,
+      "overlap_with_hair_mask_px": 138,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 138
+     },
+     "shoes": {
+      "screen_px": 8306,
+      "overlap_with_hair_mask_px": 8,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 8
+     },
+     "hanbok": {
+      "screen_px": 135831,
+      "overlap_with_hair_mask_px": 1576,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 1576
+     },
+     "pedestal": {
+      "screen_px": 0,
+      "overlap_with_hair_mask_px": 0,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 0
+     },
+     "gold_trim": {
+      "screen_px": 93950,
+      "overlap_with_hair_mask_px": 332,
+      "changed_px_excl_hair_overlap": 0,
+      "max_diff_excl_hair_overlap": 0,
+      "changed_px_in_overlap": 332
+     }
+    },
+    "lavender_px_in_hair_off": 132588,
+    "lavender_px_in_hair_on": 275,
+    "lavender_reduction_pct": 99.8
+   }
+  }
+ },
+ "texture_budget": {
+  "jpg_bytes": 348321,
+  "jpg_budget": 350000,
+  "jpg_plus_mask_bytes": 368704,
+  "note": "350KB 를 텍스처 합계에 적용하는지 기획 확인 필요"
+ },
+ "tests": {
+  "npm run check": "통과 (오프라인 파일 검사 28/28 — 마스크는 셰이더 설정에서 불러와 목록 밖)",
+  "npm run asset-report": "sseopaistos_v2 삼각형 7,983, 드로우콜 1 (마스크 텍스처는 보고서 집계 밖)",
+  "fps_gpu": "미측정 (실제 GPU 없음)"
+ },
+ "remaining": [
+  "명도 차이를 동반한 얼룩(회청색 조각)은 색조만 바뀌어 모양이 남음 — 텍스처 명암 수정 필요 여부 아트 판단",
+  "머리 위 작은 주황 점(원본 텍스처 점)은 비머리색이라 마스크 제외, 그대로 남음",
+  "앞머리 끝 경계의 섞인 색 텍셀 일부는 제외되어 미세한 회백 픽셀 남음",
+  "보정 후 머리가 v3 보다 하늘색 쪽(평균 채도 0.08→0.18, 색상각 230°→204°)",
+  "아트 보호 마스크(추정)와 겹친 화면 픽셀은 모두 실제 머리(옆머리 가닥·측면 패치·앞머리)로 확인"
+ ]
+}

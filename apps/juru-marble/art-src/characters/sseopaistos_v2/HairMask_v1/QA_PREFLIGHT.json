@@ -1,0 +1,40 @@
+{
+  "status": "CANDIDATE_ONLY_NOT_APPROVED",
+  "baseline_texture_sha256": "0e0dba5ab53a68620b9363ea241a0bbab83f70b9a993e142f4900d9b734cf69a",
+  "baseline_texture_bytes": 348321,
+  "mesh_sha256": "770c1e3c416d5fede4b5d3586b8960dd0cb70c231f03110720a2af9de6ba0c5b",
+  "mesh_bytes": 600547,
+  "mask_sha256": "0dd9d99bfadbea386d1738d23eea938f3985984b8c6fb661e792f4d10242831b",
+  "mask_bytes": 18558,
+  "mask_dimensions": [
+    1024,
+    1024
+  ],
+  "mask_encoding": "1-bit grayscale PNG; decoded values 0 or 255",
+  "white_pixels": 219366,
+  "black_pixels": 829210,
+  "overlap_with_estimated_protected_surface_pixels": 0,
+  "overlap_with_estimated_regional_masks_pixels": {
+    "hammer_panel_handle": 0,
+    "eyes_eyebrows_eyelashes": 0,
+    "face": 0,
+    "apron": 0,
+    "shoes": 0,
+    "hanbok": 0,
+    "pedestal": 0,
+    "gold_trim": 0
+  },
+  "combined_mesh_jpg_mask_bytes": 967426,
+  "texture_plus_mask_bytes": 366879,
+  "source": "v5kit/Hair_Surface.png (approximate 3D-position and original-palette UV classification)",
+  "baseline_jpg_modified": false,
+  "mesh_modified": false,
+  "shader_implemented": false,
+  "gpu_validated": false,
+  "limitations": [
+    "Mask is an approximate initial candidate, not a manually verified semantic segmentation.",
+    "The protection masks derive from the same classification, so zero overlap is not independent proof of semantic protection.",
+    "UV edge gaps and texture filtering may leave speckles; verify and refine at actual model surface.",
+    "No game runtime files were changed."
+  ]
+}
