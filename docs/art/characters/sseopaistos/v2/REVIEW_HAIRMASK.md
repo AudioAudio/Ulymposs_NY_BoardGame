@@ -95,3 +95,9 @@
   - `08`~`10` 텍스처 직교 렌더(정확 비교): 9개 시점 모두 **바뀐 픽셀 = 삼각형 2638 위뿐, 밖 0px**. 망치 장식 6153·6154 변화 0.
 - `npm run check` 통과. QA: `art-src/characters/sseopaistos_v2/UVFix_B_v1/QA_REPORT.json`, 스크립트 `uvfix.py`.
 - 미실행: 실제 GPU·FPS.
+
+# 결정: B안 (2026-12-03)
+
+- 기획 결정(오디오): "B안으로 결정하고 진행하자". A/B 같은 프레임 비교 15장을 보고 결정함 (`/mnt/project-files/characters/sseopaistos-v2/hairmask-ab-compare/`).
+- 설정: 팔레트 `#C9D9E6` / `#E1EDF7` / `#E9F5FF`, strength 1, lift 0.03. 코드 기본값이 이미 B안이라 동작 변화 없음 (주석만 확정으로 수정).
+- 남은 것: 문제 A(뒷머리 회청색 조각)는 아트 판단 대기. main 반영은 오디오 확인 후.

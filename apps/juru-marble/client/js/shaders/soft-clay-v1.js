@@ -42,6 +42,6 @@ export const CHARACTER_HAIRMASKS = {
     url: 'assets/characters/sseopaistos_v2/sseopaistos_v2_hairmask.png',
     // HairMask v2 (아트 2026-12-03): 흰색에 가까운 아주 연한 은청색. v1 값 = shadow #B9D5E8, mid #D6EAF7
     // lift: 밝은 머리(명도 0.65~0.92)만 최대 +lift 밝힘 (B안 0.03, A안 0)
-    strength: 1, shadow: '#C9D9E6', mid: '#E1EDF7', hi: '#E9F5FF', lift: 0.03, // 지금 기본 = B안 (아트 선택 대기)
+    strength: 1, shadow: '#C9D9E6', mid: '#E1EDF7', hi: '#E9F5FF', lift: 0.03, // B안 확정 (기획 결정 2026-12-03)
   },
 };
