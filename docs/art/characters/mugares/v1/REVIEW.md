@@ -76,3 +76,15 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FFF5F3', ground: '#F3DAD0'
 - 아트: Shader_Preview (전용값 대조용) — 필요하면 전달
 - 아트: 떠 있는 17 삼각형 조각 정리한 GLB
 - 미실행: 실제 GPU FPS 측정
+
+---
+
+## 6. 떠 있는 조각 수정본 (FragmentFix, 2026-12-03)
+
+- 대상: 아트 AI 커밋 `c9ff229` 의 `art-src/characters/mugares/FragmentFix/JuruMarble_Mugares_v1_FragmentFix_Handoff.zip`
+- 적용: `art-src/characters/mugares/Models/Mugares.glb`·`Mugares.fbx` 를 수정본으로 교체 (GLB sha256 `6c8a1017…`, FBX `e58a3872…`), 수정 GLB 에서 `mugares.json` 만 다시 변환 (`--keep-origin`, 높이 1.9). Base Color JPG·초상화·셰이더(`SOFT_CLAY_V1_MUGARES`, 납품 프리셋과 값 동일)·다른 캐릭터 리소스는 그대로
+- 결과: 삼각형 **7,942** (−17), 메시 덩어리 1개 (떠 있는 조각 0개), 드로우콜 1, 범위·피벗 이전과 같음 (x −0.626~0.513 · y 0~1.900 · z −0.534~0.488)
+- 참고: 수정 GLB 에는 지운 조각이 쓰던 정점 27개가 인덱스 없이 남아 있어 변환본 정점 수는 5,791 그대로 (아트 QA 의 사용 정점 5,764). 화면·드로우콜 영향 없음
+- 캡처: `11_fragmentfix_before_after.jpg` (왼쪽 수정 전 / 오른쪽 수정 후 — 사선 근접 낮·밤, 낮은 카메라), `12_fragmentfix_diag_low.jpg` (수정 후 사선 좌·우 낮·밤, 낮은 카메라). 사선·낮은 카메라 모두 밝은 조각 사라짐
+- `npm run asset-report`: `mugares 묵아레스: 외부 모델 (파트 1), 삼각형 7,942, 드로우콜 1, 텍스처 1장 (1024px), 영상 메모리 5.3MB, 파일 740KB`
+- `npm run check`: 풀게임 시뮬레이션(Node)·재접속·오프라인 파일 검사·Cloudflare 테스트 모두 통과
