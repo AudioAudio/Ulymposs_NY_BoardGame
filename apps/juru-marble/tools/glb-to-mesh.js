@@ -1,5 +1,7 @@
 // GLB(glTF 2.0 바이너리) → 주루마블 경량 메시(JSON, juru-mesh-2) 변환기 (개발 도구, 외부 패키지 없음)
-// 사용: node tools/glb-to-mesh.js <입력.glb> <출력.json> [--height 1.9] [--yaw 0] [--texture 파일명.jpg]
+// 사용: node tools/glb-to-mesh.js <입력.glb> <출력.json> [--height 1.9] [--yaw 0] [--texture 파일명.jpg] [--keep-origin]
+//   --keep-origin: 원본 피벗(발판 하단 중앙)을 그대로 씀. x·z 를 전체 메시 범위로 다시 가운데 맞추지 않음
+//                  (방패·무기처럼 한쪽으로 치우친 장식이 있는 모델용). 크기 조정은 원점 기준
 //   --height: 전체 높이(받침대 포함). 기본 1.9 = 기존 도형 캐릭터와 비슷한 키
 //   --yaw: 모델이 정면(+Z)을 보지 않으면 Y축으로 돌릴 각도(도)
 //   --texture: 모든 파트에 쓸 텍스처(출력 json 기준 상대 경로). 생략하면 재질의 baseColorTexture 를
@@ -16,6 +18,7 @@ const opt = (name) => { const k = rest.indexOf(name); return k >= 0 ? rest[k + 1
 const targetH = Number(opt('--height') || 1.9);
 const yaw = Number(opt('--yaw') || 0) * Math.PI / 180;
 const texOverride = opt('--texture') || null;
+const keepOrigin = rest.includes('--keep-origin');
 const outDir = path.dirname(outPath);
 
 const buf = fs.readFileSync(inPath);
@@ -124,15 +127,15 @@ if (yaw) {
   const c = Math.cos(yaw), s = Math.sin(yaw);
   all(({ pos, nor }) => { for (const a of [pos, nor]) for (let i = 0; i < a.length; i += 3) { const x = a[i], z = a[i + 2]; a[i] = x * c + z * s; a[i + 2] = -x * s + z * c; } });
 }
-// 정규화: 바닥 y=0, 가운데 정렬(x·z), 목표 높이
+// 정규화: 바닥 y=0, 가운데 정렬(x·z), 목표 높이 (--keep-origin 이면 원본 원점 유지, 크기만 맞춤)
 const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
 all(({ pos }) => { for (let i = 0; i < pos.length; i += 3) for (let a = 0; a < 3; a++) { mn[a] = Math.min(mn[a], pos[i + a]); mx[a] = Math.max(mx[a], pos[i + a]); } });
 const s = targetH / (mx[1] - mn[1]);
-const cx = (mn[0] + mx[0]) / 2, cz = (mn[2] + mx[2]) / 2;
+const cx = keepOrigin ? 0 : (mn[0] + mx[0]) / 2, cz = keepOrigin ? 0 : (mn[2] + mx[2]) / 2;
 const r = (v, d) => Math.round(v * d) / d;
 all((p) => {
   const { pos, nor } = p;
-  for (let i = 0; i < pos.length; i += 3) { pos[i] = (pos[i] - cx) * s; pos[i + 1] = (pos[i + 1] - mn[1]) * s; pos[i + 2] = (pos[i + 2] - cz) * s; }
+  for (let i = 0; i < pos.length; i += 3) { pos[i] = (pos[i] - cx) * s; pos[i + 1] = (pos[i + 1] - (keepOrigin ? 0 : mn[1])) * s; pos[i + 2] = (pos[i + 2] - cz) * s; }
   for (let i = 0; i < nor.length; i += 3) { const l = Math.hypot(nor[i], nor[i + 1], nor[i + 2]) || 1; nor[i] /= l; nor[i + 1] /= l; nor[i + 2] /= l; }
   p.pos = pos.map((v) => r(v, 1e4)); p.nor = nor.map((v) => r(v, 1e3)); p.uv = p.uv.map((v) => r(v, 1e4));
 });
