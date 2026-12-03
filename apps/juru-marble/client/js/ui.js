@@ -38,6 +38,7 @@ export class UI {
   constructor(app) {
     this.app = app;
     this.prefs = Object.assign({ nick: '', char: 'cat', bgm: 0.5, sfx: 0.7, ui: 1, big: false, hideCode: false }, (() => { try { return JSON.parse(localStorage.getItem('juru.prefs') || '{}'); } catch { return {}; } })());
+    if (!CHARACTER_IDS.includes(this.prefs.char)) this.prefs.char = 'cat'; // 숨긴 캐릭터를 저장해 둔 경우
     this.screen = null;
     this.sel = { slot: null, target: null, number: null, cart: [] };
     this.lastPromptKey = '';
