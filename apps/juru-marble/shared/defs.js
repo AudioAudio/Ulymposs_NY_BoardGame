@@ -44,6 +44,7 @@ export const CHARACTERS = {
   sseopaistos: { name: '써파이스토스', color: '#DCE3F5', accent: '#4F78D0', hanbok: '#F6EEDC', skirt: '#5B86D6', modelUrl: 'assets/characters/sseopaistos/sseopaistos.json', portraitUrl: 'assets/characters/sseopaistos/sseopaistos_portrait.jpg', hidden: true }, // 숨김(기획 결정 2026-12-03): 파일은 남기고 게임 선택지에서만 뺌
   sseopaistos_v2: { name: '써파이스토스', color: '#DCE3F5', accent: '#3E63B8', hanbok: '#F6EEDC', skirt: '#4A74C8', modelUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2.json', portraitUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2_portrait.jpg' },
   mugares: { name: '묵아레스', color: '#E9A86A', accent: '#D8A93A', hanbok: '#F6E7D0', skirt: '#9E1F2C', modelUrl: 'assets/characters/mugares/mugares.json', portraitUrl: 'assets/characters/mugares/mugares_portrait.jpg' },
+  artemisjeong: { name: '아르테미스정', color: '#F2E6CF', accent: '#C0392B', hanbok: '#F6EEDC', skirt: '#6B3A24', modelUrl: 'assets/characters/artemisjeong/artemisjeong.json', portraitUrl: 'assets/characters/artemisjeong/artemisjeong_portrait.jpg' },
 };
 // 게임에서 고를 수 있는 캐릭터 (hidden: true 는 저장소에만 남기고 선택·배정에서 제외)
 export const CHARACTER_IDS = Object.keys(CHARACTERS).filter((id) => !CHARACTERS[id].hidden);
