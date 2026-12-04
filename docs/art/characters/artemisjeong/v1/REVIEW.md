@@ -15,8 +15,8 @@
 | 무결성 | 두 파일 SHA-256 이 `QA_ARTTUNE.json` 의 `runtime_sha256` 과 일치 (`b1e940be…` / `0f7b3fe9…`) |
 | 피벗·방향 | 범위 x −0.546~0.590 · y 0.000~1.900 · z −0.457~0.453. 발판 하단 중앙 원점, +Y 위, +Z 정면, 발판 포함 높이 1.9 유지 |
 | 셰이더 | `Shader/ArtemisJeong_Preset.js` 의 `SOFT_CLAY_V1_ARTEMISJEONG` 을 **납품값 그대로** `client/js/shaders/soft-clay-v1.js` 에 추가, `CHARACTER_SHADERS.artemisjeong` 연결. 다른 프리셋·공통 GLSL·낮밤 보정 변경 없음 |
-| 초상화 | 납품에 일러스트가 없어 **게임 안 모델(전용 셰이더, 낮) 얼굴을 렌더해 잘라** `artemisjeong_portrait.jpg` (256², 17KB). 공식 일러스트가 오면 이 파일만 교체 |
-| 원본 | ZIP 은 전달 커밋 그대로 `art-src/characters/artemisjeong/ArtTune_v1/` 에 보존 (게임은 읽지 않음) |
+| 초상화 | 오디오가 준 일러스트(1122×1402)에서 얼굴을 잘라 `artemisjeong_portrait.jpg` (256², 23KB, 기획 요청 2026-12-04). 원본은 `art-src/characters/artemisjeong/ArtemisJeong_portrait_illustration.png` |
+| 원본 | 일러스트는 위 경로, ZIP 은 전달 커밋 그대로 `art-src/characters/artemisjeong/ArtTune_v1/` 에 보존 (게임은 읽지 않음) |
 
 선택 가능한 캐릭터: 고양이 · 강아지 · 토끼 · 곰 · 제울스 · 써파이스토스 · 묵아레스 · 아르테미스정 (8종)
 
@@ -79,5 +79,4 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FFF7F4', ground: '#EEDCD9'
 ## 5. 남은 일
 
 - 아트(선택): 머리 본체 크기를 제울스 쪽에 맞출지, 저고리를 더 아이보리로 할지 — 아트 디렉터 판단
-- 공식 일러스트 초상화 (오면 `artemisjeong_portrait.jpg` 교체)
 - 미실행: 실제 GPU FPS 측정
