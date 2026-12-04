@@ -103,3 +103,22 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#F3F6FF', ground: '#EFE1E5'
 2. 발판 윗단에 **옅은 사각 경계선**, 금색 꼬리 장식 둘레에 **회청색 얼룩** — 근접·뒤에서 보임.
 
 판단: 전체 인상은 원화에 크게 가까워져 **적용 권장**. 위 2건은 결과 화면·근접 연출에서 눈에 띌 수 있어 ColorFix v2 요청. 기획 결정(2026-12-04 06:40): 발판은 ArtTune v1 으로 원복 + 머리 경계 정리 (프롬프트: `/mnt/project-files/characters/poserkidon-v1/colorfix-v1/ART_AI_PROMPT_POSERKIDON_COLORFIX_v2.md`).
+
+---
+
+## 7. ColorFix v2 (2026-12-04) — 발판 원복 + 머리 경계 정리 검수
+
+- 대상: `JuruMarble_Poserkidon_ColorFix_v2.zip` (전달 브랜치 `art/poserkidon-v1-colorfix-v2-handoff`, 커밋 `467783a`)
+- 적용: `Runtime/poserkidon_basecolor.jpg` 만 교체. 메시·UV·`SOFT_CLAY_V1_POSERKIDON` 그대로
+- 확인: 1024×1024, **295,797 B**, SHA-256 `b722988f…` = `QA_COLORFIX_v2.json` 일치
+- 캡처: [`colorfix-v2/`](colorfix-v2/) — 같은 카메라로 원화 · ArtTune v1 · ColorFix v1 · ColorFix v2 (낮/밤 × 정면/사선/뒤), 근접 확대, 보드 추적
+
+| 확인 항목 | 결과 |
+|---|---|
+| 발판 윗단·금장식 둘레 | 텍스처에서 ColorFix v1 발판 마스크 영역이 ArtTune v1 과 **최대 1/255 차이** (사실상 동일). 근접 캡처에서도 ArtTune v1 과 같은 세이지 발판, 사각 경계선·회청색 얼룩 없어짐 |
+| 앞머리 분홍 경계 | 근접에서 거의 안 보임 (v1 의 가는 분홍 선 사라짐) |
+| 뒷머리 분홍 경계 | 근접에서 아주 옅은 흔적이 몇 군데 남음 (아트 AI QA 메모와 같음). 일반 보드 거리·2배 확대에서는 안 보임 |
+| 머리·치마·고름·저고리 색 | ColorFix v1 과 같음 (머리 영역 평균 차이 1/255, 치마·저고리 0) |
+| 그 밖의 변화 | 발판·머리 외 변경 픽셀은 모두 머리 UV 섬에서 24px 안쪽 (경계 패딩). 삼지창·물구슬·왕관·비늘·얼굴·눈·발판 아래 띠 그대로 |
+
+판단: **적용 권장.** 뒷머리 옅은 흔적은 결과 화면 근접에서도 눈에 띄지 않는 수준이라 추가 요청은 필요 없다고 봄.
