@@ -102,4 +102,4 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#F3F6FF', ground: '#EFE1E5'
 1. 머리카락 UV 경계를 따라 **가는 분홍 선** — 앞머리·뒷머리 근접에서 보임. 보정 마스크가 UV 섬 가장자리 몇 픽셀을 덜 덮은 것으로 보임 (`19_colorfix_seams_zoom.jpg`).
 2. 발판 윗단에 **옅은 사각 경계선**, 금색 꼬리 장식 둘레에 **회청색 얼룩** — 근접·뒤에서 보임.
 
-판단: 전체 인상은 원화에 크게 가까워져 **적용 권장**. 위 2건은 결과 화면·근접 연출에서 눈에 띌 수 있어 ColorFix v2 로 가장자리만 정리 요청 가능 (프롬프트: `/mnt/project-files/characters/poserkidon-v1/colorfix-v1/ART_AI_PROMPT_POSERKIDON_COLORFIX_v2.md`).
+판단: 전체 인상은 원화에 크게 가까워져 **적용 권장**. 위 2건은 결과 화면·근접 연출에서 눈에 띌 수 있어 ColorFix v2 요청. 기획 결정(2026-12-04 06:40): 발판은 ArtTune v1 으로 원복 + 머리 경계 정리 (프롬프트: `/mnt/project-files/characters/poserkidon-v1/colorfix-v1/ART_AI_PROMPT_POSERKIDON_COLORFIX_v2.md`).
