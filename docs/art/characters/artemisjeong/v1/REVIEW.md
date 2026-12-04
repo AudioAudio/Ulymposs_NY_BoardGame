@@ -97,3 +97,12 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FFF7F4', ground: '#EEDCD9'
 | 치마 문양·눈·안경테 | — | 변화 없음 | — | ✅ |
 
 - 캡처: `13_colorfix_day_illust_before_after.jpg`, `13_colorfix_night_illust_before_after.jpg` (일러스트·보정 전·후 정면·사선), `14_colorfix_face_eyes_glasses.jpg`
+
+## 7. SkinTone Candidate02 교체 (2026-12-04)
+
+- 기존 텍스처를 고치면 얼굴 갈라짐 등이 생겨, 기획 결정으로 새 모델(새 UV + 새 텍스처)을 다시 만드는 방식을 채택. Candidate01(피부 개선, 색 보정 빠짐) → Candidate02(Candidate01 + ColorFix v1 색 재적용).
+- 원본: 브랜치 `art/artemisjeong-skintone-candidate02` 커밋 `20781e5` (`art-src/characters/artemisjeong/SkinTone_Candidate02/`).
+- 런타임: `artemisjeong.json` = GLB를 `tools/glb-to-mesh.js --height 1.9 --keep-origin --texture artemisjeong_basecolor.jpg` 로 변환 (7,900 tris, 441,747 B, SHA-256 `7328be40…`). `artemisjeong_basecolor.jpg` = `Runtime/` 그대로 (1024², 347,180 B, SHA-256 `651d3813…` = QA_REPORT). 초상화·셰이더 프리셋은 그대로.
+- 런타임 합계 788,927 B (이전 792,735 B).
+- 게임 내 검수(노드 7 보드 카메라, Soft Clay 낮·밤): 얼굴 경계선 없음, 손·턱 밝아짐, 머리·발판 주황과 머리끈 하이라이트는 ColorFix v1 수준 근처로 복귀. 낮 볼 V0.89(목표 0.93 미달), 저고리·발판은 ColorFix v1보다 약간 밝음. 결과: `/mnt/project-files/characters/artemisjeong-v1/skintone-candidate02/`.
+- 기획 승인 2026-12-04 12:26 UTC.
