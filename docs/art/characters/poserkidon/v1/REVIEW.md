@@ -122,3 +122,10 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#F3F6FF', ground: '#EFE1E5'
 | 그 밖의 변화 | 발판·머리 외 변경 픽셀은 모두 머리 UV 섬에서 24px 안쪽 (경계 패딩). 삼지창·물구슬·왕관·비늘·얼굴·눈·발판 아래 띠 그대로 |
 
 판단: **적용 권장.** 뒷머리 옅은 흔적은 결과 화면 근접에서도 눈에 띄지 않는 수준이라 추가 요청은 필요 없다고 봄.
+
+## SkinTone Candidate01 교체 (2026-12-04)
+
+- 새로 생성한 모델(새 메시·UV + 새 텍스처). 원본: `art-src/characters/poserkidon/SkinTone_Candidate01/` (README 참고).
+- 런타임: `poserkidon.json` 471,050 B (7,900 tris, SHA-256 `926db78c…`), `poserkidon_basecolor.jpg` 284,752 B (`624e0b75…` = QA_REPORT). 런타임 합계 883,970 → 755,802 B. 초상화·셰이더 프리셋 그대로.
+- 게임 내 A/B (노드 7 보드 카메라, Soft Clay 낮·밤): 볼 S0.36→0.23 V≈0.91, 밤 V0.45(묵아레스 0.44). 머리 청회색 → 핑크라벤더, 왕관 금 주황 → 연노랑, 저고리·치마 원화 쪽. 발판 세이지 → 연민트(ColorFix v2 의 발판 원복 결정과 다르지만 기획 승인). 치마 앞 작은 베이지 얼룩은 보드 거리에서 거의 안 보임. 결과: `/mnt/project-files/characters/poserkidon-v1/skintone-candidate01/`.
+- 기획 승인 2026-12-04 13:05 UTC.
