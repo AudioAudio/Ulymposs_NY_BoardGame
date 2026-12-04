@@ -15,6 +15,7 @@ const SPECIES = {
   sseopaistos_v2: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
   mugares: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
   artemisjeong: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
+  poserkidon: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
 };
 
 export const NPCS = {

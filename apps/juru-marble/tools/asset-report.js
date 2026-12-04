@@ -157,7 +157,7 @@ const maxPlayers = 6;
 const npcTris = npcRows.reduce((a, r) => a + r.tris, 0);
 const scene = {
   world: worldTris, npc: npcTris, dynamic: dyn.boat.tris + dyn.fish + dyn.fireflies,
-  charsNow: charRows.reduce((a, r) => Math.max(a, r.tris), 0) * maxPlayers,
+  charsNow: charRows.filter((r) => !CHARACTERS[r.id].hidden).reduce((a, r) => Math.max(a, r.tris), 0) * maxPlayers, // 숨긴 캐릭터는 게임에 안 나오므로 제외
   charsBudget: BUDGET.character.tris * maxPlayers,
 };
 
@@ -183,7 +183,7 @@ for (const r of charRows) {
   if (ext && r.draws > BUDGET.character.partsMax) w.push(`파트(머티리얼) ${r.draws}개 — 권장 ${BUDGET.character.parts}, 상한 ${BUDGET.character.partsMax}`);
   if (ext && r.texPx > BUDGET.character.texPx) w.push(`텍스처 합계 ${(r.texPx / 1048576).toFixed(1)}×(1024²) — 상한 1장 분량`);
   if (ext && r.fileKB > BUDGET.character.fileKB) w.push('파일 1MB 초과');
-  console.log(`- ${r.id} ${r.name}: ${r.kind}, 삼각형 ${f(r.tris)}, 드로우콜 ${r.draws}`
+  console.log(`- ${r.id} ${r.name}${CHARACTERS[r.id].hidden ? " (숨김)" : ""}: ${r.kind}, 삼각형 ${f(r.tris)}, 드로우콜 ${r.draws}`
     + (ext ? `, 텍스처 ${r.texCount}장 (${r.texSizes.join('·')}px)` + (r.mask ? ` + 헤어 마스크 1장 (${r.mask.px}px, ${r.mask.KB}KB, 영상 메모리 ${r.mask.vramMB.toFixed(1)}MB)` : '') + `, 영상 메모리 합계 ${r.vramMB.toFixed(1)}MB, 파일 ${r.fileKB}KB` : ' (교체 예정)')
     + (w.length ? `  ⚠️ ${w.join(' / ')}` : ''));
 }

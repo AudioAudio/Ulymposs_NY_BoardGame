@@ -35,16 +35,17 @@ export const ZONES = {
 //   FBX → JSON 변환: node tools/fbx-to-mesh.js (로더: client/js/characters.js loadExternalModel)
 //   portraitUrl 에 일러스트 얼굴 이미지를 지정하면 초상화(대기실·HUD·미니게임·결과)를 SVG 대신 그 이미지로 그림
 export const CHARACTERS = {
-  cat:     { name: '고양이', color: '#F7A8C4', accent: '#E86A9A', hanbok: '#FFD1E3', skirt: '#E86A9A', modelUrl: null },
-  dog:     { name: '강아지', color: '#F3DDB8', accent: '#7EC4EA', hanbok: '#BFE6FA', skirt: '#4FA7D8', modelUrl: null },
-  rabbit:  { name: '토끼',   color: '#FFFFFF', accent: '#B9A2E8', hanbok: '#DCCEF7', skirt: '#9B7FE0', modelUrl: 'assets/characters/rabbit/rabbit.json' },
-  bear:    { name: '곰',     color: '#B9875A', accent: '#F4CD62', hanbok: '#FBE7A6', skirt: '#E7B533', modelUrl: null },
+  cat:     { name: '고양이', color: '#F7A8C4', accent: '#E86A9A', hanbok: '#FFD1E3', skirt: '#E86A9A', modelUrl: null, hidden: true }, // 숨김(기획 결정 2026-12-04): 동물 캐릭터 제거, 정의·파일은 남김
+  dog:     { name: '강아지', color: '#F3DDB8', accent: '#7EC4EA', hanbok: '#BFE6FA', skirt: '#4FA7D8', modelUrl: null, hidden: true }, // 숨김(기획 결정 2026-12-04): 동물 캐릭터 제거, 정의·파일은 남김
+  rabbit:  { name: '토끼',   color: '#FFFFFF', accent: '#B9A2E8', hanbok: '#DCCEF7', skirt: '#9B7FE0', modelUrl: 'assets/characters/rabbit/rabbit.json', hidden: true }, // 숨김(기획 결정 2026-12-04): 동물 캐릭터 제거, 정의·파일은 남김
+  bear:    { name: '곰',     color: '#B9875A', accent: '#F4CD62', hanbok: '#FBE7A6', skirt: '#E7B533', modelUrl: null, hidden: true }, // 숨김(기획 결정 2026-12-04): 동물 캐릭터 제거, 정의·파일은 남김
   hamster: { name: '햄스터', color: '#F4C98F', accent: '#9CCB78', hanbok: '#D9EFC6', skirt: '#79B653', modelUrl: null, hidden: true }, // 숨김(기획 결정 2026-12-03): 묵아레스로 대체, 정의는 남김
   jeuls:   { name: '제울스', color: '#FFE3C8', accent: '#E8B230', hanbok: '#FBF1DC', skirt: '#E8B230', modelUrl: 'assets/characters/jeuls/jeuls.json', portraitUrl: 'assets/characters/jeuls/jeuls_portrait.jpg' },
   sseopaistos: { name: '써파이스토스', color: '#DCE3F5', accent: '#4F78D0', hanbok: '#F6EEDC', skirt: '#5B86D6', modelUrl: 'assets/characters/sseopaistos/sseopaistos.json', portraitUrl: 'assets/characters/sseopaistos/sseopaistos_portrait.jpg', hidden: true }, // 숨김(기획 결정 2026-12-03): 파일은 남기고 게임 선택지에서만 뺌
   sseopaistos_v2: { name: '써파이스토스', color: '#DCE3F5', accent: '#3E63B8', hanbok: '#F6EEDC', skirt: '#4A74C8', modelUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2.json', portraitUrl: 'assets/characters/sseopaistos_v2/sseopaistos_v2_portrait.jpg' },
   mugares: { name: '묵아레스', color: '#E9A86A', accent: '#D8A93A', hanbok: '#F6E7D0', skirt: '#9E1F2C', modelUrl: 'assets/characters/mugares/mugares.json', portraitUrl: 'assets/characters/mugares/mugares_portrait.jpg' },
   artemisjeong: { name: '아르테미스정', color: '#F2E6CF', accent: '#C0392B', hanbok: '#F6EEDC', skirt: '#6B3A24', modelUrl: 'assets/characters/artemisjeong/artemisjeong.json', portraitUrl: 'assets/characters/artemisjeong/artemisjeong_portrait.jpg' },
+  poserkidon: { name: '포세르키돈', color: '#E4E0EE', accent: '#D9A62E', hanbok: '#F3E7CC', skirt: '#1F6E74', modelUrl: 'assets/characters/poserkidon/poserkidon.json', portraitUrl: 'assets/characters/poserkidon/poserkidon_portrait.jpg' },
 };
 // 게임에서 고를 수 있는 캐릭터 (hidden: true 는 저장소에만 남기고 선택·배정에서 제외)
 export const CHARACTER_IDS = Object.keys(CHARACTERS).filter((id) => !CHARACTERS[id].hidden);

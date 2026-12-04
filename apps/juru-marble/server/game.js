@@ -2,7 +2,7 @@
 import BOARD from '../shared/board-data.json' with { type: 'json' };
 import { randomInt, ENV } from './rand.js';
 import { CONFIG } from '../shared/config.js';
-import { TILE_TYPES, MINIGAME_IDS } from '../shared/defs.js';
+import { TILE_TYPES, MINIGAME_IDS, CHARACTER_IDS } from '../shared/defs.js';
 import { createMinigame } from './minigames/index.js';
 
 const NODES = new Map(BOARD.nodes.map((n) => [n.id, n]));
@@ -74,7 +74,7 @@ export class Game {
 
   // ---------- 유틸 ----------
   P(id) { return this.players.find((p) => p.id === id); }
-  rp(id) { return this.room.byId(id) || { nick: '?', char: 'cat', connected: false, isBot: true }; }
+  rp(id) { return this.room.byId(id) || { nick: '?', char: CHARACTER_IDS[0], connected: false, isBot: true }; }
   nick(id) { return this.rp(id).nick; }
   others(p) { return this.players.filter((q) => q.id !== p.id); }
   sleep(ms) {
