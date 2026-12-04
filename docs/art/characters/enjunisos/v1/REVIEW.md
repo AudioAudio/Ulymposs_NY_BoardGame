@@ -64,3 +64,4 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FAF4FC', ground: '#F1DEDF'
 - 런타임: `enjunisos.json` 478,092 B (7,900 tris), `enjunisos_basecolor.jpg` 299,560 B (`d85bee6e…` = QA_REPORT). 런타임 합계 912,962 → 777,652 B. 초상화·셰이더 프리셋(`SOFT_CLAY_V1_ENJUNISOS`) 그대로.
 - 게임 내 A/B (노드 7 보드 카메라, Soft Clay 낮·밤): 볼 V0.92 그대로·채도 0.41→0.34, 손 채도 0.40→0.28. SkinTone v1 의 얼굴 경계선 없음. 치마 와인 `#620E3F` → 밝은 보라 `#8D3A78`(기획 채택). 뒷머리 더 굵고 각짐, 자수·포도 장식 배치 약간 다름. 결과: `/mnt/project-files/characters/enjunisos-v1/skintone-candidate01/`.
 - 기획 확정 2026-12-04 13:57 UTC.
+- 초상화: 기획이 준 일러스트(`art-src/characters/enjunisos/Enjunisos_portrait_illustration.png`, 251×409)의 얼굴 크롭으로 교체 — `enjunisos_portrait.jpg` 256², 23,079 B (다른 캐릭터와 같은 형식). 이 일러스트를 엔쥬니소스 원화로 사용 (2026-12-04 14:12 UTC).
