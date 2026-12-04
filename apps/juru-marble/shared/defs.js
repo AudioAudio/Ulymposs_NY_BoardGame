@@ -46,6 +46,7 @@ export const CHARACTERS = {
   mugares: { name: '묵아레스', color: '#E9A86A', accent: '#D8A93A', hanbok: '#F6E7D0', skirt: '#9E1F2C', modelUrl: 'assets/characters/mugares/mugares.json', portraitUrl: 'assets/characters/mugares/mugares_portrait.jpg' },
   artemisjeong: { name: '아르테미스정', color: '#F2E6CF', accent: '#C0392B', hanbok: '#F6EEDC', skirt: '#6B3A24', modelUrl: 'assets/characters/artemisjeong/artemisjeong.json', portraitUrl: 'assets/characters/artemisjeong/artemisjeong_portrait.jpg' },
   poserkidon: { name: '포세르키돈', color: '#E4E0EE', accent: '#D9A62E', hanbok: '#F3E7CC', skirt: '#1F6E74', modelUrl: 'assets/characters/poserkidon/poserkidon.json', portraitUrl: 'assets/characters/poserkidon/poserkidon_portrait.jpg' },
+  enjunisos: { name: '엔쥬니소스', color: '#F3E2DE', accent: '#D9A62E', hanbok: '#F6EBD0', skirt: '#6E1F4A', modelUrl: 'assets/characters/enjunisos/enjunisos.json', portraitUrl: 'assets/characters/enjunisos/enjunisos_portrait.jpg' },
 };
 // 게임에서 고를 수 있는 캐릭터 (hidden: true 는 저장소에만 남기고 선택·배정에서 제외)
 export const CHARACTER_IDS = Object.keys(CHARACTERS).filter((id) => !CHARACTERS[id].hidden);
