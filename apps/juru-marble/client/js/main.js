@@ -6,6 +6,7 @@ import { Net } from './net.js';
 import { UI, esc } from './ui.js';
 import { MinigameScreen } from './minigames.js';
 import { audio } from './audio.js';
+import { ModelViewer } from './viewer.js';
 import { CONFIG } from '/shared/config.js';
 import { TILE_TYPES, MINIGAME_IDS } from '/shared/defs.js';
 
@@ -22,6 +23,7 @@ class App {
     this.net = new Net();
     this.ui = new UI(this);
     this.mg = new MinigameScreen(this);
+    this.viewer = new ModelViewer(this); // (테스트용) 캐릭터 모델 보기
     this.room = null; this.state = null; this.you = null; this.spectator = false;
     this.bindNet();
     this.bindKeys();
@@ -39,7 +41,8 @@ class App {
       this.E.time = t / 1000;
       this.world.update(dt, t / 1000);
       this.board.update(dt, t / 1000);
-      if (this.ui.screen !== 'mg') this.E.render(this.world.statics);
+      this.viewer.update(dt, t / 1000);
+      if (this.ui.screen !== 'mg') this.E.render(this.viewer.on && !this.viewer.v.bg ? [] : this.world.statics); // 모델 보기에서 배경 끔이면 정적 배경 생략
       else this.mg.frame();
       this.ui.tickCoins(dt);
       requestAnimationFrame(loop);
@@ -89,7 +92,12 @@ class App {
     this.net.clearSession();
     this.net.wantOpen = false;
     this.net.ws?.close();
-    setTimeout(() => location.reload(), 150);
+    setTimeout(() => this.reloadHome(), 150);
+  }
+  // 새로고침해서 메인 화면으로. 미니게임 테스트(?mg=) 중이었다면 주소에서 mg 를 빼서 테스트가 다시 시작되지 않게 함
+  reloadHome() {
+    try { const u = new URL(location.href); if (u.searchParams.has('mg')) { u.searchParams.delete('mg'); location.replace(u.href); return; } } catch {}
+    location.reload();
   }
   bindNet() {
     const N = this.net;
@@ -102,9 +110,9 @@ class App {
       this.room = null;
       this.ui.toast(`${m.by || '방장'}님이 게임을 즉시 종료했습니다. 메인 화면으로 돌아갑니다.`, true);
       N.wantOpen = false;
-      setTimeout(() => { N.ws?.close(); location.reload(); }, 1200);
+      setTimeout(() => { N.ws?.close(); this.reloadHome(); }, 1200);
     });
-    N.on('kicked', () => { this.ui.toast('방에서 내보내졌습니다.', true); setTimeout(() => location.reload(), 1200); });
+    N.on('kicked', () => { this.ui.toast('방에서 내보내졌습니다.', true); setTimeout(() => this.reloadHome(), 1200); });
     N.on('close', () => document.getElementById('conn').classList.remove('hidden'));
     N.on('open', () => document.getElementById('conn').classList.add('hidden'));
     N.on('room', (m) => this.onRoom(m));

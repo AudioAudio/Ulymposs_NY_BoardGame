@@ -137,6 +137,7 @@ export class BoardView {
       const r = c.mode === 'intro' ? lerp(80, 55, Math.min(1, c.t / 3.5)) : 62;
       return { pos: [Math.cos(a) * r, c.mode === 'intro' ? lerp(60, 38, Math.min(1, c.t / 3.5)) : 34, Math.sin(a) * r], target: [0, 0, 0] };
     }
+    if (c.mode === 'viewer' && c.view) return c.view.camDesired(); // (테스트용) 캐릭터 모델 보기
     if (c.mode === 'overview') return { pos: [0, 78, 52], target: [0, 0, 2] };
     if (c.mode === 'result') {
       const st = this.world.nodePos(1);
@@ -228,7 +229,7 @@ export class BoardView {
     this.floaters = this.floaters.filter((f) => { if (f.life > 0) return true; if (f.node) this.group.remove(f.node); if (f.el) f.el.remove(); return false; });
     // 카메라
     const d = this.camDesired(dt);
-    const k = 1 - Math.exp(-dt * (this.cam.mode === 'follow' ? 3.2 : 1.8));
+    const k = 1 - Math.exp(-dt * (this.cam.mode === 'follow' ? 3.2 : this.cam.mode === 'viewer' ? 14 : 1.8));
     this.camPos = this.camPos.map((v, i) => lerp(v, d.pos[i], k));
     this.camTarget = this.camTarget.map((v, i) => lerp(v, d.target[i], k));
     E.cam.pos = this.camPos; E.cam.target = this.camTarget;

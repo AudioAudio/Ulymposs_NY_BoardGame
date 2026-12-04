@@ -285,3 +285,28 @@ body.big-text .name-tag { font-size: calc(26px * var(--ui)); }
 .mg-score .sc.off .nm::after { content: ' ⚡'; }
 /* 재접속 대기 (새로고침·탭 다시 열기) */
 #boot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 24px 48px; font-size: 40px; z-index: 55; }
+
+/* ---------- (테스트용) 시작 화면 테스트 메뉴 · 캐릭터 모델 보기 · 미니게임 따로 테스트 ---------- */
+#scr-menu .menu-test { position: absolute; right: 110px; top: 70px; width: 420px; padding: 22px 26px 12px; display: flex; flex-direction: column; gap: 4px; }
+#scr-menu .menu-test .t { font-size: 26px; color: #8B6A50; margin-bottom: 6px; }
+#scr-menu .menu-test .btn { width: 100%; margin-bottom: 14px; }
+#scr-viewer .v-pad { position: absolute; left: 0; top: 0; right: 0; bottom: 0; cursor: grab; touch-action: none; }
+#scr-viewer .v-pad:active { cursor: grabbing; }
+#scr-viewer .v-side { position: absolute; right: 40px; top: 30px; bottom: 30px; width: 700px; padding: 30px 28px 20px; display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+#scr-viewer .v-list { display: flex; flex-wrap: wrap; gap: 8px; }
+#scr-viewer .v-list .opt { width: 96px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 19px; line-height: 1.1; text-align: center; padding: 8px 2px; border-radius: 16px; border: 3px solid transparent; cursor: pointer; background: rgba(255,255,255,.5); }
+#scr-viewer .v-list .opt.sel { border-color: var(--red); background: #FFE7E3; }
+#scr-viewer .v-list .opt .portrait { width: 64px; height: 64px; border-width: 3px; }
+#scr-viewer .v-list .opt em { display: block; font-style: normal; font-size: 15px; color: #8B6A50; }
+#scr-viewer .v-h { font-size: 22px; color: #8B6A50; }
+#scr-viewer .chips .chip { font-size: 21px; padding: 5px 12px; }
+#scr-viewer .chip { font-family: inherit; color: var(--ink); }
+#scr-viewer .v-tip { font-size: 18px; color: #8B6A50; font-family: 'Gowun Dodum', sans-serif; font-weight: bold; }
+#scr-viewer .v-info { font-size: 20px; line-height: 1.5; font-family: 'Gowun Dodum', sans-serif; font-weight: bold; background: #FFFBF2; border: 3px dashed #E3CBA6; border-radius: 16px; padding: 10px 16px; }
+#scr-viewer .v-info > div:first-child { font-family: 'Jua', sans-serif; font-weight: normal; }
+.mg-test-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mg-test-opt { display: grid; grid-template-columns: 64px 1fr; grid-template-rows: auto auto; column-gap: 12px; text-align: left; padding: 14px 18px; border-radius: 18px; border: 3px solid var(--wood); background: #FFFBF2; color: var(--ink); cursor: pointer; transition: transform .1s; }
+.mg-test-opt:hover { transform: translateY(-3px); background: #FFF3DA; border-color: var(--red); }
+.mg-test-opt .ic { grid-row: span 2; font-size: 48px; align-self: center; text-align: center; }
+.mg-test-opt .nm { font-size: 30px; }
+.mg-test-opt .hp { font-size: 17px; color: #8B6A50; font-family: 'Gowun Dodum', sans-serif; font-weight: bold; line-height: 1.3; }

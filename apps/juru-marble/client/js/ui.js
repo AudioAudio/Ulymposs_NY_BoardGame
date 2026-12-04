@@ -93,6 +93,11 @@ export class UI {
       <div class="menu-right hanji dc" style="font-size:24px;line-height:1.5">
         <div style="font-size:34px;margin-bottom:6px">🎉 주루마을 전통놀이 대잔치</div>
         <div style="font-family:'Gowun Dodum',sans-serif;font-weight:bold">4~5명이 함께 한옥 마을을 돌며 엽전을 모으는 파티 보드게임! 매 턴 전통놀이 미니게임이 열립니다. 정해진 턴이 끝났을 때 코인이 가장 많은 사람이 우승!</div>
+      </div>
+      <div class="menu-test hanji">
+        <div class="t">🧪 테스트 메뉴</div>
+        <button class="btn small yellow" id="m-viewer">🧍 캐릭터 모델 보기</button>
+        <button class="btn small lime" id="m-mgtest">🎯 미니게임 따로 테스트</button>
       </div>`;
     const nick = () => { this.prefs.nick = $('#m-nick').value.trim(); this.savePrefs(); return this.prefs.nick; };
     const need = () => { if (!nick()) { this.toast('닉네임을 입력하세요!', true); $('#m-nick').focus(); return false; } return true; };
@@ -103,6 +108,8 @@ export class UI {
     $('#m-set').onclick = () => this.settingsDialog();
     $('#m-solo').onclick = () => { if (need()) this.app.solo(); }; // 검수용 솔로 플레이 — 나중에 이 줄과 #m-solo 버튼, main.js 의 solo 부분을 지우면 됨
     $('#m-help').onclick = () => this.howtoDialog();
+    $('#m-viewer').onclick = () => this.app.viewer.open(); // (테스트용) viewer.js
+    $('#m-mgtest').onclick = () => this.mgTestDialog();
     $('#m-quit').onclick = () => { window.close(); this.toast('브라우저 창/탭을 닫으면 종료됩니다.'); };
   }
   modal(html, onClose) {
@@ -170,6 +177,22 @@ export class UI {
       setTimeout(() => { if (this.app.room) { console.warn('[juru] endGame: 서버 응답 없음 → 혼자 나감'); this.toast('서버 응답이 없어 내 화면만 메인으로 돌아갑니다.', true); this.app.leave(); } }, 3000);
     };
     root.querySelector('#e-no').onclick = close;
+  }
+  // (테스트용) 미니게임 하나만 봇과 반복 — 기존 ?mg=<id> 테스트 모드로 새로 엶 (보드 진행 없음, 술 미션 끔)
+  mgTestDialog() {
+    const { root, close } = this.modal(`<h2>🎯 미니게임 따로 테스트</h2>
+      <p style="font-size:24px;color:#8B6A50;font-family:'Gowun Dodum',sans-serif;font-weight:bold;margin-top:0">고른 미니게임만 봇 3명과 계속 반복합니다 (보드 진행 없음 · 술 미션 꺼짐). 준비 화면에서 <b>스페이스바</b>를 누르세요. 끝내려면 ⚙ 환경설정 → 방 나가기.</p>
+      <div class="mg-test-list">${MINIGAME_IDS.map((m) => `<button class="mg-test-opt" data-mg="${m}"><span class="ic">${MG_ICON[m]}</span><span class="nm">${esc(CONFIG.minigames[m].name)}</span><span class="hp">${esc(MINIGAME_HELP[m].controls)}</span></button>`).join('')}</div>
+      <div style="text-align:center;margin-top:20px"><button class="btn wood-btn" id="g-x">닫기</button></div>`);
+    root.querySelectorAll('[data-mg]').forEach((b) => {
+      b.onclick = () => {
+        if (!this.prefs.nick) { this.prefs.nick = this.prefs.nick || '테스터'; this.savePrefs(); }
+        const u = new URL(location.href);
+        u.searchParams.set('mg', b.dataset.mg);
+        location.href = u.href;
+      };
+    });
+    root.querySelector('#g-x').onclick = close;
   }
   howtoDialog() {
     const tiles = Object.entries(TILE_TYPES).map(([k, t]) => `<div class="row" style="gap:10px">${tileDot(k)} <b style="width:130px">${t.name}</b> ${t.desc}</div>`).join('');
