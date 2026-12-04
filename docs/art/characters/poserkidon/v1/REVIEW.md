@@ -77,3 +77,29 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#F3F6FF', ground: '#EFE1E5'
 - `npm run asset-report` — 포세르키돈: 외부 모델, 삼각형 7,900, 드로우콜 1, 텍스처 1장 (1024px), 영상 메모리 5.3MB, 파일 847KB. 장면 합계 260,808 / 300,000.
 - `npm run check` (sim · reconnect · offline · Cloudflare) 모두 통과.
 - 솔로 플레이: 내 캐릭터 포세르키돈 + 봇 3명이 제울스·써파이스토스·묵아레스로 배정됨 (동물 캐릭터 안 나옴).
+
+---
+
+## 6. ColorFix v1 (2026-12-04) — Base Color 교체 검수
+
+- 대상: `JuruMarble_Poserkidon_ColorFix_v1.zip` (전달 브랜치 `art/poserkidon-v1-colorfix-handoff`, 커밋 `c47af00`)
+- 적용: `Runtime/poserkidon_basecolor.jpg` 만 교체. 메시·UV·`SOFT_CLAY_V1_POSERKIDON` 그대로 (메시 sha `de1be70a…` 동일)
+- 확인: 1024×1024, **299,083 B**, SHA-256 `b7c2eb82…` = `QA_COLORFIX.json` 일치. 350KB 예산 이내
+- 마스크 밖 변화: `Masks/ColorFix_Mask.png` (4개 색 영역)를 JPEG 16px 블록 단위로 넓힌 밖에서 최대 차이 8/255, 4 넘는 픽셀 140개 → **의도치 않은 변화 없음** (JPEG 재압축 잡음 수준). 삼지창·물구슬·왕관·비늘·얼굴·눈·발판 아래 띠 모두 캡처에서 그대로
+- 캡처: [`colorfix/`](colorfix/) — 같은 카메라로 원화 · 보정 전 · 보정 후 (낮/밤 × 정면/사선/뒤), 보드 추적, 경계 확대, 텍스처 차이
+
+| 부위 (낮 정면 평균색) | 원화 | 보정 전 | 보정 후 | 판단 |
+|---|---|---|---|---|
+| 앞머리 | `#C4D5EC` H215 S0.17 | `#CCA4C2` H315 | `#BCBCCC` H239 S0.08 | **은빛으로 바뀜** (원화보다 약간 회색) |
+| 브릿지 (파랑·분홍) | — | 선명 | 선명, 그대로 | 유지 |
+| 저고리 소매 | `#FCD192` H36 S0.42 | `#E7B07B` H30 S0.46 | `#E6B886` H31 S0.42 | 덜 주황해짐 (작은 차이) |
+| 치마 청록 | `#4C6978` H201 | `#5B6969` H180 | `#596A70` H195 | 파란 청록으로 |
+| 삼지창 금색 | `#DA963A` | `#DB8D33` | `#DB8E35` | 변화 없음 |
+| 발판 윗단 | `#C0DCE3` H192 | `#83A494` H151 | `#C3DBE0` H190 | **원화와 거의 같음** |
+
+**남은 문제 (근접에서만 보임, 보드 추적 거리에서는 안 보임)**
+
+1. 머리카락 UV 경계를 따라 **가는 분홍 선** — 앞머리·뒷머리 근접에서 보임. 보정 마스크가 UV 섬 가장자리 몇 픽셀을 덜 덮은 것으로 보임 (`19_colorfix_seams_zoom.jpg`).
+2. 발판 윗단에 **옅은 사각 경계선**, 금색 꼬리 장식 둘레에 **회청색 얼룩** — 근접·뒤에서 보임.
+
+판단: 전체 인상은 원화에 크게 가까워져 **적용 권장**. 위 2건은 결과 화면·근접 연출에서 눈에 띌 수 있어 ColorFix v2 로 가장자리만 정리 요청 가능 (프롬프트: `/mnt/project-files/characters/poserkidon-v1/colorfix-v1/ART_AI_PROMPT_POSERKIDON_COLORFIX_v2.md`).
