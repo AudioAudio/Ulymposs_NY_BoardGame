@@ -57,3 +57,10 @@ sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FAF4FC', ground: '#F1DEDF'
 - `npm run asset-report` — 엔쥬니소스: 외부 모델, 삼각형 7,900, 드로우콜 1, 텍스처 1장 (1024px), 영상 메모리 5.3MB, 파일 892KB. 장면 합계 260,808 / 300,000 (캐릭터 47,898 / 48,000, 변화 없음).
 - `npm run check` (sim · reconnect · offline · Cloudflare) 모두 통과.
 - 미실행: 실제 GPU 에서의 FPS 측정, 6명 동시 플레이(규칙상 최대 5명).
+
+## SkinTone Candidate01 교체 (2026-12-04)
+
+- 새로 생성한 모델(새 메시·UV + 새 텍스처). 원본: `art-src/characters/enjunisos/SkinTone_Candidate01/` (README 참고).
+- 런타임: `enjunisos.json` 478,092 B (7,900 tris), `enjunisos_basecolor.jpg` 299,560 B (`d85bee6e…` = QA_REPORT). 런타임 합계 912,962 → 777,652 B. 초상화·셰이더 프리셋(`SOFT_CLAY_V1_ENJUNISOS`) 그대로.
+- 게임 내 A/B (노드 7 보드 카메라, Soft Clay 낮·밤): 볼 V0.92 그대로·채도 0.41→0.34, 손 채도 0.40→0.28. SkinTone v1 의 얼굴 경계선 없음. 치마 와인 `#620E3F` → 밝은 보라 `#8D3A78`(기획 채택). 뒷머리 더 굵고 각짐, 자수·포도 장식 배치 약간 다름. 결과: `/mnt/project-files/characters/enjunisos-v1/skintone-candidate01/`.
+- 기획 확정 2026-12-04 13:57 UTC.

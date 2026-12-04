@@ -1,0 +1,759 @@
+{
+    "asset":  "Enjunisos_SkinTone_Candidate01",
+    "studio_task_id":  "01a2413f-eccd-7a21-831f-84e28ea9c2fa",
+    "studio_model":  "v3.1-20260211",
+    "static":  true,
+    "source_heading_adjustment_degrees":  -90.0,
+    "height_target_asset_units":  1.9,
+    "material_style":  {
+                           "reference":  "Jeuls runtime",
+                           "roughness_target":  0.9,
+                           "metallic":  "Preserved from source atlas",
+                           "normal_map_intensity":  0.35
+                       },
+    "generation_face_limit_requested":  20000,
+    "triangle_target":  8000,
+    "triangle_limit":  8999,
+    "triangles":  7900,
+    "triangle_target_met":  true,
+    "files":  {
+                  "Models/Enjunisos_SkinTone_Candidate01.fbx":  {
+                                                                    "bytes":  3610412,
+                                                                    "sha256":  "f6acb15bcd334e05fdeb88f14d302af7e91a2acdf0a9f9daa50b3fa590e466e0",
+                                                                    "triangles":  7900,
+                                                                    "meshes":  1,
+                                                                    "materials":  1,
+                                                                    "base_width_asset_units":  0.9474456012248993,
+                                                                    "uv_layer_counts":  [
+                                                                                            1
+                                                                                        ],
+                                                                    "pivot_at_world_origin":  true,
+                                                                    "bounds_blender_z_up":  [
+                                                                                                [
+                                                                                                    -0.5510644912719727,
+                                                                                                    -0.46533292531967163,
+                                                                                                    -2.9447454252817806E-08
+                                                                                                ],
+                                                                                                [
+                                                                                                    0.5938377380371094,
+                                                                                                    0.526842474937439,
+                                                                                                    1.9000000953674316
+                                                                                                ]
+                                                                                            ],
+                                                                    "height_asset_units":  1.900000124814886,
+                                                                    "base_center_xy_offset":  [
+                                                                                                  -1.4901161193847656E-08,
+                                                                                                  0.0
+                                                                                              ],
+                                                                    "base_center_tolerance":  1E-05,
+                                                                    "armatures":  0,
+                                                                    "actions":  0,
+                                                                    "fbx_axis_metadata":  {
+                                                                                              "UpAxis":  1,
+                                                                                              "UpAxisSign":  1,
+                                                                                              "FrontAxis":  2,
+                                                                                              "FrontAxisSign":  1
+                                                                                          },
+                                                                    "embedded_png_dimensions":  [
+                                                                                                    [
+                                                                                                        1024,
+                                                                                                        1024
+                                                                                                    ],
+                                                                                                    [
+                                                                                                        1024,
+                                                                                                        1024
+                                                                                                    ],
+                                                                                                    [
+                                                                                                        1024,
+                                                                                                        1024
+                                                                                                    ],
+                                                                                                    [
+                                                                                                        1024,
+                                                                                                        1024
+                                                                                                    ]
+                                                                                                ],
+                                                                    "material_property_connections":  [
+                                                                                                          "DiffuseColor",
+                                                                                                          "NormalMap",
+                                                                                                          "ReflectionFactor",
+                                                                                                          "ShininessExponent"
+                                                                                                      ]
+                                                                },
+                  "Models/Enjunisos_SkinTone_Candidate01.glb":  {
+                                                                    "bytes":  3699028,
+                                                                    "sha256":  "92040e9cec0d83f658ab481b531184461fca64897974b41f618ead8647605d42",
+                                                                    "triangles":  7900,
+                                                                    "meshes":  1,
+                                                                    "materials":  1,
+                                                                    "base_width_asset_units":  0.9474456012248993,
+                                                                    "uv_layer_counts":  [
+                                                                                            1
+                                                                                        ],
+                                                                    "pivot_at_world_origin":  true,
+                                                                    "bounds_blender_z_up":  [
+                                                                                                [
+                                                                                                    -0.5510644912719727,
+                                                                                                    -0.46533292531967163,
+                                                                                                    0.0
+                                                                                                ],
+                                                                                                [
+                                                                                                    0.5938377380371094,
+                                                                                                    0.5268423557281494,
+                                                                                                    1.9000000953674316
+                                                                                                ]
+                                                                                            ],
+                                                                    "height_asset_units":  1.9000000953674316,
+                                                                    "base_center_xy_offset":  [
+                                                                                                  -1.4901161193847656E-08,
+                                                                                                  0.0
+                                                                                              ],
+                                                                    "base_center_tolerance":  1E-05,
+                                                                    "armatures":  0,
+                                                                    "actions":  0,
+                                                                    "raw_glb_y_bounds":  [
+                                                                                             0,
+                                                                                             1.9000000953674316
+                                                                                         ],
+                                                                    "embedded_pbr_image_dimensions":  [
+                                                                                                          [
+                                                                                                              1024,
+                                                                                                              1024
+                                                                                                          ],
+                                                                                                          [
+                                                                                                              1024,
+                                                                                                              1024
+                                                                                                          ],
+                                                                                                          [
+                                                                                                              1024,
+                                                                                                              1024
+                                                                                                          ]
+                                                                                                      ]
+                                                                },
+                  "Textures/Enjunisos_SkinTone_Candidate01_BaseColor.png":  {
+                                                                                "bytes":  1702232,
+                                                                                "sha256":  "aed23e85588262cb2592cbaff091c35c9cc6c5737a83b1f1edc255f39bc400be",
+                                                                                "dimensions":  [
+                                                                                                   1024,
+                                                                                                   1024
+                                                                                               ]
+                                                                            },
+                  "Textures/Enjunisos_SkinTone_Candidate01_Metallic.png":  {
+                                                                               "bytes":  617117,
+                                                                               "sha256":  "9de12d6c81424486647087277330c9f35edd527754694ac81b9b79fa7a596249",
+                                                                               "dimensions":  [
+                                                                                                  1024,
+                                                                                                  1024
+                                                                                              ]
+                                                                           },
+                  "Textures/Enjunisos_SkinTone_Candidate01_MetallicRoughness.png":  {
+                                                                                        "bytes":  924841,
+                                                                                        "sha256":  "f579f07bfe67e81ef325c674ebf47723d628758bc97f85cfaffe8fc564422e8d",
+                                                                                        "dimensions":  [
+                                                                                                           1024,
+                                                                                                           1024
+                                                                                                       ]
+                                                                                    },
+                  "Textures/Enjunisos_SkinTone_Candidate01_Normal.png":  {
+                                                                             "bytes":  639368,
+                                                                             "sha256":  "d5290ab11116e275ee12c60501d516f0df0dba47690c67401cc9939dd1671aa6",
+                                                                             "dimensions":  [
+                                                                                                1024,
+                                                                                                1024
+                                                                                            ]
+                                                                         },
+                  "Textures/Enjunisos_SkinTone_Candidate01_Roughness.png":  {
+                                                                                "bytes":  366069,
+                                                                                "sha256":  "f4ea9b85bac1dea43c5d846281974b11fd7d8bfe8ce64df6bbe745473fd9505a",
+                                                                                "dimensions":  [
+                                                                                                   1024,
+                                                                                                   1024
+                                                                                               ]
+                                                                            },
+                  "Preview/Enjunisos_SkinTone_Candidate01_back.png":  {
+                                                                          "bytes":  680608,
+                                                                          "sha256":  "574c803b3585b33e0113066efea6186ebb052e19d00e392f772dbea823a86f1e",
+                                                                          "dimensions":  [
+                                                                                             768,
+                                                                                             768
+                                                                                         ]
+                                                                      },
+                  "Preview/Enjunisos_SkinTone_Candidate01_front.png":  {
+                                                                           "bytes":  733520,
+                                                                           "sha256":  "56d7b3599d06d50544d4496dad3038c9f6de35b5ca99fa46dcb23b9e692677b8",
+                                                                           "dimensions":  [
+                                                                                              768,
+                                                                                              768
+                                                                                          ]
+                                                                       },
+                  "Preview/Enjunisos_SkinTone_Candidate01_left.png":  {
+                                                                          "bytes":  682556,
+                                                                          "sha256":  "0789ce1a8ddd4375becce7d536dc18350f42f3a1846a9edecc8dd869f198ec17",
+                                                                          "dimensions":  [
+                                                                                             768,
+                                                                                             768
+                                                                                         ]
+                                                                      },
+                  "Preview/Enjunisos_SkinTone_Candidate01_right.png":  {
+                                                                           "bytes":  682501,
+                                                                           "sha256":  "f3f864ed5deb1f6e985ac35f8f0c5ae462e9d7f09f2ddfc88a90a712ba141b09",
+                                                                           "dimensions":  [
+                                                                                              768,
+                                                                                              768
+                                                                                          ]
+                                                                       },
+                  "Textures/Enjunisos_SkinTone_Candidate01_BaseColor_Game.jpg":  {
+                                                                                     "bytes":  299560,
+                                                                                     "sha256":  "d85bee6e435086262f1de83a24551f090a237d1f5f64d069edb9f76fd830f3e7",
+                                                                                     "dimensions":  [
+                                                                                                        1024,
+                                                                                                        1024
+                                                                                                    ]
+                                                                                 },
+                  "BoardProxy/Current_Enjunisos_Day_Front.png":  {
+                                                                     "dimensions":  [
+                                                                                        768,
+                                                                                        768
+                                                                                    ],
+                                                                     "sha256":  "6301463c7112829dc54682a74ff6f58dbcc5429d9ce1fb2681159811c167b0e9",
+                                                                     "bytes":  583012
+                                                                 },
+                  "BoardProxy/Current_Enjunisos_Day_ThreeQuarter.png":  {
+                                                                            "dimensions":  [
+                                                                                               768,
+                                                                                               768
+                                                                                           ],
+                                                                            "sha256":  "9e328edf96687fa811aefc7c6c74d36db5c5c4933d3a547923ee9bd7353b387b",
+                                                                            "bytes":  590487
+                                                                        },
+                  "BoardProxy/Current_Enjunisos_Night_Front.png":  {
+                                                                       "dimensions":  [
+                                                                                          768,
+                                                                                          768
+                                                                                      ],
+                                                                       "sha256":  "1bc48565f6652c1390129526f5bc0a25e4748dec44b1f76034039891d2c316a1",
+                                                                       "bytes":  665914
+                                                                   },
+                  "BoardProxy/Current_Enjunisos_Night_ThreeQuarter.png":  {
+                                                                              "dimensions":  [
+                                                                                                 768,
+                                                                                                 768
+                                                                                             ],
+                                                                              "sha256":  "e9851297eb71599cff62f931ea88e11857f69fba4abd43103dd46a6092d7d0fe",
+                                                                              "bytes":  672710
+                                                                          },
+                  "BoardProxy/Candidate01_Day_Front.png":  {
+                                                               "dimensions":  [
+                                                                                  768,
+                                                                                  768
+                                                                              ],
+                                                               "sha256":  "13e987239457bb6c4b3bba66ef4608c3eb2f8d8f70d024c6e637cec5502ac2b1",
+                                                               "bytes":  598016
+                                                           },
+                  "BoardProxy/Candidate01_Day_ThreeQuarter.png":  {
+                                                                      "dimensions":  [
+                                                                                         768,
+                                                                                         768
+                                                                                     ],
+                                                                      "sha256":  "46afc73c882b3c1ab83f5fc3ccf99d138ddc8b8761cf372b0f56ec6becfb350c",
+                                                                      "bytes":  604639
+                                                                  },
+                  "BoardProxy/Candidate01_Night_Front.png":  {
+                                                                 "dimensions":  [
+                                                                                    768,
+                                                                                    768
+                                                                                ],
+                                                                 "sha256":  "0836296576eaeb03acda2c78f05d3253b1a52d2e8c0c468251f18a88c658879b",
+                                                                 "bytes":  681262
+                                                             },
+                  "BoardProxy/Candidate01_Night_ThreeQuarter.png":  {
+                                                                        "dimensions":  [
+                                                                                           768,
+                                                                                           768
+                                                                                       ],
+                                                                        "sha256":  "fcee411e920444ab8d52ec91dc064a24034ea63032955c593f07a1c835f40184",
+                                                                        "bytes":  686288
+                                                                    },
+                  "BoardProxy/Mugares_Day_Front.png":  {
+                                                           "dimensions":  [
+                                                                              768,
+                                                                              768
+                                                                          ],
+                                                           "sha256":  "ac83f64378b505cde9c95b3011607b514e2cca485e0e66a0d8fd4594a649feaa",
+                                                           "bytes":  584978
+                                                       },
+                  "BoardProxy/Mugares_Day_ThreeQuarter.png":  {
+                                                                  "dimensions":  [
+                                                                                     768,
+                                                                                     768
+                                                                                 ],
+                                                                  "sha256":  "52b51febe70a8c9fa843eee3e8664169df5e23e0ebd0a8ed50e20a8b9c7d69d9",
+                                                                  "bytes":  589005
+                                                              },
+                  "BoardProxy/Mugares_Night_Front.png":  {
+                                                             "dimensions":  [
+                                                                                768,
+                                                                                768
+                                                                            ],
+                                                             "sha256":  "2850eb1559fe3ad70e2fb8a8d0cf4068bcea5458c236be46b1d7b73c67285124",
+                                                             "bytes":  664884
+                                                         },
+                  "BoardProxy/Mugares_Night_ThreeQuarter.png":  {
+                                                                    "dimensions":  [
+                                                                                       768,
+                                                                                       768
+                                                                                   ],
+                                                                    "sha256":  "2ad9af5215ef7184c8553eff9c33f70eef010eb35d1317708f552ce6f1ec2ae6",
+                                                                    "bytes":  668661
+                                                                }
+              },
+    "art_review":  "pending",
+    "axes":  {
+                 "up":  "+Y",
+                 "front":  "+Z"
+             },
+    "pivot_method":  "Center of lower pedestal band and minimum height",
+    "unverified_items":  [
+                             "Actual in-game comparison is pending. BoardProxy is a controlled Blender reference scene."
+                         ],
+    "board_comparison":  {
+                             "samples":  [
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       173.04,
+                                                                                       129.04,
+                                                                                       112.64
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       407,
+                                                                                       324
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  137.21
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       209.64,
+                                                                                       152.36,
+                                                                                       125.04
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       329,
+                                                                                       352
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  162.57
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Day",
+                                                 "view":  "Front",
+                                                 "model":  "Current_Enjunisos",
+                                                 "file":  "BoardProxy/Current_Enjunisos_Day_Front.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       163.4,
+                                                                                       106.6,
+                                                                                       92.44
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       391,
+                                                                                       324
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  117.65
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       212.52,
+                                                                                       155.04,
+                                                                                       127.44
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       307,
+                                                                                       336
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  165.27
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Day",
+                                                 "view":  "ThreeQuarter",
+                                                 "model":  "Current_Enjunisos",
+                                                 "file":  "BoardProxy/Current_Enjunisos_Day_ThreeQuarter.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       111.96,
+                                                                                       85.52,
+                                                                                       81.16
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       407,
+                                                                                       324
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  90.83
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       139.04,
+                                                                                       102.44,
+                                                                                       88.72
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       329,
+                                                                                       352
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  109.23
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Night",
+                                                 "view":  "Front",
+                                                 "model":  "Current_Enjunisos",
+                                                 "file":  "BoardProxy/Current_Enjunisos_Night_Front.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       104.92,
+                                                                                       69.8,
+                                                                                       66.16
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       391,
+                                                                                       324
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  77
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       141.2,
+                                                                                       104.52,
+                                                                                       90.36
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       307,
+                                                                                       336
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  111.3
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Night",
+                                                 "view":  "ThreeQuarter",
+                                                 "model":  "Current_Enjunisos",
+                                                 "file":  "BoardProxy/Current_Enjunisos_Night_ThreeQuarter.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       177.44,
+                                                                                       152.64,
+                                                                                       142.64
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       407,
+                                                                                       325
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  157.19
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       215.44,
+                                                                                       193.2,
+                                                                                       183.44
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       329,
+                                                                                       352
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  197.22
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Day",
+                                                 "view":  "Front",
+                                                 "model":  "Candidate01",
+                                                 "file":  "BoardProxy/Candidate01_Day_Front.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       181.72,
+                                                                                       141.08,
+                                                                                       127
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       390,
+                                                                                       324
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  148.7
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       215.04,
+                                                                                       192.64,
+                                                                                       182.88
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       308,
+                                                                                       336
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  196.7
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Day",
+                                                 "view":  "ThreeQuarter",
+                                                 "model":  "Candidate01",
+                                                 "file":  "BoardProxy/Candidate01_Day_ThreeQuarter.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       114.64,
+                                                                                       101.8,
+                                                                                       103.64
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       407,
+                                                                                       325
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  104.66
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       143.4,
+                                                                                       131.12,
+                                                                                       131.8
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       329,
+                                                                                       352
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  133.78
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Night",
+                                                 "view":  "Front",
+                                                 "model":  "Candidate01",
+                                                 "file":  "BoardProxy/Candidate01_Night_Front.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       118.28,
+                                                                                       93.92,
+                                                                                       91.44
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       390,
+                                                                                       324
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  98.92
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       143.16,
+                                                                                       130.88,
+                                                                                       131.4
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       308,
+                                                                                       336
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  133.53
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Night",
+                                                 "view":  "ThreeQuarter",
+                                                 "model":  "Candidate01",
+                                                 "file":  "BoardProxy/Candidate01_Night_ThreeQuarter.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       178.52,
+                                                                                       144.84,
+                                                                                       121.64
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       408,
+                                                                                       332
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  150.33
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       214.4,
+                                                                                       178.76,
+                                                                                       156.24
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       347,
+                                                                                       395
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  184.71
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Day",
+                                                 "view":  "Front",
+                                                 "model":  "Mugares",
+                                                 "file":  "BoardProxy/Mugares_Day_Front.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       188.08,
+                                                                                       138.76,
+                                                                                       115.12
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       382,
+                                                                                       327
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  147.54
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       196.88,
+                                                                                       155.28,
+                                                                                       131.56
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       334,
+                                                                                       383
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  162.41
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Day",
+                                                 "view":  "ThreeQuarter",
+                                                 "model":  "Mugares",
+                                                 "file":  "BoardProxy/Mugares_Day_ThreeQuarter.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       115.48,
+                                                                                       96.28,
+                                                                                       87.96
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       408,
+                                                                                       332
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  99.76
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       142.84,
+                                                                                       121.2,
+                                                                                       111.48
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       347,
+                                                                                       395
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  125.1
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Night",
+                                                 "view":  "Front",
+                                                 "model":  "Mugares",
+                                                 "file":  "BoardProxy/Mugares_Night_Front.png"
+                                             },
+                                             {
+                                                 "samples":  [
+                                                                 {
+                                                                     "region":  "left_cheek",
+                                                                     "mean_rgb8":  [
+                                                                                       122.76,
+                                                                                       92.32,
+                                                                                       82.44
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       382,
+                                                                                       327
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  98.08
+                                                                 },
+                                                                 {
+                                                                     "region":  "right_hand",
+                                                                     "mean_rgb8":  [
+                                                                                       130.6,
+                                                                                       104.4,
+                                                                                       93.32
+                                                                                   ],
+                                                                     "center_xy":  [
+                                                                                       334,
+                                                                                       383
+                                                                                   ],
+                                                                     "mean_rec709_encoded":  109.17
+                                                                 }
+                                                             ],
+                                                 "lighting":  "Night",
+                                                 "view":  "ThreeQuarter",
+                                                 "model":  "Mugares",
+                                                 "file":  "BoardProxy/Mugares_Night_ThreeQuarter.png"
+                                             }
+                                         ],
+                             "camera":  {
+                                            "angles_degrees":  [
+                                                                   0,
+                                                                   35
+                                                               ],
+                                            "focal_length_mm":  48,
+                                            "height_above_target":  2.35,
+                                            "horizontal_distance":  5.25,
+                                            "tile_size":  2.1
+                                        },
+                             "material_override":  {
+                                                       "normal_strength":  0.35,
+                                                       "roughness":  0.9,
+                                                       "metallic":  0
+                                                   },
+                             "sample_method":  "5x5 mean of 8-bit rendered sRGB, top-left pixel coordinates, matching anatomical landmarks with positions adjusted for geometry.",
+                             "type":  "Blender reference render. Actual in-game scene and camera were unavailable."
+                         },
+    "visual_review":  {
+                          "confirmed":  [
+                                            "Readable smile and red eyes",
+                                            "Silver-pink waves and loop fringe",
+                                            "Grapevine crown and purple hanbok with gold embroidery",
+                                            "Thyrsus in left hand and extended right hand",
+                                            "Round pedestal with grape motifs"
+                                        ],
+                          "observed_generation_drift":  [
+                                                            "Some rear hair curls are bulkier and more angular. Fine embroidery and the arrangement of the grape relief differ slightly from the prior asset. The thyrsus remains legible."
+                                                        ]
+                      }
+}
