@@ -75,8 +75,12 @@ export const SOFT_CLAY_V1_ENJUNISOS = {
   sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#FAF4FC', ground: '#F1DEDF',
 };
 
+// 아프로도페 Candidate01 — 아트 AI 프리셋이 아직 없어 엔쥬니소스 납품값을 임시로 씀 (그림자만 분홍 계열로).
+//   아트 AI 가 ArtTune 프리셋을 주면 그 값으로 교체. 원본: art-src/characters/aphrodope/
+export const SOFT_CLAY_V1_APHRODOPE = { ...SOFT_CLAY_V1_ENJUNISOS, shadowColor: '#D2B0B6' };
+
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
-export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS };
+export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE };
 
 // 헤어 마스크 보정 (캐릭터 전용, 셰이더 프리셋 값과 별개) — 마스크 흰 곳의 최종 클레이 색을 밝기 유지 + 헤어 팔레트 색조로 바꿈.
 //   써파이스토스 ver.2: HairFix v3 JPG 는 그대로 두고 머리카락의 라벤더 얼룩만 지움 (아트 AI HairMask v1, 기획 승인 2026-12-03)

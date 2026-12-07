@@ -1,0 +1,64 @@
+﻿{
+    "asset":  "Aphrodope_Candidate01",
+    "source_task_id":  "01a25146-5040-729f-a055-c017ecfc6e0c",
+    "source_model_id":  "01a25147-74d2-774a-8772-97c3eaaf52b4",
+    "source_triangles":  8270,
+    "target_triangles":  8000,
+    "triangle_ceiling":  8999,
+    "source_rotation_degrees_in_blender":  -90.0,
+    "pbr_maps":  {
+                     "BaseColor.png":  [
+                                           1024,
+                                           1024
+                                       ],
+                     "Normal.png":  [
+                                        1024,
+                                        1024
+                                    ],
+                     "OcclusionRoughnessMetallic.png":  [
+                                                            1024,
+                                                            1024
+                                                        ]
+                 },
+    "rigging":  false,
+    "animation":  false,
+    "fbx":  {
+                "triangles":  7978,
+                "height":  1.9000001842097376,
+                "up":  "+Y",
+                "front":  "+Z",
+                "bottom_center_game_coordinates":  [
+                                                       0.0,
+                                                       -8.8388645735903992E-08,
+                                                       0.0
+                                                   ],
+                "max_mesh_origin_offset":  0.0
+            },
+    "glb":  {
+                "triangles":  7978,
+                "height":  1.899999976158142,
+                "up":  "+Y",
+                "front":  "+Z",
+                "bottom_center_game_coordinates":  [
+                                                       0.0,
+                                                       0.0,
+                                                       0.0
+                                                   ],
+                "max_mesh_origin_offset":  0.0
+            },
+    "game_base_color_jpg":  {
+                                "file":  "textures/BaseColor_Game.jpg",
+                                "width":  1024,
+                                "height":  1024,
+                                "bytes":  299951,
+                                "byte_ceiling":  350000,
+                                "encoder_quality":  95
+                            },
+    "direction_verification":  "Reopened GLB front render shows the face, shell in character left hand and front pedestal emblem. Blender front -Y/Z-up maps to delivery +Z/Y-up. Left/right labels follow the input sheet silhouettes.",
+    "visual_review":  {
+                          "pearl":  "Soft pink-cream glow painted in Base Color",
+                          "rear":  "Studio added a tassel behind the skirt and a shell accent to the rear of the pedestal",
+                          "laurel":  "Upper laurel leaf detail is largely carried by Base Color",
+                          "approval":  "Pending art approval"
+                      }
+}
