@@ -1,0 +1,429 @@
+﻿{
+    "asset":  "Aphrodope_Remodel_Fresh01",
+    "studio_task_id":  "01a25431-2d8e-7841-b972-1d79d1f3abe3",
+    "studio_model":  "Nexus-v1.0-20260214",
+    "static":  true,
+    "source_heading_adjustment_degrees":  -90.0,
+    "height_target_asset_units":  1.9,
+    "material_style":  {
+                           "reference":  "Local clay-style material settings",
+                           "roughness_target":  0.9,
+                           "metallic":  "Preserved from source atlas",
+                           "normal_map_intensity":  0.35
+                       },
+    "generation_face_limit_requested":  8000,
+    "triangle_target":  8000,
+    "triangle_limit":  8999,
+    "triangles":  7883,
+    "triangle_target_met":  true,
+    "files":  {
+                  "Models/Aphrodope_Remodel_Fresh01.fbx":  {
+                                                               "bytes":  3605820,
+                                                               "sha256":  "056c5a839f18f306b76cc4ad457c259973b4b87f0ecee9ce3a372a01b2774f94",
+                                                               "triangles":  7883,
+                                                               "meshes":  1,
+                                                               "materials":  1,
+                                                               "base_width_asset_units":  1.0782779455184937,
+                                                               "uv_layer_counts":  [
+                                                                                       1
+                                                                                   ],
+                                                               "pivot_at_world_origin":  true,
+                                                               "bounds_blender_z_up":  [
+                                                                                           [
+                                                                                               -0.6544031500816345,
+                                                                                               -0.5447162389755249,
+                                                                                               -8.7533990722477029E-08
+                                                                                           ],
+                                                                                           [
+                                                                                               0.568884551525116,
+                                                                                               0.6265168190002441,
+                                                                                               1.899999976158142
+                                                                                           ]
+                                                                                       ],
+                                                               "height_asset_units":  1.9000000636921328,
+                                                               "base_center_xy_offset":  [
+                                                                                             0.0,
+                                                                                             0.0
+                                                                                         ],
+                                                               "base_center_tolerance":  1E-05,
+                                                               "armatures":  0,
+                                                               "actions":  0,
+                                                               "fbx_axis_metadata":  {
+                                                                                         "UpAxis":  1,
+                                                                                         "UpAxisSign":  1,
+                                                                                         "FrontAxis":  2,
+                                                                                         "FrontAxisSign":  1
+                                                                                     },
+                                                               "embedded_png_dimensions":  [
+                                                                                               [
+                                                                                                   1024,
+                                                                                                   1024
+                                                                                               ],
+                                                                                               [
+                                                                                                   1024,
+                                                                                                   1024
+                                                                                               ],
+                                                                                               [
+                                                                                                   1024,
+                                                                                                   1024
+                                                                                               ],
+                                                                                               [
+                                                                                                   1024,
+                                                                                                   1024
+                                                                                               ]
+                                                                                           ],
+                                                               "material_property_connections":  [
+                                                                                                     "DiffuseColor",
+                                                                                                     "NormalMap",
+                                                                                                     "ReflectionFactor",
+                                                                                                     "ShininessExponent"
+                                                                                                 ]
+                                                           },
+                  "Models/Aphrodope_Remodel_Fresh01.glb":  {
+                                                               "bytes":  3925776,
+                                                               "sha256":  "b0c8b228a7e5751d4faa5d67366c9086a2421db76577ac1e406054eec79e7b8f",
+                                                               "triangles":  7883,
+                                                               "meshes":  1,
+                                                               "materials":  1,
+                                                               "base_width_asset_units":  1.0782779455184937,
+                                                               "uv_layer_counts":  [
+                                                                                       1
+                                                                                   ],
+                                                               "pivot_at_world_origin":  true,
+                                                               "bounds_blender_z_up":  [
+                                                                                           [
+                                                                                               -0.6544031500816345,
+                                                                                               -0.5447162389755249,
+                                                                                               0.0
+                                                                                           ],
+                                                                                           [
+                                                                                               0.568884551525116,
+                                                                                               0.6265166401863098,
+                                                                                               1.899999976158142
+                                                                                           ]
+                                                                                       ],
+                                                               "height_asset_units":  1.899999976158142,
+                                                               "base_center_xy_offset":  [
+                                                                                             0.0,
+                                                                                             0.0
+                                                                                         ],
+                                                               "base_center_tolerance":  1E-05,
+                                                               "armatures":  0,
+                                                               "actions":  0,
+                                                               "raw_glb_y_bounds":  [
+                                                                                        0,
+                                                                                        1.899999976158142
+                                                                                    ],
+                                                               "embedded_pbr_image_dimensions":  [
+                                                                                                     [
+                                                                                                         1024,
+                                                                                                         1024
+                                                                                                     ],
+                                                                                                     [
+                                                                                                         1024,
+                                                                                                         1024
+                                                                                                     ],
+                                                                                                     [
+                                                                                                         1024,
+                                                                                                         1024
+                                                                                                     ]
+                                                                                                 ]
+                                                           },
+                  "Textures/Aphrodope_Remodel_Fresh01_BaseColor.png":  {
+                                                                           "bytes":  1629699,
+                                                                           "sha256":  "affa32c707a5585c3a58820153eccc3735cb5537cdca36d736c38bc4a40bcbb2",
+                                                                           "dimensions":  [
+                                                                                              1024,
+                                                                                              1024
+                                                                                          ]
+                                                                       },
+                  "Textures/Aphrodope_Remodel_Fresh01_Metallic.png":  {
+                                                                          "bytes":  694119,
+                                                                          "sha256":  "4a850242e8d53c9ee721c72c37ec7e441d6826d8911ec5f5e2ff26f72da9c5f4",
+                                                                          "dimensions":  [
+                                                                                             1024,
+                                                                                             1024
+                                                                                         ]
+                                                                      },
+                  "Textures/Aphrodope_Remodel_Fresh01_MetallicRoughness.png":  {
+                                                                                   "bytes":  1069082,
+                                                                                   "sha256":  "4dd1a22bf01b91983096566f8af8c6548c852aec7387f853bb19db838b65494a",
+                                                                                   "dimensions":  [
+                                                                                                      1024,
+                                                                                                      1024
+                                                                                                  ]
+                                                                               },
+                  "Textures/Aphrodope_Remodel_Fresh01_Normal.png":  {
+                                                                        "bytes":  579017,
+                                                                        "sha256":  "d196076c943b4f50b477002804a539cffb06a6b235cb91c91c4b7190d3cb6c05",
+                                                                        "dimensions":  [
+                                                                                           1024,
+                                                                                           1024
+                                                                                       ]
+                                                                    },
+                  "Textures/Aphrodope_Remodel_Fresh01_Roughness.png":  {
+                                                                           "bytes":  437022,
+                                                                           "sha256":  "f3d697d0888e5fab19fcf575bf4db30416801d6881cd2cf085715e45bbd7bd25",
+                                                                           "dimensions":  [
+                                                                                              1024,
+                                                                                              1024
+                                                                                          ]
+                                                                       },
+                  "Preview/Aphrodope_Remodel_Fresh01_back.png":  {
+                                                                     "bytes":  623456,
+                                                                     "sha256":  "fd4c1ecc739b73825350b05b127a451c6446b2391a96da2eb2e9bf63deef8af0",
+                                                                     "dimensions":  [
+                                                                                        768,
+                                                                                        768
+                                                                                    ]
+                                                                 },
+                  "Preview/Aphrodope_Remodel_Fresh01_front.png":  {
+                                                                      "bytes":  723459,
+                                                                      "sha256":  "63a0113085bb5c8875923e3bef4c4f5518db247889279c268414c5f4e3dc387a",
+                                                                      "dimensions":  [
+                                                                                         768,
+                                                                                         768
+                                                                                     ]
+                                                                  },
+                  "Preview/Aphrodope_Remodel_Fresh01_left.png":  {
+                                                                     "bytes":  661538,
+                                                                     "sha256":  "43f1bd7963781392d63b337e2029a9bb5902f3e40ef7b416d8dfe52359ff7b73",
+                                                                     "dimensions":  [
+                                                                                        768,
+                                                                                        768
+                                                                                    ]
+                                                                 },
+                  "Preview/Aphrodope_Remodel_Fresh01_right.png":  {
+                                                                      "bytes":  645526,
+                                                                      "sha256":  "aa52bb55b42d46caac5d1f50fd5672cc3398b4290041c7ee7cf3d0861bfb5677",
+                                                                      "dimensions":  [
+                                                                                         768,
+                                                                                         768
+                                                                                     ]
+                                                                  },
+                  "Textures/Aphrodope_Remodel_Fresh01_BaseColor_Game.jpg":  {
+                                                                                "bytes":  287578,
+                                                                                "sha256":  "5819272c198507dec9ecdf3b85c4b823b56e26c119960affff84eff986343f24",
+                                                                                "dimensions":  [
+                                                                                                   1024,
+                                                                                                   1024
+                                                                                               ]
+                                                                            }
+              },
+    "art_review":  "Pending; rear ponytail and embroidery differ from the concept",
+    "axes":  {
+                 "up":  "+Y",
+                 "front":  "+Z"
+             },
+    "pivot_method":  "Center of lower pedestal band and minimum height",
+    "unverified_items":  [
+                             "Live game camera, engine lighting and exact Soft Clay preset",
+                             "Exact Studio account credit charge",
+                             "Hidden seams and internal connectivity",
+                             "Pearl emissive response in game"
+                         ],
+    "visual_review":  {
+                          "pose":  "Single visible left hand holding the single shell, right hand at waist, no duplicated arm or shell visible across four directions. Palm and shell rim distinguishable; fingers simplified.",
+                          "expression":  "Small smile and gray-tinted eyes visible. Blush is less distinct; face and waist hand appear paler than the concept under neutral reference light.",
+                          "ponytail":  "Large gray-white patches, thicker and less defined rear waves, and a loose hair lobe that partially covers the nape. Side/back differ from concept.",
+                          "dress":  "Front ivory jacket, rose skirt, rose and leaf motifs, tassel and round pedestal identifiable; rear embroidery soft and patchy.",
+                          "geometry":  "Shoes appear seated on pedestal, and no obvious detached pieces appear in the four images. Visible texture color discontinuities on ponytail and skirt; inner surfaces unverified.",
+                          "pearl":  "Visible painted highlight; no dedicated emissive response verified.",
+                          "disposition":  "Review candidate; visual changes await art review."
+                      },
+    "source_triangles":  7883,
+    "direction_review":  "Front and origin verified on reopened GLB and FBX, with front pedestal emblem and shell located at character left. Side image names match the concept labels.",
+    "art_source":  "C:/jurumarble/Aphrodope_Remodel_Concept.png.png",
+    "studio_model_id":  "01a25431-d659-7daa-add3-23dbbfaba207",
+    "board_reference":  {
+                            "status":  "Offline reference, no live game validation. Previous models excluded.",
+                            "setup":  "Same Blender neutral tile for front and 35-degree views, 48 mm lens, 5.25 unit horizontal offset, clay-like roughness 0.90, metallic 0 and normal strength 0.35. Local day and night light settings.",
+                            "daytime_skin_s_target":  0.35,
+                            "sampling":  "Per-channel median RGB and median HSV S over 7 by 7 pixel patches, top-left origin. Shell-side palm is small; shell rim can enter patch.",
+                            "samples":  [
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Day_Front.png",
+                                                "patch":  "left_cheek",
+                                                "pixel_center":  [
+                                                                     405,
+                                                                     324
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   196,
+                                                                   168,
+                                                                   157
+                                                               ],
+                                                "median_hsv_s":  0.199
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Day_Front.png",
+                                                "patch":  "shell_hand",
+                                                "pixel_center":  [
+                                                                     449,
+                                                                     373
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   122,
+                                                                   67,
+                                                                   51
+                                                               ],
+                                                "median_hsv_s":  0.582
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Day_Front.png",
+                                                "patch":  "waist_hand",
+                                                "pixel_center":  [
+                                                                     355,
+                                                                     399
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   183,
+                                                                   162,
+                                                                   149
+                                                               ],
+                                                "median_hsv_s":  0.1832
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Night_Front.png",
+                                                "patch":  "left_cheek",
+                                                "pixel_center":  [
+                                                                     405,
+                                                                     324
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   129,
+                                                                   113,
+                                                                   113
+                                                               ],
+                                                "median_hsv_s":  0.126
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Night_Front.png",
+                                                "patch":  "shell_hand",
+                                                "pixel_center":  [
+                                                                     449,
+                                                                     373
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   73,
+                                                                   41,
+                                                                   37
+                                                               ],
+                                                "median_hsv_s":  0.4932
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Night_Front.png",
+                                                "patch":  "waist_hand",
+                                                "pixel_center":  [
+                                                                     355,
+                                                                     399
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   120,
+                                                                   109,
+                                                                   107
+                                                               ],
+                                                "median_hsv_s":  0.096
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Day_ThreeQuarter.png",
+                                                "patch":  "left_cheek",
+                                                "pixel_center":  [
+                                                                     389,
+                                                                     324
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   204,
+                                                                   133,
+                                                                   118
+                                                               ],
+                                                "median_hsv_s":  0.43
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Day_ThreeQuarter.png",
+                                                "patch":  "shell_hand",
+                                                "pixel_center":  [
+                                                                     414,
+                                                                     387
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   132,
+                                                                   61,
+                                                                   35
+                                                               ],
+                                                "median_hsv_s":  0.7045
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Day_ThreeQuarter.png",
+                                                "patch":  "waist_hand",
+                                                "pixel_center":  [
+                                                                     331,
+                                                                     389
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   191,
+                                                                   169,
+                                                                   155
+                                                               ],
+                                                "median_hsv_s":  0.1823
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Night_ThreeQuarter.png",
+                                                "patch":  "left_cheek",
+                                                "pixel_center":  [
+                                                                     389,
+                                                                     324
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   136,
+                                                                   89,
+                                                                   83
+                                                               ],
+                                                "median_hsv_s":  0.3986
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Night_ThreeQuarter.png",
+                                                "patch":  "shell_hand",
+                                                "pixel_center":  [
+                                                                     414,
+                                                                     387
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   81,
+                                                                   37,
+                                                                   23
+                                                               ],
+                                                "median_hsv_s":  0.6806
+                                            },
+                                            {
+                                                "file":  "BoardProxy/Candidate01_Night_ThreeQuarter.png",
+                                                "patch":  "waist_hand",
+                                                "pixel_center":  [
+                                                                     331,
+                                                                     389
+                                                                 ],
+                                                "size":  7,
+                                                "median_rgb":  [
+                                                                   125,
+                                                                   113,
+                                                                   112
+                                                               ],
+                                                "median_hsv_s":  0.1024
+                                            }
+                                        ]
+                        },
+    "studio_input":  "Single new front crop from art source; no prior candidate used as source, target, or comparison",
+    "comparison":  "Comparison/Concept_vs_Fresh01_4Views.png",
+    "studio_paid_generation_submissions":  1
+}
