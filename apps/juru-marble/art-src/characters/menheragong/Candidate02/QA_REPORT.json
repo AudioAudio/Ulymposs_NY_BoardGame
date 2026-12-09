@@ -1,0 +1,57 @@
+﻿{
+    "model_id":  "01a25be3-9cc9-7a7f-8bc6-2d1ebe8fade6",
+    "blender":  "4.5.17 LTS",
+    "triangles":  {
+                      "glb":  997760,
+                      "fbx":  997760
+                  },
+    "glb":  {
+                "blender_import":  "passed after local Meshopt decoding",
+                "delivery":  "original Meshopt-compressed export",
+                "embedded_images":  [
+                                        "basecolor",
+                                        "normal",
+                                        "metallic-roughness"
+                                    ],
+                "texture_resolution":  2048
+            },
+    "fbx":  {
+                "blender_import":  "passed",
+                "embedded_images":  [
+                                        "basecolor",
+                                        "normal",
+                                        "metallic",
+                                        "roughness"
+                                    ],
+                "texture_resolution":  2048
+            },
+    "art":  {
+                "status":  "reviewed_with_findings",
+                "verified":  [
+                                 "cheek contact",
+                                 "staff grip",
+                                 "four-view silhouette"
+                             ],
+                "findings":  [
+                                 "Thin protruding surfaces on the top of the beret and at the underside of the pedestal.",
+                                 "The pedestal has blue trim but the concept\u0027s pedestal ornament is absent."
+                             ]
+            },
+    "shader":  {
+                   "syntax":  "passed",
+                   "render":  "not inspected"
+               },
+    "runtime":  {
+                    "triangles":  7950,
+                    "texture_resolution":  1024,
+                    "height":  1.899,
+                    "blender_import":  "passed",
+                    "four_view_render":  "reviewed",
+                    "pedestal":  "integrated in mesh",
+                    "findings":  [
+                                     "Beret and base protrusions remain.",
+                                     "Pedestal peacock ornament is missing.",
+                                     "Some faceting and eye texture distortion remain after simplification."
+                                 ]
+                }
+}

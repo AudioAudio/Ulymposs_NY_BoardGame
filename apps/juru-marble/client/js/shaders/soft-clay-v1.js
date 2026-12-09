@@ -87,8 +87,16 @@ export const SOFT_CLAY_V1_MENHERAGONG = {
   sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#F3F6FF', ground: '#F0E8E5',
 };
 
+// 멘헤라공 Candidate02 — 아트 AI Soft Clay Preset v2 (2026-12-09, 더 부드럽고 매트하게). bg·tile 은 미리보기용이라 뺌
+export const SOFT_CLAY_V1_MENHERAGONG_V2 = {
+  shadingMix: 1, ambK: 0.83, sunK: 0.22, toonAmt: 0.06, bands: 3, th: 0.11, soft: 0.26, wrap: 0.49,
+  shadowColor: '#CEC8DC', shadowStr: 0.085, rimK: 0.04, rimPow: 3.2, rimColor: '#FFF4EE', rimLitOnly: true,
+  outline: 0, outlineColor: '#4A2C2A', texBright: 1.05, texSat: 0.84,
+  sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#F5F7FF', ground: '#F3ECE8',
+};
+
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
-export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE, aphrodope_v2: SOFT_CLAY_V1_APHRODOPE, menheragong: SOFT_CLAY_V1_MENHERAGONG };
+export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE, aphrodope_v2: SOFT_CLAY_V1_APHRODOPE, menheragong: SOFT_CLAY_V1_MENHERAGONG, menheragong_c02: SOFT_CLAY_V1_MENHERAGONG_V2 };
 
 // 헤어 마스크 보정 (캐릭터 전용, 셰이더 프리셋 값과 별개) — 마스크 흰 곳의 최종 클레이 색을 밝기 유지 + 헤어 팔레트 색조로 바꿈.
 //   써파이스토스 ver.2: HairFix v3 JPG 는 그대로 두고 머리카락의 라벤더 얼룩만 지움 (아트 AI HairMask v1, 기획 승인 2026-12-03)
