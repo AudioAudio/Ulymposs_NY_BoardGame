@@ -1,0 +1,14 @@
+{
+  "jpeg": {
+    "file": "aphrodope_basecolor_color_review.jpg",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 328688,
+    "sha256": "5bb782e4fb79202138ca4b7d5c5b3dbadb6d78c79e7e174d31e21c3d407b7823",
+    "quality": 90
+  },
+  "source_jpeg_git_blob": "8ce9f7657e91d1f8a4cc95534364973a5891862b",
+  "changed_pixels_threshold_5": 863844,
+  "style_reference": "Aphrodope_Remodel_Concept.png.png",
+  "shader": "SOFT_CLAY_V1_APHRODOPE unchanged"
+}
