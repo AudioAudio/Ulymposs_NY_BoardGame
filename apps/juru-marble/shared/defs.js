@@ -49,6 +49,7 @@ export const CHARACTERS = {
   enjunisos: { name: '엔쥬니소스', color: '#F3E2DE', accent: '#D9A62E', hanbok: '#F6EBD0', skirt: '#6E1F4A', modelUrl: 'assets/characters/enjunisos/enjunisos.json', portraitUrl: 'assets/characters/enjunisos/enjunisos_portrait.jpg' },
   aphrodope: { name: '아프로도페', color: '#F6D9D6', accent: '#D9A62E', hanbok: '#F6EBD6', skirt: '#B8304F', modelUrl: 'assets/characters/aphrodope/aphrodope.json', portraitUrl: 'assets/characters/aphrodope/aphrodope_portrait.jpg', hidden: true }, // 숨김(기획 결정 2026-12-08): ver2 로 교체, 파일은 남김
   aphrodope_v2: { name: '아프로도페', color: '#F6D9D6', accent: '#D9A62E', hanbok: '#F6EBD6', skirt: '#C2405E', modelUrl: 'assets/characters/aphrodope_v2/aphrodope_v2.json', portraitUrl: 'assets/characters/aphrodope_v2/aphrodope_v2_portrait.jpg' },
+  menheragong: { name: '멘헤라공', color: '#F2D3DF', accent: '#D9A62E', hanbok: '#F7E6D6', skirt: '#2A1F7A', modelUrl: 'assets/characters/menheragong/menheragong.json', portraitUrl: 'assets/characters/menheragong/menheragong_portrait.jpg' },
 };
 // 게임에서 고를 수 있는 캐릭터 (hidden: true 는 저장소에만 남기고 선택·배정에서 제외)
 export const CHARACTER_IDS = Object.keys(CHARACTERS).filter((id) => !CHARACTERS[id].hidden);

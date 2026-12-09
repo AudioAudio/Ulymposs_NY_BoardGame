@@ -79,8 +79,16 @@ export const SOFT_CLAY_V1_ENJUNISOS = {
 //   아트 AI 가 ArtTune 프리셋을 주면 그 값으로 교체. 원본: art-src/characters/aphrodope/
 export const SOFT_CLAY_V1_APHRODOPE = { ...SOFT_CLAY_V1_ENJUNISOS, shadowColor: '#D2B0B6' };
 
+// 멘헤라공 Candidate01 — 아트 AI ArtTune v1 납품값 (포세르키돈 기반, 2026-12-09). 원본: art-src/characters/menheragong/
+export const SOFT_CLAY_V1_MENHERAGONG = {
+  shadingMix: 1, ambK: 0.81, sunK: 0.24, toonAmt: 0.08, bands: 3, th: 0.12, soft: 0.22, wrap: 0.46,
+  shadowColor: '#C5C1D5', shadowStr: 0.1, rimK: 0.045, rimPow: 3.2, rimColor: '#FFF3ED', rimLitOnly: true,
+  outline: 0, outlineColor: '#4a2c2a', texBright: 1.04, texSat: 0.86,
+  sunAz: -30, sunEl: 50, sun: '#FFF1DA', sky: '#F3F6FF', ground: '#F0E8E5',
+};
+
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
-export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE, aphrodope_v2: SOFT_CLAY_V1_APHRODOPE };
+export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE, aphrodope_v2: SOFT_CLAY_V1_APHRODOPE, menheragong: SOFT_CLAY_V1_MENHERAGONG };
 
 // 헤어 마스크 보정 (캐릭터 전용, 셰이더 프리셋 값과 별개) — 마스크 흰 곳의 최종 클레이 색을 밝기 유지 + 헤어 팔레트 색조로 바꿈.
 //   써파이스토스 ver.2: HairFix v3 JPG 는 그대로 두고 머리카락의 라벤더 얼룩만 지움 (아트 AI HairMask v1, 기획 승인 2026-12-03)

@@ -1,0 +1,361 @@
+{
+  "models": {
+    "glb": {
+      "bytes": 3524008,
+      "sha256": "235148cd2f2c45e20f8a1a1c82e6299623487b410c4a7641788be140bdd97743",
+      "triangles": 7582,
+      "mesh_triangles": {
+        "Menheragong_Statue": 6893,
+        "Menheragong_Pedestal": 689
+      },
+      "height": 1.899999976158142,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "pedestal_floor": 0.0,
+      "pedestal_floor_center_xz_blender_xy": [
+        0.0,
+        0.0
+      ],
+      "pedestal_deck": 0.20703105628490448,
+      "feet_min_by_side_relative_to_deck": {
+        "negative_x": -3.1054019927978516e-05,
+        "positive_x": -3.1054019927978516e-05
+      },
+      "matched_contact_vertices_by_x_side": [
+        29,
+        19
+      ],
+      "forward_blender": "-Y",
+      "up_blender": "+Z",
+      "rigged": false,
+      "animated": false,
+      "raw_glb_y_bounds": [
+        0,
+        1.899999976158142
+      ],
+      "embedded_image_dimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "fbx": {
+      "bytes": 3702572,
+      "sha256": "b8dbcc4d690911ba3d7a3a1034fbaf3592f3b183aa923e49d889dcdc658ba022",
+      "triangles": 7582,
+      "mesh_triangles": {
+        "Menheragong_Pedestal": 689,
+        "Menheragong_Statue": 6893
+      },
+      "height": 1.9000000556166512,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "pedestal_floor": -7.945850910573427e-08,
+      "pedestal_floor_center_xz_blender_xy": [
+        0.0,
+        0.0
+      ],
+      "pedestal_deck": 0.2070310413837433,
+      "feet_min_by_side_relative_to_deck": {
+        "negative_x": -3.108382225036621e-05,
+        "positive_x": -3.106892108917236e-05
+      },
+      "matched_contact_vertices_by_x_side": [
+        25,
+        15
+      ],
+      "forward_blender": "-Y",
+      "up_blender": "+Z",
+      "rigged": false,
+      "animated": false,
+      "axis_metadata": {
+        "UpAxis": 1,
+        "UpAxisSign": 1,
+        "FrontAxis": 2,
+        "FrontAxisSign": 1,
+        "CoordAxis": 0,
+        "CoordAxisSign": 1
+      },
+      "fbx_version": 7400,
+      "embedded_png_dimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "material_property_connections": [
+        "DiffuseColor",
+        "NormalMap",
+        "ReflectionFactor",
+        "ShininessExponent"
+      ]
+    }
+  },
+  "textures": {
+    "Menheragong_Candidate01_BaseColor.png": {
+      "bytes": 1409881,
+      "sha256": "10bd1091a198df053f102d59e6935e8574b3a49421d2713fe150398e369adc25",
+      "width": 1024,
+      "height": 1024
+    },
+    "Menheragong_Candidate01_BaseColor_Game.jpg": {
+      "bytes": 332592,
+      "sha256": "9f6c9357c2480470f948f109db10a54734eabfe3479eb137eba8b48c6f7bb797",
+      "width": 1024,
+      "height": 1024
+    },
+    "Menheragong_Candidate01_Metallic.png": {
+      "bytes": 731928,
+      "sha256": "7dc77689c7c91357e8b60edb6ef3a2a721a9e33dc781cfbac7fef308c4e99d0c",
+      "width": 1024,
+      "height": 1024
+    },
+    "Menheragong_Candidate01_MetallicRoughness.png": {
+      "bytes": 1403566,
+      "sha256": "375d2836375413ff51fec4b6f90c8c2b2dd830fe27cceae3afd1266ebb3183e0",
+      "width": 1024,
+      "height": 1024
+    },
+    "Menheragong_Candidate01_Normal.png": {
+      "bytes": 477106,
+      "sha256": "b5fac13b53a393531b90dd6056f56cae034327bd76b3c25614caa4adf507f262",
+      "width": 1024,
+      "height": 1024
+    },
+    "Menheragong_Candidate01_Roughness.png": {
+      "bytes": 827839,
+      "sha256": "111185e77f4ab74aa7b5a395ed00d6bcc1f0b6a465f0c7d8823489a4f304e2a7",
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "asset": "Menheragong_Candidate01",
+  "status": "candidate_ready_for_in_game_review",
+  "coordinates": {
+    "up": "+Y",
+    "front": "+Z",
+    "pivot": "bottom center of pedestal"
+  },
+  "orientation_verification": {
+    "source_rotation_blender_z_degrees": -90,
+    "matching_front_evidence": "Front-facing glasses, cheek pose and pedestal peacock in the normalized GLB; the same geometry and facing reimported from FBX.",
+    "fbx": "Native Y-up axis metadata, reimported front -Y in Blender, equivalent to +Z in game coordinates."
+  },
+  "studio": {
+    "model_version": "v3.1-20260211",
+    "generation_task": "01a25b27-6602-7dd6-90cf-e80dcb017fd5",
+    "model_id": "01a25b2b-055c-7a05-96be-fba180143579",
+    "source_glb_export": "01a25b2b-ff17-780d-a9c9-87f826947004",
+    "paid_generation_submissions": 1,
+    "reference_credit_estimate": 30,
+    "actual_credit_charge": null,
+    "options": {
+      "family": "hd",
+      "geometry_quality": "standard",
+      "quad": false,
+      "face_limit": 8000,
+      "texture": true,
+      "texture_quality": "standard",
+      "pbr": true,
+      "delight": true
+    },
+    "inputs": {
+      "back": {
+        "filename": "back.png",
+        "sha256": "7c46e6dc136ebedde0568b1c44ae2256e6d6b9221d5314d0aa8163c7069d7002"
+      },
+      "front": {
+        "filename": "front.png",
+        "sha256": "08ff87cba0af26ad17bd789257506827472d1e7be9024a94c03ff54840a53368"
+      },
+      "left": {
+        "filename": "left.png",
+        "sha256": "acc45214a05366085bb475b34b9c9c61b7281585319289d3322eee7796db8cb4"
+      },
+      "right": {
+        "filename": "right.png",
+        "sha256": "195fefced0d8f9ab614389ff833a30673ee436dc5a27c8036ade15e2b1281dd9"
+      }
+    },
+    "source_triangles": 7720
+  },
+  "game": {
+    "repository": "AudioAudio/Ulymposs_NY_BoardGame",
+    "commit": "2d106ee905bbb79ea9b5b1afd593765e4a81c6b0",
+    "shader": "apps/juru-marble/client/js/shaders/soft-clay-v1.js",
+    "loader": "apps/juru-marble/client/js/characters.js:186–238",
+    "shader_material_mode": 4,
+    "runtime_maps": [
+      "Base Color JPG"
+    ],
+    "runtime_geometry": [
+      "positions",
+      "mesh normals",
+      "UV",
+      "indices"
+    ],
+    "unused_delivery_pbr_maps": [
+      "Normal",
+      "Roughness",
+      "Metallic"
+    ],
+    "comparison_presets": {
+      "Poserkidon": "SOFT_CLAY_V1_POSERKIDON",
+      "ArtemisJeong": "SOFT_CLAY_V1_ARTEMISJEONG",
+      "Menheragong": "SOFT_CLAY_V1_POSERKIDON (local reference only)"
+    },
+    "preset_values": {
+      "poserkidon": {
+        "shadingMix": 1,
+        "ambK": 0.79,
+        "sunK": 0.25,
+        "toonAmt": 0.08,
+        "bands": 3,
+        "th": 0.12,
+        "soft": 0.22,
+        "wrap": 0.45,
+        "shadowColor": "#BFC0DC",
+        "shadowStr": 0.1,
+        "rimK": 0.045,
+        "rimPow": 3.2,
+        "rimColor": "#FFF3ED",
+        "rimLitOnly": true,
+        "outline": 0,
+        "outlineColor": "#4a2c2a",
+        "texBright": 1.02,
+        "texSat": 0.91,
+        "sunAz": -30,
+        "sunEl": 50,
+        "sun": "#FFF1DA",
+        "sky": "#F3F6FF",
+        "ground": "#EFE1E5"
+      },
+      "artemisjeong": {
+        "shadingMix": 1,
+        "ambK": 0.8,
+        "sunK": 0.25,
+        "toonAmt": 0.08,
+        "bands": 3,
+        "th": 0.12,
+        "soft": 0.22,
+        "wrap": 0.43,
+        "shadowColor": "#C3AEB8",
+        "shadowStr": 0.1,
+        "rimK": 0.045,
+        "rimPow": 3.2,
+        "rimColor": "#FFF3ED",
+        "rimLitOnly": true,
+        "outline": 0,
+        "outlineColor": "#4a2c2a",
+        "texBright": 1.02,
+        "texSat": 0.9,
+        "sunAz": -30,
+        "sunEl": 50,
+        "sun": "#FFF1DA",
+        "sky": "#FFF7F4",
+        "ground": "#EEDCD9"
+      },
+      "menheragong": {
+        "shadingMix": 1,
+        "ambK": 0.79,
+        "sunK": 0.25,
+        "toonAmt": 0.08,
+        "bands": 3,
+        "th": 0.12,
+        "soft": 0.22,
+        "wrap": 0.45,
+        "shadowColor": "#BFC0DC",
+        "shadowStr": 0.1,
+        "rimK": 0.045,
+        "rimPow": 3.2,
+        "rimColor": "#FFF3ED",
+        "rimLitOnly": true,
+        "outline": 0,
+        "outlineColor": "#4a2c2a",
+        "texBright": 1.02,
+        "texSat": 0.91,
+        "sunAz": -30,
+        "sunEl": 50,
+        "sun": "#FFF1DA",
+        "sky": "#F3F6FF",
+        "ground": "#EFE1E5"
+      }
+    },
+    "shader_and_lighting_modified": false,
+    "comparison_reference_assets": "Existing local Poserkidon and ArtemisJeong delivery GLB and game JPG, converted with the game's glb-to-mesh tool. Asset bytes were not matched against the live game.",
+    "comparison_camera": {
+      "source": "client/js/board.js follow camera and shared/board-data.json node 1",
+      "tile_id_reference": 1,
+      "eye_relative_to_piece": [
+        0,
+        11.5,
+        12.65
+      ],
+      "target_relative_to_piece": [
+        0,
+        1,
+        0
+      ],
+      "vertical_fov_radians": 0.75,
+      "piece_yaw_degrees": [
+        0,
+        -45
+      ],
+      "rendering": "Local CPU reference of game shader equations and fixed world.js day/night values on a shared neutral 4×4 tile. Equal native pixel scale, cropped without resizing."
+    },
+    "in_game_capture": "incomplete",
+    "capture_blocker": "The isolated WebGL comparison harness in headless Chrome timed out before a frame could be collected. Full board sessions and production rendering were not verified."
+  },
+  "art_review": {
+    "reference_points": [
+      "four color views",
+      "hero illustration",
+      "top view",
+      "costume/detail insets",
+      "standalone peacock pedestal",
+      "final volume silhouette"
+    ],
+    "poses_and_silhouette": "Character right hand supports cheek and character left hand holds the blue jewel staff. Removed a second spur fused to the staff near the grip. Rounded hair, sleeves, and skirt retain visible side and rear volume.",
+    "pedestal": "Separate mesh with peacock graphic transferred from the standalone pedestal inset. Graphic and figure face +Z together. Both contact rims checked after both imports.",
+    "day": "Purple-blue eyes and thin eyewear read front-facing. Skin is warm peach with stronger warmth than the concept in the cheeks. Pink beret separates from hair chiefly by the rim and silhouette.",
+    "night": "The eye and glasses contrast drops in three-quarter view. The staff occludes part of the near side. Blue skirt and teal feather motifs still separate. Gold and gemstone read as color accents in Base Color.",
+    "concept_differences": [
+      "Gold embroidery, peacock graphic, snowflake and buckles are simplified.",
+      "Hair waves, glasses rims and staff silhouette are coarser than the illustration.",
+      "The concept's faceted gemstone highlights are softer on the generated model. The game material does not sample the supplied PBR maps.",
+      "Some shadow contrast remains in the Base Color at folds and under the beret after Studio Remove Lighting."
+    ],
+    "not_verified": [
+      "full game WebGL screenshots on the production tile",
+      "live day/night material read and final expression approval",
+      "Studio account-specific charge reconciliation"
+    ]
+  }
+}
