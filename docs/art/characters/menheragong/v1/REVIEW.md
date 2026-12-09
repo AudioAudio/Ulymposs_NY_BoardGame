@@ -44,3 +44,11 @@
 ## 남은 일
 - 초상화 원화 (기획/아트) → 받으면 교체
 - 얼굴 피부 색조(H)·밝기(V) 목표 미달 → 필요하면 아트 AI 텍스처 SkinTone 후속
+
+## 2026-12-09 ArtTune v1 정식 ZIP (`Menheragong_Candidate01_ArtTune_v1.zip`) 비교
+- ZIP 안의 `Runtime/menheragong.json` (423,341 B, SHA-256 `2d69dbd1…efc827`) 으로 교체. 꼭짓점·노멀·UV·인덱스 값은 배포본(62a1d37, 개발 쪽 변환)과 **완전히 같음** (최대 차이 0, 직렬화만 다름).
+- 텍스처 JPG·셰이더 프리셋·GLB 원본·개발 프롬프트 모두 이전 납품과 동일 (해시 일치).
+- 같은 카메라 낮/밤 정면·3/4·뒤 렌더 비교: 캐릭터 픽셀 차이 0 (차이는 흔들리는 배경 나무뿐). → `screenshots/09_deployed_vs_arttune_v1_zip.jpg`
+- ZIP 의 CHANGELOG·QA_REPORT_v1·프리셋·SHA256SUMS 는 `art-src/characters/menheragong/Candidate01/ArtTune_v1/` 에 보관.
+- 초상화: 기획이 준 원화 시트(`art-src/characters/menheragong/Menheragong_Concept.png`) 왼쪽 '컨셉 아트(정면 메인)' 얼굴 크롭 256² 로 교체. → `screenshots/10_portrait_select.jpg`
+- 참고: 원화는 머리가 연한 라벤더·흰색인데 3D 텍스처는 분홍 쪽 (베레모도 원화가 더 연보라). 필요하면 헤어 텍스처 후속으로.

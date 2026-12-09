@@ -6,4 +6,4 @@
   → 1파트(Statue+Pedestal 통합), 7,582 tris, 5,791 verts, 422,811 B (아트 쪽 423,341 B 와 직렬화 차이만 있음, 수치 동일).
 - `menheragong_basecolor.jpg` = `Menheragong_Candidate01_BaseColor_Game.jpg` 그대로 (1024², 332,592 B, SHA-256 9f6c9357…b7bb797).
 - Soft Clay: `SOFT_CLAY_V1_MENHERAGONG` = 아트 AI ArtTune v1 납품값 (포세르키돈 기반).
-- 초상화 `menheragong_portrait.jpg`: 원화 미납품 → 임시로 정면 미리보기 얼굴 크롭 (256²). 원화가 오면 교체.
+- 초상화 `menheragong_portrait.jpg`: 원화 시트(`../Menheragong_Concept.png` = 멘헤라공 원화) 왼쪽 컨셉 아트(정면 메인) 얼굴 크롭 256² (2026-12-09).

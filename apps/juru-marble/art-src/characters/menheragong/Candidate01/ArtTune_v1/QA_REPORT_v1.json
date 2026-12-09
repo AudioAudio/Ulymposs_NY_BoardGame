@@ -1,0 +1,91 @@
+{
+  "version": "Candidate01_ArtTune_v1",
+  "status": "ready_for_developer_in_game_review_not_final_approved",
+  "source_zip_sha256": "a7911732dd9e0eed30c59c1d9219a11bbbb9d7aadcc2f820c257170c37140e05",
+  "source_hash_checks": {
+    "Menheragong_Candidate01.glb": true,
+    "Menheragong_Candidate01.fbx": true,
+    "Menheragong_Candidate01_BaseColor_Game.jpg": true,
+    "Menheragong_Candidate01_BaseColor.png": true,
+    "Menheragong_Candidate01_MetallicRoughness.png": true,
+    "Menheragong_Candidate01_Roughness.png": true,
+    "Menheragong_Candidate01_Normal.png": true,
+    "Menheragong_Candidate01_Metallic.png": true
+  },
+  "geometry": {
+    "triangles": 7582,
+    "vertices": 5791,
+    "parts": 1,
+    "source_meshes": 2,
+    "materials": 1,
+    "bounds_min": [
+      -0.6215,
+      0.0,
+      -0.6181
+    ],
+    "bounds_max": [
+      0.6151,
+      1.9,
+      0.495
+    ],
+    "degenerate_triangles_after_rounding": 0,
+    "uv_range": [
+      0.0,
+      1.0
+    ],
+    "height": 1.9,
+    "front": "+Z",
+    "up": "+Y",
+    "pivot": "pedestal bottom center",
+    "conversion": "Python reproduction of repository glb-to-mesh.js for identity-transform nodes; same grouping and rounding, no topology edit"
+  },
+  "texture": {
+    "resolution": [
+      1024,
+      1024
+    ],
+    "bytes": 332592,
+    "sha256": "9f6c9357c2480470f948f109db10a54734eabfe3479eb137eba8b48c6f7bb797",
+    "identical_to_source_game_jpg": true
+  },
+  "runtime": {
+    "mesh_bytes": 423341,
+    "mesh_sha256": "2d69dbd1e0016f2aca1284ae2dadaee17bf4c12c93282bdfca6b1c9777efc827",
+    "total_bytes": 755933,
+    "budget_bytes": 1000000
+  },
+  "preset": {
+    "shadingMix": 1,
+    "ambK": 0.81,
+    "sunK": 0.24,
+    "toonAmt": 0.08,
+    "bands": 3,
+    "th": 0.12,
+    "soft": 0.22,
+    "wrap": 0.46,
+    "shadowColor": "#C5C1D5",
+    "shadowStr": 0.1,
+    "rimK": 0.045,
+    "rimPow": 3.2,
+    "rimColor": "#FFF3ED",
+    "rimLitOnly": true,
+    "outline": 0,
+    "outlineColor": "#4a2c2a",
+    "texBright": 1.04,
+    "texSat": 0.86,
+    "sunAz": -30,
+    "sunEl": 50,
+    "sun": "#FFF1DA",
+    "sky": "#F3F6FF",
+    "ground": "#F0E8E5"
+  },
+  "preview": "CPU orthographic comparison of actual geometry, bilinear JPG samples, game softClay equation, day env=1; excludes WebGL, mipmap, scene fog, antialias and world lighting",
+  "limitations": [
+    "No live game or GPU FPS verification; source night images use baseline preset only.",
+    "FBX hash verified; independent FBX import not performed.",
+    "Hair and beret pink cast is baked into the delivered Base Color; no skin or hair texture changes.",
+    "Cheek contact, glasses geometry and near-side staff occlusion require close in-game views.",
+    "Original ZIP reports headless WebGL timeout.",
+    "No GitHub write or commit."
+  ]
+}
