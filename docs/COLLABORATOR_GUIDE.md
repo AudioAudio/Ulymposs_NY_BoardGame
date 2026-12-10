@@ -178,6 +178,7 @@ npm run offline           # http://localhost:8787 — 최종 서버와 같은 �
 - 개발 쪽은 에셋의 모양·색·스타일이나 연출 방향을 임의로 바꾸지 마세요. 필요한 에셋·연출은 아트 디렉터에게 요청합니다. 간단한 충돌에서는 아트 쪽 변경이 우선입니다 (2장).
 - **메인 아트 컨셉:** [`docs/art/main-concept/README.md`](art/main-concept/README.md) 의 두 이미지(타이틀·로비 화면)가 게임 전체의 비주얼 기준입니다 — 눈 내린 한옥 마을, 한복 입은 클레이/봉제인형 질감의 동물 친구들, 파스텔 조각보·원목·한지 크림 팔레트, 둥근 UI. 모든 에셋·UI·연출은 이 컨셉을 중심에 두고 만들고, 개발 쪽도 임시 도형·UI 색을 고를 때 이 팔레트를 따릅니다.
 - **에셋 예산(폴리곤·텍스처): [`docs/art/ASSET_BUDGET.md`](art/ASSET_BUDGET.md)** — 캐릭터 6명 동시 기준, 지금 보드의 건물·소품을 하나씩 교체할 때의 항목별 상한.
+- **캐릭터 제작 규약: [`docs/art/character-production/README.md`](art/character-production/README.md)** — 원화 AI(01) → 리소스 요청 AI(02) → PowerShell Codex·Tripo(03) → 개발 AI 게임 적용·인게임 검수(04) 순서와 납품 규격·승인 절차를 정한 **필수 규약**입니다. 캐릭터 신규 제작·색 보정·재생성·게임 반영은 모두 이 규약을 따르고, 예외가 필요하면 적용 전에 오디오에게 확인합니다.
 - 에셋 파일도 `main` 에 `art:` 커밋으로 올립니다. (파일명·머티리얼 이름 규칙은 아트 디렉터와 정해서 문서로 추가 예정)
 - 캐릭터 교체 지점: `shared/defs.js` 의 `CHARACTERS[].modelUrl`, `client/js/characters.js` 의 `Character` 인터페이스(`root`, `setAnim(name)`, `update(dt)`).
 
