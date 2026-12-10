@@ -1,0 +1,13 @@
+{
+  "changed_pixels": 271850,
+  "total_pixels": 1048576,
+  "outside_mask_changed_pixels_in_png": 0,
+  "color_edit": "Geometry-limited UV mask and chroma range for white hair. JPEG re-encoding can affect pixels beyond PNG mask.",
+  "unchanged_glb_attribute_and_index_buffers": true,
+  "outside_png_mask_jpg": {
+    "pixels": 776726,
+    "changed_pixels": 41019,
+    "mean_abs_channel_delta_8bit": 0.08111054176977038,
+    "max_abs_channel_delta_8bit": 21
+  }
+}

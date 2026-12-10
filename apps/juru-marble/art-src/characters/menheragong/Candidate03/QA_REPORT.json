@@ -1,0 +1,654 @@
+{
+  "candidate": "Menheragong_Candidate03",
+  "game_id": "menheragong",
+  "status": "재작업",
+  "standards": {
+    "registered_commit": "03e6876f688a7c9fc3a010aaaf87b3472a5bb9e1",
+    "checked_main_commit": "379cc4dee0484a6505525981ce53a2e711dde083"
+  },
+  "input_zip": {
+    "path": "C:\\jurumarble\\Menheragong_Concept_Handoff.zip",
+    "bytes": 2589037,
+    "sha256": "4a348b4f769f6589e849418e9077a1bb6b3e7c250b8b3819781360c5e65bab82"
+  },
+  "input_notes": "Approved color views. Original pixels and orientation preserved with padding. Main art on approved sheet used for face reference.",
+  "tripo": {
+    "model_version": "v3.5-20261108",
+    "family": "hd",
+    "geometry_quality": "standard",
+    "face_limit_requested": 7500,
+    "quad": false,
+    "generate_parts": false,
+    "texture": true,
+    "pbr": true,
+    "texture_quality": "standard",
+    "delight": true,
+    "paid_generation_submissions": 1,
+    "estimated_studio_credits": 40,
+    "actual_studio_charge": null,
+    "task_id": "01a25fb9-3f84-7dfb-9dfa-8f16015b0f79",
+    "model_id": "01a25fbb-2d38-7d79-849f-296407b46f3f",
+    "glb_export_id": "01a25fbb-8eb4-776d-a87a-ea6c78ac1316",
+    "source_export": {
+      "path": "C:\\jurumarble\\.menheragong-candidate03-work\\source.glb",
+      "bytes": 744508,
+      "sha256": "516f7a70b338207c9f9a28e4573b399131d75bfc3e9cbbcd6366ce9bd56ba0a8",
+      "triangles": 7388,
+      "imported_vertices": 5706,
+      "meshes": 1,
+      "materials": 1,
+      "height": 1.0,
+      "floor": 0.0,
+      "base_center_blender_xy": [
+        0.0108642578125,
+        -0.0025482177734375
+      ],
+      "object_origins": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rigged": false,
+      "animated": false
+    }
+  },
+  "conversion": {
+    "tool": "apps/juru-marble/tools/glb-to-mesh.js at checked main commit",
+    "arguments": "--height 1.9 --yaw 0 --keep-origin --texture menheragong_basecolor.jpg",
+    "local_postprocess": "Blender 4.5.16: decode meshopt, rotate -90 degrees around Blender Z, normalize height and base center, UV color correction, reopen both exports.",
+    "coordinates": "Game +Y up, +Z front. Blender equivalent +Z up, -Y front. FBX Y-up export. Front identified by face and pedestal peacock."
+  },
+  "glb_and_fbx": {
+    "glb": {
+      "triangles": 7388,
+      "imported_vertices": 5719,
+      "meshes": 1,
+      "materials": 1,
+      "height": 1.899999976158142,
+      "floor": 0.0,
+      "base_center_blender_xy": [
+        2.9802322387695312e-08,
+        2.9802322387695312e-08
+      ],
+      "object_origins": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rigged": false,
+      "animated": false,
+      "loaded_images": [
+        {
+          "name": "Menheragong_Candidate03_source_basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Menheragong_Candidate03_source_normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Menheragong_Candidate03_source_rm",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        }
+      ],
+      "bytes": 3142784,
+      "sha256": "34c485b7531493efb717ea0a075e8138e3f40c809cb40180e6e1ac6d98413a50"
+    },
+    "fbx": {
+      "triangles": 7388,
+      "imported_vertices": 5719,
+      "meshes": 1,
+      "materials": 1,
+      "height": 1.900000015737433,
+      "floor": -3.9579290955771285e-08,
+      "base_center_blender_xy": [
+        2.9802322387695312e-08,
+        2.9802322387695312e-08
+      ],
+      "object_origins": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rigged": false,
+      "animated": false,
+      "loaded_images": [
+        {
+          "name": "BaseColor.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Metallic.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Normal.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Roughness.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        }
+      ],
+      "axis_metadata": {
+        "UpAxis": 1,
+        "UpAxisSign": 1,
+        "FrontAxis": 2,
+        "FrontAxisSign": 1,
+        "CoordAxis": 0,
+        "CoordAxisSign": 1
+      },
+      "fbx_version": 7400,
+      "bytes": 2880652,
+      "sha256": "8a2f0920de4da80c157e54ede4202fb163186702dbac77c736d08ed7de92076f"
+    }
+  },
+  "art_pbr_texture_dimensions": {
+    "BaseColor.png": [
+      1024,
+      1024
+    ],
+    "Metallic.png": [
+      1024,
+      1024
+    ],
+    "MetallicRoughness.png": [
+      1024,
+      1024
+    ],
+    "Normal.png": [
+      1024,
+      1024
+    ],
+    "Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "runtime": {
+    "triangles": 7388,
+    "vertices_with_uv_seams": 5719,
+    "parts": 1,
+    "materials": 1,
+    "height": 1.9,
+    "total_bytes": 720116,
+    "jpg": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 304707,
+      "sha256": "0d2aea178e656cb8a083030b063ac30f8ac273c4c513acbee93ed5911dacb411"
+    }
+  },
+  "color_fix": {
+    "changed_pixels": 271850,
+    "total_pixels": 1048576,
+    "outside_mask_changed_pixels_in_png": 0,
+    "color_edit": "Geometry-limited UV mask and chroma range for white hair. JPEG re-encoding can affect pixels beyond PNG mask.",
+    "unchanged_glb_attribute_and_index_buffers": true,
+    "outside_png_mask_jpg": {
+      "pixels": 776726,
+      "changed_pixels": 41019,
+      "mean_abs_channel_delta_8bit": 0.08111054176977038,
+      "max_abs_channel_delta_8bit": 21
+    }
+  },
+  "game": {
+    "build_commit": "379cc4dee0484a6505525981ce53a2e711dde083",
+    "launcher": "npm run offline -- --node --fast",
+    "method": "Stock game model viewer, tile 2, candidate runtime files served at exact runtime paths via browser request override; original game rendering and loaders.",
+    "preset": "CHARACTER_SHADERS.menheragong = SOFT_CLAY_V1_MENHERAGONG; mode 4",
+    "camera": {
+      "tile": 2,
+      "fixed_yaw_offset_radians": 0.48,
+      "board_distance": 15,
+      "board_pitch_radians": 0.9,
+      "board_target_offset_y": 1,
+      "detail_distance": 5.5,
+      "detail_pitch_radians": 0.12,
+      "detail_target_offset_y": 0.95,
+      "angles_degrees": [
+        0,
+        45,
+        90,
+        -90,
+        180
+      ],
+      "angle_method": "rotate piece with camera fixed",
+      "lighting": [
+        "day",
+        "night"
+      ]
+    },
+    "baseline": {
+      "path": "apps/juru-marble/client/assets/characters/menheragong/",
+      "version": "Candidate01 ArtTune v1 (historical integration 6f9dc98)",
+      "menheragong.json": {
+        "bytes": 423341,
+        "sha256": "2d69dbd1e0016f2aca1284ae2dadaee17bf4c12c93282bdfca6b1c9777efc827"
+      },
+      "menheragong_basecolor.jpg": {
+        "bytes": 332592,
+        "sha256": "9f6c9357c2480470f948f109db10a54734eabfe3479eb137eba8b48c6f7bb797"
+      }
+    },
+    "comparisons": {
+      "candidate01": "Main ArtTune v1. Same tile, camera, light and preset.",
+      "candidate02": "Raw diagnostic renders relabeled to observed orientation. Candidate02 has larger open eyes, rounder glasses and more uniform waves. Candidate03 follows the approved relaxed eye expression and carries the pedestal peacock. ArtTune/ColorFix application on raw C02 unverified.",
+      "jeuls_and_sseopaistos": "Same game scene, their registered Soft Clay presets, round mass and texture comparator."
+    },
+    "observed": {
+      "candidate01": {
+        "tile": 2,
+        "base": [
+          4.73,
+          0.32,
+          28.75
+        ],
+        "front": 0.16350418794175134,
+        "mode": [
+          4
+        ],
+        "tex": [
+          true
+        ],
+        "info": {
+          "tris": 7582,
+          "parts": 1,
+          "h": 1.9,
+          "kb": 413
+        }
+      },
+      "jeuls": {
+        "tile": 2,
+        "base": [
+          4.73,
+          0.32,
+          28.75
+        ],
+        "front": 0.16350418794175134,
+        "mode": [
+          4
+        ],
+        "tex": [
+          true
+        ],
+        "info": {
+          "tris": 7936,
+          "parts": 1,
+          "h": 1.9,
+          "kb": 610
+        }
+      },
+      "sseopaistos": {
+        "tile": 2,
+        "base": [
+          4.73,
+          0.32,
+          28.75
+        ],
+        "front": 0.16350418794175134,
+        "mode": [
+          4
+        ],
+        "tex": [
+          true
+        ],
+        "info": {
+          "tris": 7960,
+          "parts": 1,
+          "h": 1.9,
+          "kb": 476
+        }
+      },
+      "candidate03": {
+        "tile": 2,
+        "base": [
+          4.73,
+          0.32,
+          28.75
+        ],
+        "front": 0.16350418794175134,
+        "mode": [
+          4
+        ],
+        "tex": [
+          true
+        ],
+        "info": {
+          "tris": 7388,
+          "parts": 1,
+          "h": 1.9,
+          "kb": 406
+        }
+      }
+    }
+  },
+  "inspection": {
+    "technical": "통과",
+    "art": "재작업",
+    "game_loader": "통과",
+    "game_visual": "재작업",
+    "pose": "Right hand meets right cheek and left hand holds the staff. Both feet visually meet the pedestal; rear view shows hair depth.",
+    "art_defects": [
+      {
+        "evidence": "Preview/face_cheek_glasses.png",
+        "area": "Glasses and lids",
+        "finding": "Polygonal rims and faceted eyelid contours depart from the round, soft approved design."
+      },
+      {
+        "evidence": "Game/candidate03_detail_back.png",
+        "area": "Hair waves",
+        "finding": "Pink-purple cast and some tonal transitions remain under Soft Clay."
+      },
+      {
+        "evidence": "Preview/feet_pedestal.png",
+        "area": "Front skirt hem and pedestal ring",
+        "finding": "Small dark crease/break below the gold leaf motif; ring shows faceting."
+      },
+      {
+        "evidence": "Game/candidate03_night_three_quarter.png",
+        "area": "Face",
+        "finding": "At board distance the silhouette and staff read, while the small smile and eye expression are weak, especially at night."
+      }
+    ],
+    "tests": {
+      "simulation": "통과 (기준 빌드)",
+      "reconnect": "통과 (기준 빌드)",
+      "offline": "통과 (후보 적용 복사본)",
+      "asset_report": "통과 (후보 적용 복사본)",
+      "cloudflare": "통과 (기준 빌드). 작업 폴더 캐시와 Wrangler 설정을 사용한 Cloudflare 재실행 성공."
+    },
+    "unverified": [
+      "Studio account-specific final credit debit",
+      "Full turn-camera playthrough with candidate",
+      "Production deployment"
+    ],
+    "candidate03_previous_arttune_or_colorfix_imported": false
+  },
+  "release": {
+    "art_approved": false,
+    "game_integration_approved": false,
+    "production_deployed": false,
+    "archive_use": "개발 AI 검토용 재작업 후보"
+  },
+  "files": {
+    "Comparison/BaseColor_before.jpg": {
+      "bytes": 301989,
+      "sha256": "2daaac1cb2dd1503d627f4d25feef6a1c140625888f9316d9e1198b47eeb50f8"
+    },
+    "Comparison/BaseColor_before.png": {
+      "bytes": 1314795,
+      "sha256": "7e038b371d20e1185217571393b4d62afdf042ec96160663414b421ed0154921"
+    },
+    "Comparison/BaseColor_change_mask.png": {
+      "bytes": 15898,
+      "sha256": "ee07393428d2e08acddcdd24e17ac9a6d463bcfbde0242e52851f5d2a172a9d3"
+    },
+    "Comparison/Blender_after_front.png": {
+      "bytes": 578535,
+      "sha256": "f1ea5b705490ddd93cb1b2df96f0fbec716979f014559f0e7fe07f196682286e"
+    },
+    "Comparison/Blender_before_front.png": {
+      "bytes": 578223,
+      "sha256": "3547010ab6ff6738d3cc1815fd4122e0a6b524b7e343a2433d307f83d74ee982"
+    },
+    "Comparison/Candidate02_reference_back.png": {
+      "bytes": 329442,
+      "sha256": "7ecdc240394056d8f1b17a98cce4f9dd158b1a0de7e7cd82ab4373559a94cf85"
+    },
+    "Comparison/Candidate02_reference_front.png": {
+      "bytes": 389868,
+      "sha256": "c6d04e049195e57689fc131f7cae83b3e6edd3017fcd9c2857aed1f15415e8af"
+    },
+    "Comparison/Candidate02_reference_left.png": {
+      "bytes": 352793,
+      "sha256": "fd6d82ca91a3e15ca504d955552e73c1fa8749760797b5a32a88b03305b5a57e"
+    },
+    "Comparison/Candidate02_reference_right.png": {
+      "bytes": 343119,
+      "sha256": "b5261f44a1743f22f8b208d779cb1ad973159c283892a949aa5265b9651a7b7d"
+    },
+    "Comparison/color_changes.json": {
+      "bytes": 471,
+      "sha256": "fec4992fd04d2aed3822841acf396552d0e5badcd4b2dab31670caef1516041b"
+    },
+    "Comparison/Game_A_B_day.png": {
+      "bytes": 124306,
+      "sha256": "5de157e34475a7351d413ce88b5c5eb82f11fda7512734ce52d828a710b1dc12"
+    },
+    "Comparison/Game_A_B_night.png": {
+      "bytes": 109590,
+      "sha256": "0b28d98809cd10688674f6c678a17792b1a407384e2eab78110b923bfe20b1bf"
+    },
+    "DEVELOPER_HANDOFF.md": {
+      "bytes": 1861,
+      "sha256": "dd34cb26137aba84c55aac7ce4c9567e57a21d1969ca60b70eaf1163f986e847"
+    },
+    "Game/candidate-asset-report.log": {
+      "bytes": 6684,
+      "sha256": "3fa15fe3cbc8d6e83632f1a4c406c406ba0f78f17ae44b87ef0841f96169956c"
+    },
+    "Game/candidate-offline-test.log": {
+      "bytes": 470,
+      "sha256": "bc8196ebfaf780626e58a0d9b9efa64fdb5ed85008fc4e11b6798b16a8394e7c"
+    },
+    "Game/candidate01_day_front.png": {
+      "bytes": 178320,
+      "sha256": "391a2ef51b614091543a38cb2ea0949154c119e550c6c0ecd18b259bb3077c06"
+    },
+    "Game/candidate01_day_three_quarter.png": {
+      "bytes": 178580,
+      "sha256": "792857a8f8f8d0bec141f73ee48252e642403c1ef0370e334d018cdccb0ebd36"
+    },
+    "Game/candidate01_detail_back.png": {
+      "bytes": 276189,
+      "sha256": "f6df32b16cda4e113933c4cedf168aea812b72b1f2faace4b26a242b96f12ba0"
+    },
+    "Game/candidate01_detail_front.png": {
+      "bytes": 310889,
+      "sha256": "91eb019752f6d643828c1b7e75a2ff08136e103cbd851a26a3ab031ea1711ea9"
+    },
+    "Game/candidate01_detail_left.png": {
+      "bytes": 287368,
+      "sha256": "349cc986be38b5d4576f698ac7bd3215b945355d36d94e7c9b8bfafa3388c5f5"
+    },
+    "Game/candidate01_detail_right.png": {
+      "bytes": 279797,
+      "sha256": "de8e6cfcc57b7f4ca1317ab1a0e7f55d464150a001d8194a5b5e7154599431d3"
+    },
+    "Game/candidate01_face.png": {
+      "bytes": 416698,
+      "sha256": "95ee2fafe03a3169514871fa3c4d6d9a41dd11b6a78779bc9a01a68663231681"
+    },
+    "Game/candidate01_night_front.png": {
+      "bytes": 151015,
+      "sha256": "c92abfe3af28850852da3957df7820accbd60201e8fcfb87e49061eb271e40be"
+    },
+    "Game/candidate01_night_three_quarter.png": {
+      "bytes": 150294,
+      "sha256": "2c96407abda909cc8e719fb6e3a695ec5919a2ea45212d8a8159472db74f2f73"
+    },
+    "Game/candidate03_day_front.png": {
+      "bytes": 181012,
+      "sha256": "d79ae822d58c09d66d9ad0012ea342d50a2e06a85c758bedaa0952737ecf0d7a"
+    },
+    "Game/candidate03_day_three_quarter.png": {
+      "bytes": 180358,
+      "sha256": "8d1a9814ec40891bcb5e195ba92d6783d4f3debc8425a576092ce4b265e9daaf"
+    },
+    "Game/candidate03_detail_back.png": {
+      "bytes": 287878,
+      "sha256": "73c458c9e0515f0ca70bef6ca647347df5b27fbbd87bd009f7b7b16663189675"
+    },
+    "Game/candidate03_detail_front.png": {
+      "bytes": 318711,
+      "sha256": "7a1aa0d15f3a456e930a7bb3140949f6965151d2153ccef5988d4e947a23022e"
+    },
+    "Game/candidate03_detail_left.png": {
+      "bytes": 292968,
+      "sha256": "15b947feea550b540c5469770df1e0d6e716fcc1ac09b34c4c1683bdeaee52c7"
+    },
+    "Game/candidate03_detail_right.png": {
+      "bytes": 281171,
+      "sha256": "926e31d217215a2a0f2d11532390b890020838c75473a90d3253e0c77a08c862"
+    },
+    "Game/candidate03_face.png": {
+      "bytes": 442211,
+      "sha256": "98f1d90a71639ac5ce62a49fece2ff0e113054c57e103bdbb02cdbcc2f7fc9bc"
+    },
+    "Game/candidate03_night_front.png": {
+      "bytes": 152871,
+      "sha256": "66aeca43bc4537e99c1ec4bc879bd0aecd04a5ace7f1bf5ae46293df1ef21307"
+    },
+    "Game/candidate03_night_three_quarter.png": {
+      "bytes": 152515,
+      "sha256": "798bb75394d948aae1bc2bb11e63e4a473c91e43fecdf0b95b14bcc960c4b417"
+    },
+    "Game/game-capture.json": {
+      "bytes": 5842,
+      "sha256": "917e261660ab9b5c8a1b309d9cfc47fed150fddeb3f181e547e462d3a2cfc18e"
+    },
+    "Game/jeuls_day_detail.png": {
+      "bytes": 292119,
+      "sha256": "4a24b91e6793234cf95a565747fb27f2952044e708a791c19356d8f6e5ee3425"
+    },
+    "Game/jeuls_day_front.png": {
+      "bytes": 179838,
+      "sha256": "d73e0d536fd99a764b0f4eaed7bb5fc635211319049b7ba1db536313139a99fa"
+    },
+    "Game/sseopaistos_day_detail.png": {
+      "bytes": 318110,
+      "sha256": "cd272dbfd0ce3f8c373e842be517f0ac36c4f4713c162bd353bd6a0d84996b46"
+    },
+    "Game/sseopaistos_day_front.png": {
+      "bytes": 181957,
+      "sha256": "8c7b6a2c12ecec2d3f70c6ed316eed30f6411515f6ba52e4178ad9ddb2a610aa"
+    },
+    "Inputs/back.png": {
+      "bytes": 130227,
+      "sha256": "4bab63730cb173f34efa1a1e38056d562683a764183d7c4a7813518aa47064ba"
+    },
+    "Inputs/front.png": {
+      "bytes": 158905,
+      "sha256": "3d977779b729b85effe36c2f3090200e7aa3a5209b894a7200a2007fb980b64c"
+    },
+    "Inputs/left.png": {
+      "bytes": 132141,
+      "sha256": "b0b51b343d4d085efcec3cbb64f523eed8f269974c4910ed174f63fbea560e41"
+    },
+    "Inputs/multiview-preview.png": {
+      "bytes": 560950,
+      "sha256": "fcd538ec573195d6f9cd436722ebe7872b7d7c76862d323c20c7df9dd1b54263"
+    },
+    "Inputs/right.png": {
+      "bytes": 140145,
+      "sha256": "7e9e1afd9091c182bce61d71de7c5ff39d8806fc59fb24ead5deac9d66daeda5"
+    },
+    "Models/Menheragong_Candidate03.fbx": {
+      "bytes": 2880652,
+      "sha256": "8a2f0920de4da80c157e54ede4202fb163186702dbac77c736d08ed7de92076f"
+    },
+    "Models/Menheragong_Candidate03.glb": {
+      "bytes": 3142784,
+      "sha256": "34c485b7531493efb717ea0a075e8138e3f40c809cb40180e6e1ac6d98413a50"
+    },
+    "Preview/back.png": {
+      "bytes": 513380,
+      "sha256": "262bdcadd2fbb0fb019bd8699d95d307979c7bf96d08eb48ebba7a96972dc00b"
+    },
+    "Preview/face_cheek_glasses.png": {
+      "bytes": 607152,
+      "sha256": "fc05eec0644e6030360b54517986562c4487b24f2e4331ac87fb80889d13caeb"
+    },
+    "Preview/feet_pedestal.png": {
+      "bytes": 598137,
+      "sha256": "fb1750e4a079574b662988194ebb2b2985464f9c77749b5336ae733caf4f0a8a"
+    },
+    "Preview/front.png": {
+      "bytes": 578535,
+      "sha256": "f1ea5b705490ddd93cb1b2df96f0fbec716979f014559f0e7fe07f196682286e"
+    },
+    "Preview/left.png": {
+      "bytes": 527502,
+      "sha256": "949f1a25b4ffc32a3bab1b973bc7202a4a6d26237e9b20a2d39701c9e5c4aefc"
+    },
+    "Preview/right.png": {
+      "bytes": 508371,
+      "sha256": "5e40a7a8c3bf11e7357f2c2d449dfc0a77a7ca83550b77a0b44579f4cf65ec0b"
+    },
+    "Preview/staff_grip.png": {
+      "bytes": 669267,
+      "sha256": "1f129bd93ea2034421b2e3220432ff1e77ff24d39aae4a70a6022538c50e2dad"
+    },
+    "Preview/three_quarter.png": {
+      "bytes": 576984,
+      "sha256": "ea25d499a15c9e5d3fd0037dc09abee91ba0eaebabb98d4aafd8e0e7ca58a634"
+    },
+    "Runtime/menheragong.json": {
+      "bytes": 415409,
+      "sha256": "fd7bed7b3968818f010338fbd03b858884d68dc9b2cad9f8f8a33f529761871c"
+    },
+    "Runtime/menheragong_basecolor.jpg": {
+      "bytes": 304707,
+      "sha256": "0d2aea178e656cb8a083030b063ac30f8ac273c4c513acbee93ed5911dacb411"
+    },
+    "Source/Tripo_export.glb": {
+      "bytes": 744508,
+      "sha256": "516f7a70b338207c9f9a28e4573b399131d75bfc3e9cbbcd6366ce9bd56ba0a8"
+    },
+    "Textures/BaseColor.png": {
+      "bytes": 1353353,
+      "sha256": "5f8510b6a117677d728ba2382440cdb197e37fe8854e394ff3755402bbcf0767"
+    },
+    "Textures/Metallic.png": {
+      "bytes": 420185,
+      "sha256": "81bea00f39e2fb218d8d72f8fc8c24b561688c978745cc088edc34d261ff3142"
+    },
+    "Textures/MetallicRoughness.png": {
+      "bytes": 1134705,
+      "sha256": "324461c1e0df843340aa29c0f1cece764fc7e6d6527feca73fac73c840bb89ef"
+    },
+    "Textures/Normal.png": {
+      "bytes": 407415,
+      "sha256": "e9f96c31132b6ed831e3403022e097795505a1330698ce43f81fa970fa20b062"
+    },
+    "Textures/Roughness.png": {
+      "bytes": 420958,
+      "sha256": "1b6c67d49cd5e3ba32404304894583e752076d1628025ecc5d188e8585f6d954"
+    }
+  }
+}
