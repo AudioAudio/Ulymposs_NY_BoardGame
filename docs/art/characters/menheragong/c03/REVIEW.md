@@ -30,3 +30,8 @@ C03 은 규격(삼각형 ≤8,000, 정점 ≤6,000, 1MB, JPG ≤350KB) 모두 �
 
 ## 테스트
 npm run check 통과, asset-report 정상. SwiftShader 렌더 (실제 GPU 미검수).
+
+## 2026-12-10 밝기 조정 (오디오: 얼굴·안경은 새 원화대로 의도된 변경, 전체 톤만 포세르키돈처럼 밝게)
+- C03 전용 프리셋 `SOFT_CLAY_V1_MENHERAGONG_C03` = C01 프리셋 + texBright 1.10, ambK 0.86, shadowStr 0.07, wrap 0.50 (후보 C).
+- 근접 정면, 캐릭터 픽셀(배경 차이 마스크) 평균 밝기: 포세르키돈 낮 159.5 / 밤 71.9 · C03 기존 147.4 / 69.0 · **C 160.7 / 75.3** · D(1.15) 169.3 / 79.1 (머리가 하얗게 날아감).
+- 텍스처·메시는 그대로. → `screenshots/06_brightness_candidates.jpg`, `07_lineup_pos_C3.jpg`
