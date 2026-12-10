@@ -35,3 +35,8 @@ npm run check 통과, asset-report 정상. SwiftShader 렌더 (실제 GPU 미검
 - C03 전용 프리셋 `SOFT_CLAY_V1_MENHERAGONG_C03` = C01 프리셋 + texBright 1.10, ambK 0.86, shadowStr 0.07, wrap 0.50 (후보 C).
 - 근접 정면, 캐릭터 픽셀(배경 차이 마스크) 평균 밝기: 포세르키돈 낮 159.5 / 밤 71.9 · C03 기존 147.4 / 69.0 · **C 160.7 / 75.3** · D(1.15) 169.3 / 79.1 (머리가 하얗게 날아감).
 - 텍스처·메시는 그대로. → `screenshots/06_brightness_candidates.jpg`, `07_lineup_pos_C3.jpg`
+
+## 2026-12-10 최종 적용 (오디오 승인: "C03 으로 적용하고 메인에 배포")
+- 게임 ID `menheragong` = Candidate03 메시(fd7bed7b…) + ColorFix v1 JPG(36c884c7…) + 프리셋 `SOFT_CLAY_V1_MENHERAGONG_C03`(C). 이전 C01 런타임은 art-src 에만 보관 (main 6f9dc98 에서 추적 가능).
+- `menheragong_c03` 임시 ID 삭제, `menheragong_c02` 는 hidden (파일 유지).
+- 초상화: 오디오가 준 C03 일러스트(`art-src/characters/menheragong/Menheragong_C03_Illustration.png` = C03 원화) 얼굴 크롭 256², 20,688 B. → `roster-compare/04_select_final_portrait.jpg`

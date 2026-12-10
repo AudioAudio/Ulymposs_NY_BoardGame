@@ -20,7 +20,6 @@ const SPECIES = {
   aphrodope: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
   aphrodope_v2: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
   menheragong: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
-  menheragong_c03: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
   menheragong_c02: { ears: 'none', fur: '#FFE3D2', inner: '#FFE3D2', muzzle: '#FFE3D2' }, // 사람 캐릭터 — 3D 모델을 못 불러올 때만 보이는 대체 도형
 };
 
