@@ -15,6 +15,7 @@ SOOP 스트리머 술방용 온라인 3D 파티 보드게임 (주루마블). 작
 - 서버 권한 원칙: 주사위·이동·코인·순위는 서버가 결정.
 - 비밀 정보·`node_modules`·`dist` 커밋 금지, 승인 없이 실제 배포 금지.
 - **SOOP 로그인·Open API·Chat SDK·후원 연동 작업 전에는 반드시 [docs/SOOP_Developers_Guide.md](docs/SOOP_Developers_Guide.md) 를 먼저 읽고 따르세요.** `client_secret` 은 서버(Cloudflare Worker 의 secret)에서만 쓰고, 클라이언트 코드·저장소에는 절대 넣지 않습니다.
+- **캐릭터 제작 규약: [docs/art/character-production/README.md](docs/art/character-production/README.md)** — 캐릭터 원화·Tripo 3D 제작·게임 적용·인게임 검수는 모두 이 규약(README + 역할별 01~04 문서)을 따릅니다. 개발 AI(Claude) 는 특히 [04-game-integration.md](docs/art/character-production/04-game-integration.md) 의 A/B 검수·회신·반영 절차를 지킵니다. 규약과 다르게 진행해야 하면 먼저 오디오에게 확인합니다.
 - **아트 작업(에셋·캐릭터·보드·미니게임 무대·UI·연출) 전에는 반드시 [docs/art/main-concept/README.md](docs/art/main-concept/README.md) 를 먼저 보세요.** 그 폴더의 두 이미지(타이틀·로비)가 메인 아트 컨셉이며, 모든 아트 작업의 중심 기준입니다.
 - 역할: **아트 디렉터 = 전체 디렉팅(비주얼·연출·분위기) + 아트/에셋**, **오디오 = 기획 + 기술(규칙·밸런스·아키텍처·서버) + 개발 검수·큰 충돌 판단**. 개발 쪽은 두 결정을 구현하며, 에셋·연출 방향을 임의로 바꾸지 않습니다.
 - 사용자와는 한국어로 소통.
