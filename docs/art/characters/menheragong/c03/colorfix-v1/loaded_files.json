@@ -1,0 +1,26 @@
+{
+ "assets/characters/menheragong_c03/menheragong.json": {
+  "bytes": 415409,
+  "sha256": "fd7bed7b3968818f010338fbd03b858884d68dc9b2cad9f8f8a33f529761871c"
+ },
+ "assets/characters/_c03b/menheragong.json": {
+  "bytes": 415409,
+  "sha256": "fd7bed7b3968818f010338fbd03b858884d68dc9b2cad9f8f8a33f529761871c"
+ },
+ "assets/characters/poserkidon/poserkidon.json": {
+  "bytes": 471050,
+  "sha256": "926db78ca0ba1fa70f986a490b6340943538dabe91790ce1e22f23d3405472a4"
+ },
+ "assets/characters/_c03b/menheragong_basecolor.jpg": {
+  "bytes": 313430,
+  "sha256": "36c884c7bd424865aa9bdaf1bd029d5df8ef5938a7ce2add08ec883c9c82cfa5"
+ },
+ "assets/characters/poserkidon/poserkidon_basecolor.jpg": {
+  "bytes": 284752,
+  "sha256": "624e0b75cf18e2b0527f674b956070f1fc5d806fc63ec931305448933620255e"
+ },
+ "assets/characters/menheragong_c03/menheragong_basecolor.jpg": {
+  "bytes": 304707,
+  "sha256": "0d2aea178e656cb8a083030b063ac30f8ac273c4c513acbee93ed5911dacb411"
+ }
+}
