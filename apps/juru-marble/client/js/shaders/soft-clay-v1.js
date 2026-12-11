@@ -99,12 +99,12 @@ export const SOFT_CLAY_V1_MENHERAGONG_V2 = {
 //   texBright 1.04→1.10, ambK 0.81→0.86, shadowStr 0.10→0.07, wrap 0.46→0.50. 낮 평균 밝기 147→161 (포세르키돈 160)
 export const SOFT_CLAY_V1_MENHERAGONG_C03 = { ...SOFT_CLAY_V1_MENHERAGONG, texBright: 1.10, ambK: 0.86, shadowStr: 0.07, wrap: 0.50 };
 
-// 아테나율 Candidate01 — ArtTune v1 (아트 AI 검수 후보, 2026-12-11). 피부 마스크 없이 기존 Soft Clay 값만 조정.
+// 아테나율 Candidate01 — ArtTune v2 (아트 AI 검수 후보, 2026-12-11). 피부 마스크 없이 곡면 양감과 명암 대비를 조정.
 export const SOFT_CLAY_V1_ATHENAYUL = {
   ...SOFT_CLAY_V1_ENJUNISOS,
-  ambK: 0.83, sunK: 0.29, texBright: 1.06, texSat: 0.84,
-  shadowColor: '#D2BFC1', shadowStr: 0.08, wrap: 0.48,
-  toonAmt: 0.06, soft: 0.26,
+  ambK: 0.81, sunK: 0.36, texBright: 1.08, texSat: 0.80,
+  shadowColor: '#C5B8C9', shadowStr: 0.09, wrap: 0.37,
+  toonAmt: 0.04, soft: 0.30, rimK: 0.065, rimPow: 2.8,
 };
 
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
