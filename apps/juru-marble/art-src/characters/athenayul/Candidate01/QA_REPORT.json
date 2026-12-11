@@ -1,0 +1,597 @@
+{
+  "candidate": "Athenayul_Candidate01",
+  "game_id_proposed": "athenayul",
+  "art_decision": "???",
+  "standards_commit": "03e6876f688a7c9fc3a010aaaf87b3472a5bb9e1",
+  "checked_main_commit": "bcf3b8ef4d8afcf4f73f0333b14795ed38719476",
+  "approved_concept": {
+    "path": "C:\\jurumarble\\Athenayul_Concept.png",
+    "bytes": 2700807,
+    "sha256": "1fa645831f883b0a8dc9c8bb520c37cef4f3cc9344cdf7caafdd139a5f2991b2"
+  },
+  "input_selection": "Native pixel crops of labeled color turnaround, pedestal bottom y=268 in 250×285, padding only, no flip.",
+  "tripo": {
+    "task_id": "01a263ce-d656-7152-a291-49c83dbab7b8",
+    "model_version": "v3.5-20261108",
+    "family": "hd",
+    "geometry_quality": "standard",
+    "face_limit": 7400,
+    "quad": false,
+    "generate_parts": false,
+    "texture": true,
+    "pbr": true,
+    "texture_quality": "standard",
+    "delight": true,
+    "generation_submissions": 1,
+    "estimated_studio_credits": 40,
+    "actual_charge": null,
+    "model_id": "01a263d0-c53a-7bd3-b6ba-7e0e923e3a7f",
+    "glb_export_task_id": "01a263d1-1e9c-7926-9f0b-f3b5052881c8",
+    "glb_export_id": "01a263d1-2a62-7a2b-895b-33b4016f841d",
+    "source_mesh_measurements": {
+      "triangles": 7078,
+      "imported_vertices": 5296,
+      "meshes": 1,
+      "materials": 1,
+      "height": 1.0,
+      "floor": 0.0,
+      "base_center_blender_xy": [
+        0.032073974609375,
+        -0.00067138671875
+      ],
+      "object_origins": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rigged": false,
+      "animated": false
+    },
+    "archive_source": "Source/Tripo_export.glb"
+  },
+  "conversion": {
+    "tool": "tools/glb-to-mesh.js",
+    "commit": "bcf3b8ef4d8afcf4f73f0333b14795ed38719476",
+    "arguments": "--height 1.9 --yaw 0 --keep-origin --texture athenayul_basecolor.jpg",
+    "normalized_heading_blender_z_degrees": -90,
+    "axis": "Game +Y up, +Z front; Blender +Z up, -Y front; pedestal lower center pivot.",
+    "texture_encoding": "Blender PBR extraction, JPG q90 or lower to meet cap"
+  },
+  "glb_and_fbx": {
+    "glb": {
+      "triangles": 7078,
+      "imported_vertices": 5296,
+      "meshes": 1,
+      "materials": 1,
+      "height": 1.899999976158142,
+      "floor": 0.0,
+      "base_center_blender_xy": [
+        2.9802322387695312e-08,
+        2.9802322387695312e-08
+      ],
+      "object_origins": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rigged": false,
+      "animated": false,
+      "loaded_images": [
+        {
+          "name": "Athenayul_Candidate01_source_basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Athenayul_Candidate01_source_normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Athenayul_Candidate01_source_rm",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        }
+      ],
+      "bytes": 2906004,
+      "sha256": "116f344f8b697f6d306998094fc89a85835fb8a0cdf1d1e4c0d930b4e2dbc1c7"
+    },
+    "fbx": {
+      "triangles": 7078,
+      "imported_vertices": 5296,
+      "meshes": 1,
+      "materials": 1,
+      "height": 1.900000040811321,
+      "floor": -6.465317881065857e-08,
+      "base_center_blender_xy": [
+        2.9802322387695312e-08,
+        2.9802322387695312e-08
+      ],
+      "object_origins": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rigged": false,
+      "animated": false,
+      "loaded_images": [
+        {
+          "name": "BaseColor.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Metallic.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Normal.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Roughness.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        }
+      ],
+      "axis_metadata": {
+        "UpAxis": 1,
+        "UpAxisSign": 1,
+        "FrontAxis": 2,
+        "FrontAxisSign": 1,
+        "CoordAxis": 0,
+        "CoordAxisSign": 1
+      },
+      "fbx_version": 7400,
+      "bytes": 2656924,
+      "sha256": "5739e81356fb903f1945c97263658c530492a086f1ae75cf2ee815f192aa5908"
+    }
+  },
+  "runtime": {
+    "triangles": 7078,
+    "vertices_including_uv_splits": 5296,
+    "parts": 1,
+    "materials": 1,
+    "total_bytes": 636107,
+    "jpg": {
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 246123,
+      "sha256": "45aae53612154b36794d980ea8c7d8e631dae3795f846d76f4695898dd5ad4bf"
+    }
+  },
+  "pbr_maps": {
+    "BaseColor.png": [
+      1024,
+      1024
+    ],
+    "Metallic.png": [
+      1024,
+      1024
+    ],
+    "MetallicRoughness.png": [
+      1024,
+      1024
+    ],
+    "Normal.png": [
+      1024,
+      1024
+    ],
+    "Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "game": {
+    "mode": "실제 게임 모델 뷰어. 브라우저 세션에서 후보 ID와 파일 응답 임시 연결.",
+    "build_commit": "bcf3b8ef4d8afcf4f73f0333b14795ed38719476",
+    "preset": "SOFT_CLAY_V1_ENJUNISOS, provisional candidate mapping, mode 4",
+    "tile": 2,
+    "light": [
+      "day",
+      "night"
+    ],
+    "camera_yaw_offset_radians": 0.48,
+    "board_camera": {
+      "distance": 15,
+      "pitch_radians": 0.9,
+      "height": 1
+    },
+    "detail_camera": {
+      "distance": 5.5,
+      "pitch_radians": 0.12,
+      "height": 0.95
+    },
+    "angles_degrees": [
+      0,
+      45,
+      90,
+      -90,
+      180
+    ],
+    "states": {
+      "mugares": {
+        "tile": 2,
+        "base": [
+          4.73,
+          0.32,
+          28.75
+        ],
+        "front": 0.16350418794175134,
+        "mode": [
+          4
+        ],
+        "tex": [
+          true
+        ],
+        "info": {
+          "tris": 7942,
+          "parts": 1,
+          "h": 1.9,
+          "kb": 420
+        }
+      },
+      "enjunisos": {
+        "tile": 2,
+        "base": [
+          4.73,
+          0.32,
+          28.75
+        ],
+        "front": 0.16350418794175134,
+        "mode": [
+          4
+        ],
+        "tex": [
+          true
+        ],
+        "info": {
+          "tris": 7900,
+          "parts": 1,
+          "h": 1.9,
+          "kb": 467
+        }
+      },
+      "athenayul": {
+        "tile": 2,
+        "base": [
+          4.73,
+          0.32,
+          28.75
+        ],
+        "front": 0.16350418794175134,
+        "mode": [
+          4
+        ],
+        "tex": [
+          true
+        ],
+        "info": {
+          "tris": 7078,
+          "parts": 1,
+          "h": 1.9,
+          "kb": 381
+        }
+      }
+    },
+    "comparators": {
+      "mugares": "rounded masses and shield readability",
+      "enjunisos": "purple clothing and gold balance"
+    }
+  },
+  "visual_review": {
+    "decision": "???",
+    "technical": "??",
+    "heading": -90,
+    "pose": {
+      "spear": "??. Right hand wraps the spear; shaft passes through the curled grip in the rendered profile.",
+      "shield_external": "??. Shield is on the left forearm, lies close to the sleeve, and clears the face.",
+      "shield_inner": "???. Acknowledged in shield_inner.png, shield_side.png and shield_under.png. The inner grip is occluded by the arm and ponytail in the intact mesh; a distinct hand-to-handle connection cannot be confirmed.",
+      "feet": "??. Both shoe soles visibly meet the pedestal deck in front, rear and contact closeup.",
+      "mesh_components": "One connected runtime surface after position welding to four decimal places; no detached component detected."
+    },
+    "differences": [
+      {
+        "evidence": "Preview/back.png",
+        "area": "???",
+        "result": "?? ????? ???? ???? ??? ??? ?? ?? ?? ? ???? ????."
+      },
+      {
+        "evidence": "Preview/face_halo.png",
+        "area": "?? ? ??? ?",
+        "result": "??? ?? ?? ???? ???. ?? ??? ?? ??? ??? ??? ??."
+      },
+      {
+        "evidence": "Preview/feet_pedestal.png",
+        "area": "??? ??",
+        "result": "?? ?? ??????? ?? ??? ?? ???. ?? ??? ? ??? ??? ?? ?? ???? ???? ??."
+      },
+      {
+        "evidence": "Game/athenayul_detail_front.png",
+        "area": "??? ?",
+        "result": "? ???? ?? ?, ?? ??, ??? ??????? ??. ?? ?? ????? ???? ??? ??? ???? ??? ???? ??? ?? ???."
+      },
+      {
+        "evidence": "Game/athenayul_night_three_quarter.png",
+        "area": "?? ?? ??",
+        "result": "?? ?? ???? ??. ?? ??? ??, ????? ? ???? ??? ???."
+      }
+    ],
+    "tests": {
+      "offline_baseline": "??, 52/52 files",
+      "candidate_game_loader": "??, actual model viewer, mode 4 and texture bound"
+    },
+    "remaining": [
+      "?? ?? ?? ??? ? ??? ??",
+      "??? ?? ?? ???? ???",
+      "?? ?? ?? ?? ???",
+      "?? ?? ??? ???? ?? ?? ?? ? ?? ??",
+      "Studio ?? ?? ???"
+    ]
+  },
+  "files": {
+    "Comparison/Soft_Clay_day.png": {
+      "bytes": 148119,
+      "sha256": "da783bda47f7a94b558c93aceebc56154f0d12ca6c916af11f9ad0b7ff857161"
+    },
+    "Comparison/Soft_Clay_night.png": {
+      "bytes": 131382,
+      "sha256": "0ca6d2b9eb205b9af3f918a9345c9b6c0318ce57826424f10616e13cbd6cfe88"
+    },
+    "DEVELOPER_HANDOFF.md": {
+      "bytes": 1400,
+      "sha256": "ab70f870df383485c3a04b73e1002f4bbc924c711c07890e49af7a4b07780ec6"
+    },
+    "Game/athenayul_day_front.png": {
+      "bytes": 179473,
+      "sha256": "6e65caec45ba212dd6127e65ee0cec73d35e77b0f63824b6ef241d3745bd456d"
+    },
+    "Game/athenayul_day_three_quarter.png": {
+      "bytes": 179170,
+      "sha256": "01fac6e66843d8c7711259e41a19ef455d034312126452ddf3b7b1bea255d15f"
+    },
+    "Game/athenayul_detail_back.png": {
+      "bytes": 271821,
+      "sha256": "9412d9d18e59f235956e2ed772a298b5d1ed4a42790df601b867bc8a29e3a6ec"
+    },
+    "Game/athenayul_detail_front.png": {
+      "bytes": 308337,
+      "sha256": "33c6989fb5d7bea484c34956c28491156fbb284be6370b7711428ef5cd4259c0"
+    },
+    "Game/athenayul_detail_left.png": {
+      "bytes": 272931,
+      "sha256": "f1e07060560200147dbc0bd2b59f2dfdff5044d28606be356e7247fdcaf618fe"
+    },
+    "Game/athenayul_detail_right.png": {
+      "bytes": 273569,
+      "sha256": "dfb48d3506256a71fff2e8ca23d6c15b9de1b80f1b04b27b489ad88610a69ff2"
+    },
+    "Game/athenayul_face.png": {
+      "bytes": 426890,
+      "sha256": "ab5ba9e2d5af1ba16e49731ccb002181550b3ad9b2f9ea4dfb11cfb965436f8d"
+    },
+    "Game/athenayul_night_front.png": {
+      "bytes": 151701,
+      "sha256": "f2632d69b5bc33312e7274a2165e86e814d91c6ddc3164e21a8fd9cf9273cc49"
+    },
+    "Game/athenayul_night_three_quarter.png": {
+      "bytes": 151134,
+      "sha256": "19d0787ef2bc9d26bdd56076eb01ca05c6a5383fa6ec891879337ff19f7378dc"
+    },
+    "Game/enjunisos_day_front.png": {
+      "bytes": 179252,
+      "sha256": "3b43283171bc4b75e38bd77ca0abb190875246fee4cd8969389a5f6e8df79df7"
+    },
+    "Game/enjunisos_day_three_quarter.png": {
+      "bytes": 177953,
+      "sha256": "69b78ba55d49a0d4b9b4ccaab58b27daf75d1ebb289f68c32c650655b559d172"
+    },
+    "Game/enjunisos_detail_back.png": {
+      "bytes": 296466,
+      "sha256": "4a00c46aedff196ae5d0339d1614d02c6dfcac0ca0ec84d46a9ef6830c9c1a18"
+    },
+    "Game/enjunisos_detail_front.png": {
+      "bytes": 311403,
+      "sha256": "a89002608d1c24eedf8f0d6d7d5d4e9c9d7dfbdd531a152507611623eca5c72a"
+    },
+    "Game/enjunisos_detail_left.png": {
+      "bytes": 295749,
+      "sha256": "a66462433ef0f6010659ffe7c4e257cd3ca9b25c90e5696327f94dc74a5b8b37"
+    },
+    "Game/enjunisos_detail_right.png": {
+      "bytes": 294663,
+      "sha256": "4754d5c849cf5942605aa36a9367d3b573f355b5a28b9b5000f08a3807c21663"
+    },
+    "Game/enjunisos_face.png": {
+      "bytes": 424217,
+      "sha256": "78d57f627c69d966824fb8fb64bcdfdfa1ec104bad6276040d532fd4ed496fb0"
+    },
+    "Game/enjunisos_night_front.png": {
+      "bytes": 150687,
+      "sha256": "90e0cd96cdb3f8d49fc62d928fd8262a4da8cdfcfe8124d2e3494c1670b5c3b3"
+    },
+    "Game/enjunisos_night_three_quarter.png": {
+      "bytes": 150652,
+      "sha256": "f09f927c99fe693ab925a872a25bedeb1347c45aa2911b53ff55909f8ff7e9ee"
+    },
+    "Game/game-capture.json": {
+      "bytes": 3859,
+      "sha256": "f50d12c52d308b594a2fa140ba1f3258caee6226421eb86741e98f9db4dda798"
+    },
+    "Game/mugares_day_front.png": {
+      "bytes": 178834,
+      "sha256": "9f39300e2ebcadc47e34bf4d72c44d796f3619df039ccd670b0e12c517a7a080"
+    },
+    "Game/mugares_day_three_quarter.png": {
+      "bytes": 178647,
+      "sha256": "f3f46919c73a62373c163548c36985e79523f7f0a981b5644566c1871646599b"
+    },
+    "Game/mugares_detail_back.png": {
+      "bytes": 282952,
+      "sha256": "192c141e53a714c5f6c0fc0d4634acd49b2095c3237e7a95e82de05e50f157f5"
+    },
+    "Game/mugares_detail_front.png": {
+      "bytes": 302400,
+      "sha256": "305515dea3a97dc7b392708fc02015cc59822e5903a011919df04514f48d47e0"
+    },
+    "Game/mugares_detail_left.png": {
+      "bytes": 283762,
+      "sha256": "21ba8cb75022900ac604868556e3ca8046c552c15c786401507b5f977451f540"
+    },
+    "Game/mugares_detail_right.png": {
+      "bytes": 289240,
+      "sha256": "085e595ea577947c0b31eb58959a7a32635f6808087b18dfb40db4154105ffca"
+    },
+    "Game/mugares_face.png": {
+      "bytes": 397335,
+      "sha256": "4a34cfc44e16b0b7c580c99d3b757133c5d4a0391bfa5a0298fb035567dd51f4"
+    },
+    "Game/mugares_night_front.png": {
+      "bytes": 151313,
+      "sha256": "6b9053b9d2787023a5433228765bdd5e054bde0474e8ac48421f247ffdd57bfb"
+    },
+    "Game/mugares_night_three_quarter.png": {
+      "bytes": 150808,
+      "sha256": "6858b234309ce96e0b46bf2b3db280dcbaf3aff959cc8bda1d26f981d8f8dd90"
+    },
+    "Inputs/Athenayul_Concept.png": {
+      "bytes": 2700807,
+      "sha256": "1fa645831f883b0a8dc9c8bb520c37cef4f3cc9344cdf7caafdd139a5f2991b2"
+    },
+    "Inputs/back.png": {
+      "bytes": 75791,
+      "sha256": "6526a31a508d4c02d65e85ee9e89a1a4689195dec72e0df59cc2a922ea3fe31a"
+    },
+    "Inputs/front.png": {
+      "bytes": 90592,
+      "sha256": "301e9f9bbc2bb59cacf3eb8e3f708d07213fc6c83df86ec0e3605ee4f984c3ab"
+    },
+    "Inputs/left.png": {
+      "bytes": 69875,
+      "sha256": "b54706d5262e7460c5289bcd8c29f5b11726bbc95baf73a94f491a749cafbe5a"
+    },
+    "Inputs/multiview-preview.png": {
+      "bytes": 300710,
+      "sha256": "3570e2d4707093366b2b2f790a994ab4a6fb6bd07df8609d44b7ae69e587da2c"
+    },
+    "Inputs/right.png": {
+      "bytes": 64095,
+      "sha256": "233beef837a6b83ac75644108c8500fff5c582aa199651ab663a1a751a40c391"
+    },
+    "Models/Athenayul_Candidate01.fbx": {
+      "bytes": 2656924,
+      "sha256": "5739e81356fb903f1945c97263658c530492a086f1ae75cf2ee815f192aa5908"
+    },
+    "Models/Athenayul_Candidate01.glb": {
+      "bytes": 2906004,
+      "sha256": "116f344f8b697f6d306998094fc89a85835fb8a0cdf1d1e4c0d930b4e2dbc1c7"
+    },
+    "Preview/back.png": {
+      "bytes": 517803,
+      "sha256": "5e6ffe9053517d9161ca33ec9259e5bf6f194b8d2e3093764958cc30fdf4f202"
+    },
+    "Preview/face_halo.png": {
+      "bytes": 622823,
+      "sha256": "ed231e28b01247da0395496ce8fae7b0675ecab250ac9a546b26a49805ca0cec"
+    },
+    "Preview/feet_pedestal.png": {
+      "bytes": 615800,
+      "sha256": "27ca9f8faf58ff9ec5b33830689f0f7f774a4d8bf66c7f5b6c3261b9e87848c4"
+    },
+    "Preview/front.png": {
+      "bytes": 592646,
+      "sha256": "aa2b055528db21f3211c1f0340e53893b521cc0b644fb2e75a6d2481b1398387"
+    },
+    "Preview/left.png": {
+      "bytes": 521487,
+      "sha256": "13977007d8c7816e557647955bcdf90dc1815d96dc27be4e73a9296bfab3462b"
+    },
+    "Preview/right.png": {
+      "bytes": 513344,
+      "sha256": "f52bc0f065759e0886cfa2e0fb35cc7cf0e880048853843ec8260f1afd55eea0"
+    },
+    "Preview/shield_inner.png": {
+      "bytes": 559372,
+      "sha256": "840b4faf575199bb1e23dd2eda843cf90e5d1da39689088c78048493bc05c2f3"
+    },
+    "Preview/shield_side.png": {
+      "bytes": 623770,
+      "sha256": "214e9ff5dbe93310cd5488daa0d5eb7f985a071c2507013bd47883194e4d96f6"
+    },
+    "Preview/shield_under.png": {
+      "bytes": 680280,
+      "sha256": "b1798db11cee2c35887affb0fdcd208ea0134cff71d32ecfbadcfe03864ace16"
+    },
+    "Preview/spear_grip.png": {
+      "bytes": 689467,
+      "sha256": "d341207cb4dc8307f6bb6a3adf638a73adda1f0f7ad80d969230aca64828e783"
+    },
+    "Preview/three_quarter.png": {
+      "bytes": 571710,
+      "sha256": "07796f3e6686a5e4f3b184e8a582cd7bc28b3cb4608ddd6aed3209dae3e936df"
+    },
+    "Runtime/athenayul.json": {
+      "bytes": 389984,
+      "sha256": "b85cd7a5d689d38f193d071549ec8fe0f1c79b324cb92d15601190e48bbe6fb0"
+    },
+    "Runtime/athenayul_basecolor.jpg": {
+      "bytes": 246123,
+      "sha256": "45aae53612154b36794d980ea8c7d8e631dae3795f846d76f4695898dd5ad4bf"
+    },
+    "Source/Tripo_export.glb": {
+      "bytes": 676024,
+      "sha256": "1f27c8bc0a19bc03885453689aaefc43a08e10f845881e471193e28099350ccd"
+    },
+    "Textures/BaseColor.png": {
+      "bytes": 1151439,
+      "sha256": "68b9008856e3ddebb17397f63c3722ce3b33bfaef023633e350096f5fa7a8000"
+    },
+    "Textures/Metallic.png": {
+      "bytes": 404628,
+      "sha256": "cffeb79bc81fce631e359c8fdb7ed0a2bf66942cbae9175e402bf56e2150935a"
+    },
+    "Textures/MetallicRoughness.png": {
+      "bytes": 1065286,
+      "sha256": "add5b0ba292977f02f5c73906af696c305e62b839a356e9222988b72ae36caf6"
+    },
+    "Textures/Normal.png": {
+      "bytes": 434056,
+      "sha256": "44ba8e210928b17a99e07edd303f04cbaf0f747732d048d265e63641a24cb63b"
+    },
+    "Textures/Roughness.png": {
+      "bytes": 403029,
+      "sha256": "177bdf590482e197fde412559a3d696446dc3c9af577061e5cb8088a81184db0"
+    }
+  }
+}
