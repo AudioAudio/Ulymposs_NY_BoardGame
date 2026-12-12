@@ -99,8 +99,14 @@ export const SOFT_CLAY_V1_MENHERAGONG_V2 = {
 //   texBright 1.04→1.10, ambK 0.81→0.86, shadowStr 0.10→0.07, wrap 0.46→0.50. 낮 평균 밝기 147→161 (포세르키돈 160)
 export const SOFT_CLAY_V1_MENHERAGONG_C03 = { ...SOFT_CLAY_V1_MENHERAGONG, texBright: 1.10, ambK: 0.86, shadowStr: 0.07, wrap: 0.50 };
 
-// 아테나율 Candidate01 — 아트 프리셋이 아직 없어 엔쥬니소스 납품값을 임시로 씀 (아트 AI 검수도 같은 프리셋). 원본: art-src/characters/athenayul/
-export const SOFT_CLAY_V1_ATHENAYUL = { ...SOFT_CLAY_V1_ENJUNISOS };
+// 아테나율 Candidate01 — ArtTune v2 (아트 AI, 2026-12-11, 오디오 확정 2026-12-13). 피부 마스크 없이 곡면 양감과 명암 대비를 조정.
+//   검수: docs/art/characters/athenayul/c01/REVIEW_ARTTUNE_V2.md (낮 피부 L 178→200.6, S 0.35→0.31, 색조 H 4.5 는 그대로)
+export const SOFT_CLAY_V1_ATHENAYUL = {
+  ...SOFT_CLAY_V1_ENJUNISOS,
+  ambK: 0.81, sunK: 0.36, texBright: 1.08, texSat: 0.80,
+  shadowColor: '#C5B8C9', shadowStr: 0.09, wrap: 0.37,
+  toonAmt: 0.04, soft: 0.30, rimK: 0.065, rimPow: 2.8,
+};
 
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
 export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE, aphrodope_v2: SOFT_CLAY_V1_APHRODOPE, menheragong: SOFT_CLAY_V1_MENHERAGONG_C03, menheragong_c02: SOFT_CLAY_V1_MENHERAGONG_V2, athenayul: SOFT_CLAY_V1_ATHENAYUL };
