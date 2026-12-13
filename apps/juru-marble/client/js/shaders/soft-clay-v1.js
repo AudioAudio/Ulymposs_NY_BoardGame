@@ -120,7 +120,8 @@ export const SOFT_CLAY_V1_CHAEMETER = {
   sunAz: -30, sunEl: 50, sun: '#FFF2DE', sky: '#F5F8FF', ground: '#EEE5D8',
 };
 
-// 유폴론 Candidate01 — 아트 프리셋이 아직 없어, 아트 참고 렌더(soft-clay/settings.json)에 쓴 멘헤라공 C03 값을 임시로 씀. 원본: art-src/characters/yupolon/
+// 유폴론 Candidate01 + ColorFix v2 텍스처 (오디오 채택 2026-12-13). 프리셋은 아트 참고 렌더에 쓴 멘헤라공 C03 값. 원본: art-src/characters/yupolon/
+//   검수: docs/art/characters/yupolon/c01/REVIEW_COLORFIX_V2.md
 export const SOFT_CLAY_V1_YUPOLON = { ...SOFT_CLAY_V1_MENHERAGONG_C03 };
 
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
