@@ -1,0 +1,412 @@
+{
+  "asset": "Chaemeter_Candidate01",
+  "source_task_id": "01a26de7-691e-7bbd-aa05-0d7ebcf48b7e",
+  "source_model_id": "01a26de8-b61e-7c67-b481-f7044d83ab28",
+  "source_triangles": 5878,
+  "target_triangles": 6000,
+  "triangle_ceiling": 8000,
+  "source_rotation_degrees_in_blender": -90,
+  "pbr_maps": {
+    "BaseColor.png": [
+      1024,
+      1024
+    ],
+    "Normal.png": [
+      1024,
+      1024
+    ],
+    "RoughnessMetallic.png": [
+      1024,
+      1024
+    ]
+  },
+  "rigging": false,
+  "animation": false,
+  "fbx": {
+    "triangles": 5878,
+    "height": 1.9000001901130545,
+    "up": "+Y",
+    "front": "+Z",
+    "bottom_center_game_coordinates": [
+      0,
+      -3.55933615914239e-9,
+      -1.4901161193847656e-8
+    ],
+    "max_mesh_origin_offset": 0,
+    "mesh_objects": 1,
+    "vertex_count_reopened": 5145,
+    "material_count": 1,
+    "textures_reopened": {
+      "BaseColor": [
+        1024,
+        1024
+      ],
+      "Normal": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "glb": {
+    "triangles": 5878,
+    "height": 1.899999976158142,
+    "up": "+Y",
+    "front": "+Z",
+    "bottom_center_game_coordinates": [
+      0,
+      0,
+      -1.4901161193847656e-8
+    ],
+    "max_mesh_origin_offset": 0,
+    "mesh_objects": 1,
+    "vertex_count_reopened": 5147,
+    "material_count": 1,
+    "textures_reopened": {
+      "BaseColor": [
+        1024,
+        1024
+      ],
+      "Normal": [
+        1024,
+        1024
+      ],
+      "RoughnessMetallic": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "inputs": {
+    "front": {
+      "file": "refs/front.png",
+      "pixels": [
+        352,
+        408
+      ],
+      "bytes": 237547,
+      "sha256": "ef55f6b8db5398e9ab7837bbdef3f5c4ec63b9a888b92fe6d4dbfc37c6664d54"
+    },
+    "left": {
+      "file": "refs/left.png",
+      "pixels": [
+        352,
+        408
+      ],
+      "bytes": 190005,
+      "sha256": "5aa197e2016e6b11e328b687b83992a6b3132b1fe982eb0b3affe1a6682143f3"
+    },
+    "right": {
+      "file": "refs/right.png",
+      "pixels": [
+        352,
+        408
+      ],
+      "bytes": 185570,
+      "sha256": "9abf32b392da3217142402b7ed8f68f2a5a817ad3444b6a7163458870a6ddf9e"
+    },
+    "back": {
+      "file": "refs/back.png",
+      "pixels": [
+        352,
+        408
+      ],
+      "bytes": 224663,
+      "sha256": "d98e54653581e3da043a183057a3698aa59283eb219ac9531039f7300764fe57"
+    }
+  },
+  "concept": {
+    "source": "C:/jurumarble/Chaemeter_Concept.png",
+    "bytes": 2057953,
+    "sha256": "fc09fad1d9f9553b08f26375ef63d51c4768c966f37ee9d9f1f636897ad2da98",
+    "extraction": "Upper color turnaround. Native pixels, character-relative sheet labels, no mirroring, common canvas and base line."
+  },
+  "tripo": {
+    "generation_submissions": 1,
+    "status": "success",
+    "task_id": "01a26de7-691e-7bbd-aa05-0d7ebcf48b7e",
+    "model_id": "01a26de8-b61e-7c67-b481-f7044d83ab28",
+    "idempotency_key": "jurumarble-chaemeter-candidate01-20261213",
+    "operation": "tripo_multiview_to_model",
+    "options": {
+      "family": "hd",
+      "model_version": "v3.1-20260211",
+      "face_limit": 6000,
+      "geometry_quality": "standard",
+      "quad": false,
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard",
+      "delight": true
+    },
+    "reference_estimate_credits": 30,
+    "actual_debit": null,
+    "source_glb_export": {
+      "task_id": "01a26de9-68f3-7ef2-9db2-8340e18bc79c",
+      "export_id": "01a26de9-76e8-759e-b838-445a7595542f",
+      "texture_size": 1024
+    }
+  },
+  "runtime": {
+    "converter": "AudioAudio/Ulymposs_NY_BoardGame main, apps/juru-marble/tools/fbx-to-mesh.js",
+    "flags": "--height 1.9 --yaw 0 --texture BaseColor_Game.jpg",
+    "mesh": "runtime/Chaemeter_Candidate01.json",
+    "format": "juru-mesh-2",
+    "triangles": 5878,
+    "vertices_including_uv_seams": 5150,
+    "part_count": 1,
+    "material_count": 1,
+    "height": 1.9,
+    "bounds": {
+      "min": [
+        -0.7345,
+        0,
+        -0.5442
+      ],
+      "max": [
+        0.7345,
+        1.9,
+        0.5442
+      ]
+    },
+    "bottom_center_after_converter": [
+      0.0237,
+      0,
+      0.037349999999999994
+    ],
+    "centering_note": "Game converter centers the complete silhouette in XZ. The exported GLB and FBX are centered at the pedestal footprint.",
+    "mesh_bytes": 364093,
+    "texture": {
+      "file": "runtime/BaseColor_Game.jpg",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "jpg_quality": 90,
+      "bytes": 219068,
+      "sha256": "e7e87dd5db766dc0649887700c7664a1a0588da036e9110bbb9a970534019de2"
+    },
+    "total_bytes": 583161
+  },
+  "soft_clay": {
+    "review": "isolated_reference_render_using_game_engine",
+    "renderer": "GitHub main engine.js, characters.js model loader, tile atlas and world day/night constants",
+    "selected_candidate_preview_preset": "SOFT_CLAY_V1_POSERKIDON",
+    "game_candidate_preset": null,
+    "texture_loaded": "runtime/BaseColor_Game.jpg",
+    "settings_and_cameras": "soft-clay/settings.json",
+    "comparison": {
+      "jeuls": {
+        "preset": "SOFT_CLAY_V1_JEULS",
+        "base_color": "jeuls_basecolor.jpg",
+        "observation": "Warm golden details and rounded volumes remain legible. Chaemeter has a heavier orange-gold skirt and a pinker upper silhouette."
+      },
+      "poserkidon": {
+        "preset": "SOFT_CLAY_V1_POSERKIDON",
+        "base_color": "poserkidon_basecolor.jpg",
+        "observation": "The same preset retains blue versus gold on both. Chaemeter’s darker cobalt tails lose separation at night."
+      }
+    }
+  },
+  "visual_review": {
+    "direction": "Reopened GLB and FBX show the emblem and face toward +Z, both feet seated on the pedestal, rice in character right hand and basket in character left arm.",
+    "face": "Blue eyes and small smile are present in the front and three-quarter close views. Blush is subdued and the eyes and smile are hard to read in far reference views, especially at night.",
+    "color": "Hair is pinker and less cream-blond than the sheet. Jacket reads peach instead of ivory in some views. The skin remains pink-peach in the day reference; the skirt is deeper orange-gold.",
+    "geometry": "Braided updo silhouette, ribbon knot and paired tails survive. Braid ridges and hoop look more angular. Rice bundles simplify into larger shapes and the grain/hand join is tighter.",
+    "basket": "Left arm visually supports basket. Rim, grain mass and gold badge read in close three-quarter. The handle is partially obscured and does not read separately, badge detail is simplified, and basket weave is faint.",
+    "surface": "Sleeve motifs are visible. Skirt and shoe motifs, basket weave and medallion engraving lose detail. The pedestal wheat emblem faces forward.",
+    "reference_board_distance": "Day front separates the ribbon and both props by silhouette. Far three-quarter at night reduces face and basket readability. Reference distance uses the isolated camera in settings.json."
+  },
+  "verdict": {
+    "export_geometry_and_runtime_budget": "pass",
+    "artwork": "rework",
+    "runtime_pedestal_center": "converter_offset_recorded",
+    "full_game": "unverified",
+    "overall": "candidate_for_review"
+  },
+  "unverified": [
+    "Full-game placement, follow camera, actual board distance and day/night capture",
+    "A registered game preset for Chaemeter and deployed Base Color binding",
+    "Account-specific credit debit"
+  ],
+  "handoff": {
+    "candidate_art_approval": "pending",
+    "github_registration": "held",
+    "game_integration": "held",
+    "main_merge": "held",
+    "production_deployment": "held"
+  },
+  "files": {
+    "Chaemeter_Candidate01.fbx": {
+      "bytes": 2333452,
+      "sha256": "3e221e28ea67f2233c8c0f034f56c85e8e19bfd0625d1221aa44012c22d7b011"
+    },
+    "Chaemeter_Candidate01.glb": {
+      "bytes": 3209280,
+      "sha256": "73bcf6faaf794654beb7d48063147c5a5715466c33cd0072d05c644119461f70"
+    },
+    "refs/back.png": {
+      "bytes": 224663,
+      "sha256": "d98e54653581e3da043a183057a3698aa59283eb219ac9531039f7300764fe57"
+    },
+    "refs/front.png": {
+      "bytes": 237547,
+      "sha256": "ef55f6b8db5398e9ab7837bbdef3f5c4ec63b9a888b92fe6d4dbfc37c6664d54"
+    },
+    "refs/left.png": {
+      "bytes": 190005,
+      "sha256": "5aa197e2016e6b11e328b687b83992a6b3132b1fe982eb0b3affe1a6682143f3"
+    },
+    "refs/right.png": {
+      "bytes": 185570,
+      "sha256": "9abf32b392da3217142402b7ed8f68f2a5a817ad3444b6a7163458870a6ddf9e"
+    },
+    "refs-preview.png": {
+      "bytes": 846056,
+      "sha256": "7f1d71209ca3e365c763377ffa9c0bc78310199c93d3a6d2b52fa96e039891b7"
+    },
+    "renders/back.png": {
+      "bytes": 506135,
+      "sha256": "0989692cfc8ca7766cd74b4730b086ac1c5ff77ac662029b8cd45a1b0eb8469f"
+    },
+    "renders/fbx_reopened_front.png": {
+      "bytes": 535372,
+      "sha256": "83d0c6964cd198fd69e06b0cdb0d429129433a5e0c5755a5f337302192612cef"
+    },
+    "renders/front.png": {
+      "bytes": 540214,
+      "sha256": "34eea4d2e40d65e45a653ca2956de9eb5217b0ffeb7833483f6b2627b1310966"
+    },
+    "renders/left.png": {
+      "bytes": 489467,
+      "sha256": "1fcab3bd6e4d487002b96ec1458275562f5a172670922a5b54a5b6d588f63223"
+    },
+    "renders/right.png": {
+      "bytes": 498755,
+      "sha256": "825949689199d105a7ea36af920313764abeec71be0e43a1adfb573e7163d461"
+    },
+    "renders/three_quarter.png": {
+      "bytes": 537054,
+      "sha256": "62a4d8e57f050c6f56a90bca38ee743a1857ffc044db84f480e969c82f99a8de"
+    },
+    "runtime/BaseColor_Game.jpg": {
+      "bytes": 219068,
+      "sha256": "e7e87dd5db766dc0649887700c7664a1a0588da036e9110bbb9a970534019de2"
+    },
+    "runtime/Chaemeter_Candidate01.json": {
+      "bytes": 364093,
+      "sha256": "15b0da49c47b4e077332ee3576a57b5f508a4ecaa7165de160c213d6360b0fb5"
+    },
+    "soft-clay/chaemeter_day_board_front.png": {
+      "bytes": 19629,
+      "sha256": "bcc4907ac38b54548001292b6280bf4d202c4c1c60b2a4a18353021d7dbc1f60"
+    },
+    "soft-clay/chaemeter_day_board_three_quarter.png": {
+      "bytes": 19338,
+      "sha256": "5ca5749b8eb9d606c0d9dd656073f52034700d8f6e83b11feead29a16a403ba6"
+    },
+    "soft-clay/chaemeter_day_front.png": {
+      "bytes": 64965,
+      "sha256": "b2dc3575de19a79735fc7cb0ac059dc2744b78e926ec93ae09ab96e088554c49"
+    },
+    "soft-clay/chaemeter_day_three_quarter.png": {
+      "bytes": 61641,
+      "sha256": "2fa300c097470a63394abdafd9c1f0d751dd0a06b4870a2657cf79e66462b1e4"
+    },
+    "soft-clay/chaemeter_night_board_front.png": {
+      "bytes": 17827,
+      "sha256": "b682f07b4f1178d47b3811c2f843e190cbc67154bc270450a81fcac392e36a9f"
+    },
+    "soft-clay/chaemeter_night_board_three_quarter.png": {
+      "bytes": 17863,
+      "sha256": "0dba752421d114a3d5e47843a67c577870a808f7af82fdcd77e53509534c4029"
+    },
+    "soft-clay/chaemeter_night_front.png": {
+      "bytes": 55757,
+      "sha256": "f66ef2d8187f0b334f7f6c3a787b2971c8ae2b23fadf9a293dcf64404d9242af"
+    },
+    "soft-clay/chaemeter_night_three_quarter.png": {
+      "bytes": 54503,
+      "sha256": "83e0930931c706fac2dffcaa1ab019b0f6603827fb06e762d87291d8dbb57d62"
+    },
+    "soft-clay/jeuls_day_board_front.png": {
+      "bytes": 19311,
+      "sha256": "c0646a00002146bd537913abdadca1c0cd006c5677c401ccc1cccbb38ee53cfd"
+    },
+    "soft-clay/jeuls_day_board_three_quarter.png": {
+      "bytes": 18933,
+      "sha256": "6b62561b464fbc1d8934b091c087c7f6c4027f7be955e7a26f75564f53201ce5"
+    },
+    "soft-clay/jeuls_day_front.png": {
+      "bytes": 62362,
+      "sha256": "1e8776070d719111e9d0556a3c493a6ab8239e62d6f997a58cd0fd7a75e990af"
+    },
+    "soft-clay/jeuls_day_three_quarter.png": {
+      "bytes": 59395,
+      "sha256": "892a480126398aa9ccc47252df3819013738900fc17a3400b5ad9532a5c6c5e5"
+    },
+    "soft-clay/jeuls_night_board_front.png": {
+      "bytes": 17686,
+      "sha256": "ef7648a51c544510d8c799bf55aed0d063e70e3fec5bcb488e8bdc8e88340dd1"
+    },
+    "soft-clay/jeuls_night_board_three_quarter.png": {
+      "bytes": 17544,
+      "sha256": "1ac286bb608a656056d2a5adba5590759f1f9aaba60ba3429b10682779ce83b0"
+    },
+    "soft-clay/jeuls_night_front.png": {
+      "bytes": 54407,
+      "sha256": "f4465ed4c267657676af9ad35908d1f44f92aebce97a4e9e208a57f4dd78e542"
+    },
+    "soft-clay/jeuls_night_three_quarter.png": {
+      "bytes": 52744,
+      "sha256": "b424c7ea4781637436f27f7cf08a91e9ce0a4497b43875e1db8c005f3f51b0e6"
+    },
+    "soft-clay/poserkidon_day_board_front.png": {
+      "bytes": 19078,
+      "sha256": "5449e1fb484ed4458c05a8e087209b33d61c54609c56c79f44cc9e7bc6bc3e61"
+    },
+    "soft-clay/poserkidon_day_board_three_quarter.png": {
+      "bytes": 18935,
+      "sha256": "d3e0717915bd6abea94246b3a60d0da604c1bd98ea1b3ab911892bfee7bb9b1b"
+    },
+    "soft-clay/poserkidon_day_front.png": {
+      "bytes": 64847,
+      "sha256": "2974264260f6da66e438bcf40d4299e4805a71e6042b4376678e9a41d151feeb"
+    },
+    "soft-clay/poserkidon_day_three_quarter.png": {
+      "bytes": 62128,
+      "sha256": "abe0cabe637dcc10d4ea78b7059d15ddef8ce9a413a74624eb136b1465c95fb3"
+    },
+    "soft-clay/poserkidon_night_board_front.png": {
+      "bytes": 17440,
+      "sha256": "7f2b79dca19fef439180e6051ebe00c0d0578d67f8da17c37c1124e434dbfeb9"
+    },
+    "soft-clay/poserkidon_night_board_three_quarter.png": {
+      "bytes": 17599,
+      "sha256": "5e52d58b9be869a3582a0e621efcceb0ac3dd2d38be669024da708f02f559be0"
+    },
+    "soft-clay/poserkidon_night_front.png": {
+      "bytes": 56348,
+      "sha256": "102e4c87762ee8f75ce299c80dd47a9e5bda62683b31f4fc0b41fab7ec579cde"
+    },
+    "soft-clay/poserkidon_night_three_quarter.png": {
+      "bytes": 55204,
+      "sha256": "2372f21ec131d5ed1b7fe27b83501f9f74218bcff59e0e116b6061e45b966c69"
+    },
+    "soft-clay/settings.json": {
+      "bytes": 2782,
+      "sha256": "a1b2b38ccb0a5047f726830735555a79fdc0687a81acec186f482ec6d3734dad"
+    },
+    "textures/BaseColor.png": {
+      "bytes": 1561371,
+      "sha256": "b9b4c3bf27decc83a8948d7d4cc6f17f9c6b195f0a7607c1ec6123659a3237c7"
+    },
+    "textures/Normal.png": {
+      "bytes": 534267,
+      "sha256": "2af6c76719d017406147179f8e462419be3b02bd3e29131ecb79f6af7b5075f3"
+    },
+    "textures/RoughnessMetallic.png": {
+      "bytes": 911914,
+      "sha256": "d5f9fc9c56e6cff2f7c1a3267f5196b7daff22052569f3595b154204ab6e348b"
+    }
+  }
+}

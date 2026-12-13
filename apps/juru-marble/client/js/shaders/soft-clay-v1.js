@@ -108,8 +108,11 @@ export const SOFT_CLAY_V1_ATHENAYUL = {
   toonAmt: 0.04, soft: 0.30, rimK: 0.065, rimPow: 2.8,
 };
 
+// 체메테르 Candidate01 — 아트 프리셋이 아직 없어, 아트 AI 참고 렌더에 쓴 포세르키돈 값을 임시로 씀. 원본: art-src/characters/chaemeter/
+export const SOFT_CLAY_V1_CHAEMETER = { ...SOFT_CLAY_V1_POSERKIDON };
+
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
-export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE, aphrodope_v2: SOFT_CLAY_V1_APHRODOPE, menheragong: SOFT_CLAY_V1_MENHERAGONG_C03, menheragong_c02: SOFT_CLAY_V1_MENHERAGONG_V2, athenayul: SOFT_CLAY_V1_ATHENAYUL };
+export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE, aphrodope_v2: SOFT_CLAY_V1_APHRODOPE, menheragong: SOFT_CLAY_V1_MENHERAGONG_C03, menheragong_c02: SOFT_CLAY_V1_MENHERAGONG_V2, athenayul: SOFT_CLAY_V1_ATHENAYUL, chaemeter: SOFT_CLAY_V1_CHAEMETER };
 
 // 헤어 마스크 보정 (캐릭터 전용, 셰이더 프리셋 값과 별개) — 마스크 흰 곳의 최종 클레이 색을 밝기 유지 + 헤어 팔레트 색조로 바꿈.
 //   써파이스토스 ver.2: HairFix v3 JPG 는 그대로 두고 머리카락의 라벤더 얼룩만 지움 (아트 AI HairMask v1, 기획 승인 2026-12-03)

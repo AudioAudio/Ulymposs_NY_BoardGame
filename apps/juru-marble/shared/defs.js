@@ -52,6 +52,7 @@ export const CHARACTERS = {
   menheragong: { name: '멘헤라공', color: '#F2D3DF', accent: '#D9A62E', hanbok: '#F7E6D6', skirt: '#2A1F7A', modelUrl: 'assets/characters/menheragong/menheragong.json', portraitUrl: 'assets/characters/menheragong/menheragong_portrait.jpg' },
   menheragong_c02: { name: '멘헤라공 C02', color: '#F4E6EC', accent: '#D9A62E', hanbok: '#F7E6D6', skirt: '#2A3A9A', modelUrl: 'assets/characters/menheragong_c02/menheragong_c02.json', portraitUrl: 'assets/characters/menheragong/menheragong_portrait.jpg', hidden: true }, // 숨김(기획 결정 2026-12-10): 멘헤라공은 Candidate03 으로 확정, 파일은 남김
   athenayul: { name: '아테나율', color: '#FDE1D2', accent: '#F6C24B', hanbok: '#FFF3E7', skirt: '#7A3BB9', modelUrl: 'assets/characters/athenayul/athenayul.json', portraitUrl: 'assets/characters/athenayul/athenayul_portrait.jpg' },
+  chaemeter: { name: '체메테르', color: '#F6D6CC', accent: '#2F3A9E', hanbok: '#FBEFDC', skirt: '#F0B43C', modelUrl: 'assets/characters/chaemeter/chaemeter.json', portraitUrl: 'assets/characters/chaemeter/chaemeter_portrait.jpg' },
 };
 // 게임에서 고를 수 있는 캐릭터 (hidden: true 는 저장소에만 남기고 선택·배정에서 제외)
 export const CHARACTER_IDS = Object.keys(CHARACTERS).filter((id) => !CHARACTERS[id].hidden);
