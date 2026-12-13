@@ -108,8 +108,17 @@ export const SOFT_CLAY_V1_ATHENAYUL = {
   toonAmt: 0.04, soft: 0.30, rimK: 0.065, rimPow: 2.8,
 };
 
-// 체메테르 Candidate01 — 아트 프리셋이 아직 없어, 아트 AI 참고 렌더에 쓴 포세르키돈 값을 임시로 씀. 원본: art-src/characters/chaemeter/
-export const SOFT_CLAY_V1_CHAEMETER = { ...SOFT_CLAY_V1_POSERKIDON };
+// 체메테르 Candidate01 ArtTune v1 — 아트 AI 제안값 그대로 (텍스처 변경 없음, 이전 = 포세르키돈 복사본). 원본: art-src/characters/chaemeter/
+//   검수: docs/art/characters/chaemeter/c01/REVIEW_ARTTUNE_V1.md — 낮 볼 V223→250, 머리 S.25→.16, 밤 얼굴 V100→112
+export const SOFT_CLAY_V1_CHAEMETER = {
+  shadingMix: 1, ambK: 0.84, sunK: 0.28,
+  toonAmt: 0.06, bands: 3, th: 0.10, soft: 0.27, wrap: 0.52,
+  shadowColor: '#C9CAE6', shadowStr: 0.08,
+  rimK: 0.060, rimPow: 2.8, rimColor: '#FFF7F1', rimLitOnly: true,
+  outline: 0, outlineColor: '#4a2c2a',
+  texBright: 1.08, texSat: 0.84,
+  sunAz: -30, sunEl: 50, sun: '#FFF2DE', sky: '#F5F8FF', ground: '#EEE5D8',
+};
 
 // 캐릭터 → 셰이더 프리셋. 여기서 빼면 기존 평면 조명(mode 3)으로 돌아갑니다.
 export const CHARACTER_SHADERS = { rabbit: SOFT_CLAY_V1, jeuls: SOFT_CLAY_V1_JEULS, sseopaistos: SOFT_CLAY_V1_SSEOPAISTOS, sseopaistos_v2: SOFT_CLAY_V1_SSEOPAISTOS_V2, mugares: SOFT_CLAY_V1_MUGARES, artemisjeong: SOFT_CLAY_V1_ARTEMISJEONG, poserkidon: SOFT_CLAY_V1_POSERKIDON, enjunisos: SOFT_CLAY_V1_ENJUNISOS, aphrodope: SOFT_CLAY_V1_APHRODOPE, aphrodope_v2: SOFT_CLAY_V1_APHRODOPE, menheragong: SOFT_CLAY_V1_MENHERAGONG_C03, menheragong_c02: SOFT_CLAY_V1_MENHERAGONG_V2, athenayul: SOFT_CLAY_V1_ATHENAYUL, chaemeter: SOFT_CLAY_V1_CHAEMETER };
