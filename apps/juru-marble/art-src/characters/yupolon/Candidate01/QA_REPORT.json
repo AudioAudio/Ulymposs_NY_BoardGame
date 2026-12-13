@@ -1,0 +1,484 @@
+{
+  "asset": "Yupolon_Candidate01",
+  "source_task_id": "01a27074-efcb-760e-944d-34895c262424",
+  "source_model_id": "01a27077-08a9-77ae-b74f-0d533b8eed40",
+  "source_triangles": 5808,
+  "target_triangles": 6000,
+  "triangle_ceiling": 8000,
+  "source_rotation_degrees_in_blender": -90,
+  "pbr_maps": {
+    "BaseColor.png": [
+      1024,
+      1024
+    ],
+    "Normal.png": [
+      1024,
+      1024
+    ],
+    "RoughnessMetallic.png": [
+      1024,
+      1024
+    ]
+  },
+  "rigging": false,
+  "animation": false,
+  "fbx": {
+    "triangles": 5808,
+    "height": 1.9000001907318094,
+    "up": "+Y",
+    "front": "+Z",
+    "bottom_center_game_coordinates": [
+      2.9802322387695312e-8,
+      -5.0950914598502095e-9,
+      2.9802322387695312e-8
+    ],
+    "max_mesh_origin_offset": 0,
+    "mesh_objects": 1,
+    "vertex_count_reopened": 4910,
+    "material_count": 1,
+    "textures_reopened": {
+      "BaseColor": [
+        1024,
+        1024
+      ],
+      "Normal": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "glb": {
+    "triangles": 5808,
+    "height": 1.899999976158142,
+    "up": "+Y",
+    "front": "+Z",
+    "bottom_center_game_coordinates": [
+      2.9802322387695312e-8,
+      0,
+      2.9802322387695312e-8
+    ],
+    "max_mesh_origin_offset": 0,
+    "mesh_objects": 1,
+    "vertex_count_reopened": 4914,
+    "material_count": 1,
+    "textures_reopened": {
+      "BaseColor": [
+        1024,
+        1024
+      ],
+      "Normal": [
+        1024,
+        1024
+      ],
+      "RoughnessMetallic": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "inputs": {
+    "front": {
+      "file": "refs/front.png",
+      "pixels": [
+        218,
+        326
+      ],
+      "bytes": 172253,
+      "sha256": "4eb6e8a64859b4e9638811bd434b2be663bc4ce2eaab35d75b36c4c8d097eaf1"
+    },
+    "left": {
+      "file": "refs/left.png",
+      "pixels": [
+        218,
+        326
+      ],
+      "bytes": 100510,
+      "sha256": "66fe04d831219808ddfc9519bebb5923fb736925746526b1c85e83f2e903b509"
+    },
+    "right": {
+      "file": "refs/right.png",
+      "pixels": [
+        218,
+        326
+      ],
+      "bytes": 98972,
+      "sha256": "24cb9404726d933f048cbacb4f8fec55d8878c48fd5281ca2e9856915df9eccb"
+    },
+    "back": {
+      "file": "refs/back.png",
+      "pixels": [
+        218,
+        326
+      ],
+      "bytes": 98197,
+      "sha256": "91e1514288b61878636366e35b32849a8dda5f92332157cd5c97644ac9a3faa3"
+    }
+  },
+  "concept": {
+    "source": "C:/jurumarble/Yupolon_Tripo_Handoff_v1/art/Concept02_Approved.png",
+    "bytes": 2265394,
+    "sha256": "0f9386cc3bae11e8e75c6fec1f2acb470b8fb09c63c2fc6b1df36483cba259be",
+    "extraction": "Approved four-view handoff. Native pixels, character-relative labels; only rows 0 through 2 of the front submission copy were cleaned. Baseline 322–323 px."
+  },
+  "tripo": {
+    "generation_submissions": 1,
+    "status": "success",
+    "task_id": "01a27074-efcb-760e-944d-34895c262424",
+    "model_id": "01a27077-08a9-77ae-b74f-0d533b8eed40",
+    "idempotency_key": "jurumarble-yupolon-candidate01-20261214",
+    "operation": "tripo_multiview_to_model",
+    "options": {
+      "family": "hd",
+      "model_version": "v3.1-20260211",
+      "face_limit": 6000,
+      "geometry_quality": "standard",
+      "quad": false,
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard",
+      "delight": true
+    },
+    "reference_estimate_credits": 30,
+    "actual_debit": null,
+    "source_glb_export": {
+      "task_id": "01a27077-5114-7116-8c52-906e157d52bc",
+      "export_id": "01a27077-dc14-7df6-a233-734de98224c9",
+      "texture_size": 1024
+    }
+  },
+  "runtime": {
+    "converter": "AudioAudio/Ulymposs_NY_BoardGame main, apps/juru-marble/tools/fbx-to-mesh.js",
+    "flags": "--height 1.9 --yaw 0 --texture BaseColor_Game.jpg",
+    "mesh": "runtime/Yupolon_Candidate01.json",
+    "format": "juru-mesh-2",
+    "triangles": 5808,
+    "vertices_including_uv_seams": 4919,
+    "part_count": 1,
+    "material_count": 1,
+    "height": 1.9,
+    "bounds": {
+      "min": [
+        -0.6437,
+        0,
+        -0.5602
+      ],
+      "max": [
+        0.6437,
+        1.9,
+        0.5602
+      ]
+    },
+    "bottom_center_after_converter": [
+      0.021699999999999997,
+      0,
+      0.025150000000000006
+    ],
+    "centering_note": "Game converter centers the complete silhouette in XZ. The exported GLB and FBX are centered at the pedestal footprint.",
+    "mesh_bytes": 350614,
+    "texture": {
+      "file": "runtime/BaseColor_Game.jpg",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "jpg_quality": 90,
+      "bytes": 165619,
+      "sha256": "b1d9cc027c8dd045031861dc7f7ddbfe5ea9d9ced1f0be7eeefbf7e2a62b1d16"
+    },
+    "total_bytes": 516233,
+    "uv_coordinate_pairs": 4919
+  },
+  "soft_clay": {
+    "review": "Isolated game-engine reference render; no full-game integration.",
+    "renderer": "Main engine.js, characters.js loader, world tile and day/night constants.",
+    "candidate_preview_preset": "SOFT_CLAY_V1_MENHERAGONG_C03",
+    "texture_loaded": "runtime/BaseColor_Game.jpg",
+    "settings": "soft-clay/settings.json",
+    "comparison": {
+      "menheragong": "Main runtime model, actual Base Color and registered C03 preset. Under that same preset Yupolon has more orange hair and less separation between face and hair.",
+      "chaemeter": "Local Candidate01 runtime mesh and JPG with its prior Poserkidon reference preset. Yupolon has stronger orange-red tint and less warm/cool contrast at range."
+    },
+    "skin_hsv": {
+      "night": {
+        "rects_xywh": [
+          {
+            "y": 203,
+            "w": 5,
+            "h": 4,
+            "x": 261
+          },
+          {
+            "y": 202,
+            "w": 5,
+            "h": 4,
+            "x": 279
+          }
+        ],
+        "hue_degrees": 346.6667,
+        "saturation": 0.2422,
+        "value": 0.4353
+      },
+      "method": "Median sRGB HSV, two cheek rectangles per front image, pixel coordinates origin top left; reference captures under the same preset and camera.",
+      "day": {
+        "rects_xywh": [
+          {
+            "y": 203,
+            "w": 5,
+            "h": 4,
+            "x": 261
+          },
+          {
+            "y": 202,
+            "w": 5,
+            "h": 4,
+            "x": 279
+          }
+        ],
+        "hue_degrees": 20.1818,
+        "saturation": 0.4396,
+        "value": 0.9824
+      },
+      "concept": {
+        "rects_xywh": [
+          {
+            "y": 116,
+            "w": 6,
+            "h": 4,
+            "x": 101
+          },
+          {
+            "y": 114,
+            "w": 6,
+            "h": 4,
+            "x": 130
+          }
+        ],
+        "hue_degrees": 17.9474,
+        "saturation": 0.2119,
+        "value": 0.9961
+      }
+    }
+  },
+  "visual_review": {
+    "front": "One pink left beret pin, one right shoulder rabbit, white glasses, two shoes and a front-only lyre emblem. The frame and strings read, with noticeably angular rims and simplified skirt ornament.",
+    "left": "Beret pin exposed on the character's left; glasses temple reaches hair; outer hand is near the lyre frame.",
+    "right": "Beret pin is largely occluded. Right shoulder rabbit reads as pink-lilac rather than white; arm crosses to the lyre.",
+    "back": "Beret pin ears protrude on the left. The right hair mass is heavier. Rear skirt sun motif is missing and curls have angular mesh edges. Rear pedestal has no emblem.",
+    "three_quarter": "Both hands read against the lyre frame in the two three-quarter renders. Adjacent strings visually merge; five to six individually readable strings were not confirmed. Two shoes are visible and appear seated; the merged statue does not support an independent sole contact measurement.",
+    "color": "Blonde hair is orange instead of cream beige. Ivory jacket, pale hair and skin are less distinct than in the approved front. Skin day hue and value are close to targets, but saturation is materially above the approved sheet. Far night eye, pin and string detail are difficult to distinguish.",
+    "mesh": "Studio produced one merged mesh including the base. The two parts were a recommendation; separating them or retouching UV colors was not performed."
+  },
+  "verdict": {
+    "export_geometry_and_runtime_budget": "pass",
+    "artwork": "rework",
+    "full_game": "unverified",
+    "overall": "candidate_for_review"
+  },
+  "unverified": [
+    "Full-game placement and actual gameplay camera",
+    "Registered Yupolon shader and live Base Color binding",
+    "Exact independent lyre string count and sole contact in fused geometry",
+    "Account-specific credit debit"
+  ],
+  "texture_delivery": {
+    "pbr": [
+      "textures/BaseColor.png",
+      "textures/Normal.png",
+      "textures/RoughnessMetallic.png"
+    ],
+    "fbx": "Base Color and Normal reopened as embedded images. The roughness/metallic map is supplied separately and was present in reopened GLB."
+  },
+  "source_export_file": {
+    "bytes": 554112,
+    "sha256": "e48516c27dbabad888ffa84dbf098d72edcb585f8f8fe87f6c7b3220dad5c1dd"
+  },
+  "handoff": {
+    "candidate_art_approval": "pending",
+    "github_registration": "held",
+    "game_integration": "held",
+    "main_merge": "held",
+    "production_deployment": "held"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 767,
+      "sha256": "c24bcb8bc70880086e8a0f303384b36424f85f54933349a36c34972f2abaf0d9"
+    },
+    "refs/back.png": {
+      "bytes": 98197,
+      "sha256": "91e1514288b61878636366e35b32849a8dda5f92332157cd5c97644ac9a3faa3"
+    },
+    "refs/front.png": {
+      "bytes": 172253,
+      "sha256": "4eb6e8a64859b4e9638811bd434b2be663bc4ce2eaab35d75b36c4c8d097eaf1"
+    },
+    "refs/left.png": {
+      "bytes": 100510,
+      "sha256": "66fe04d831219808ddfc9519bebb5923fb736925746526b1c85e83f2e903b509"
+    },
+    "refs/right.png": {
+      "bytes": 98972,
+      "sha256": "24cb9404726d933f048cbacb4f8fec55d8878c48fd5281ca2e9856915df9eccb"
+    },
+    "refs-preview.png": {
+      "bytes": 626877,
+      "sha256": "fb50ea6ff546dccd57cfa38d47743ea6bde8ecbcbd4ed844dceffaf9cff8d4de"
+    },
+    "renders/back.png": {
+      "bytes": 483605,
+      "sha256": "df9d54553d94056908785158fcace48d3c77020a32c52bfacaa746f826505aca"
+    },
+    "renders/fbx_reopened_front.png": {
+      "bytes": 530974,
+      "sha256": "296abb046a10d8c6872521c9fab71fd688b8c65b7090633f81512997496384de"
+    },
+    "renders/front.png": {
+      "bytes": 531775,
+      "sha256": "817f5082f28ca2e1b53cbcb7ca56ef62557cd454f69b71f7390054b360c5d3c2"
+    },
+    "renders/left.png": {
+      "bytes": 489104,
+      "sha256": "6026bcd8142dbecebdda818506019799f5b6b8cccd5ffdceb3d3268be0aca534"
+    },
+    "renders/right.png": {
+      "bytes": 489290,
+      "sha256": "dcf50996459c3bb99e3d4fda8b4bad8ab4744228ac91caf070e994003247a67a"
+    },
+    "renders/three_quarter.png": {
+      "bytes": 526728,
+      "sha256": "2f630da6731b012cd29b65bfdc722e13b249c33506c94235930b7c748d5c855a"
+    },
+    "renders/three_quarter_right.png": {
+      "bytes": 529456,
+      "sha256": "def516b6709ff820d190cc701f69e033762946bc9219b8e904baf1e56904fc32"
+    },
+    "runtime/BaseColor_Game.jpg": {
+      "bytes": 165619,
+      "sha256": "b1d9cc027c8dd045031861dc7f7ddbfe5ea9d9ced1f0be7eeefbf7e2a62b1d16"
+    },
+    "runtime/Yupolon_Candidate01.json": {
+      "bytes": 350614,
+      "sha256": "1effef3bab2888b9dc3860433ac4cacde9365e6e8c1919f45c52395fe523f6c3"
+    },
+    "soft-clay/chaemeter_day_board_front.png": {
+      "bytes": 19629,
+      "sha256": "bcc4907ac38b54548001292b6280bf4d202c4c1c60b2a4a18353021d7dbc1f60"
+    },
+    "soft-clay/chaemeter_day_board_three_quarter.png": {
+      "bytes": 19338,
+      "sha256": "5ca5749b8eb9d606c0d9dd656073f52034700d8f6e83b11feead29a16a403ba6"
+    },
+    "soft-clay/chaemeter_day_front.png": {
+      "bytes": 64965,
+      "sha256": "b2dc3575de19a79735fc7cb0ac059dc2744b78e926ec93ae09ab96e088554c49"
+    },
+    "soft-clay/chaemeter_day_three_quarter.png": {
+      "bytes": 61641,
+      "sha256": "2fa300c097470a63394abdafd9c1f0d751dd0a06b4870a2657cf79e66462b1e4"
+    },
+    "soft-clay/chaemeter_night_board_front.png": {
+      "bytes": 17827,
+      "sha256": "b682f07b4f1178d47b3811c2f843e190cbc67154bc270450a81fcac392e36a9f"
+    },
+    "soft-clay/chaemeter_night_board_three_quarter.png": {
+      "bytes": 17863,
+      "sha256": "0dba752421d114a3d5e47843a67c577870a808f7af82fdcd77e53509534c4029"
+    },
+    "soft-clay/chaemeter_night_front.png": {
+      "bytes": 55757,
+      "sha256": "f66ef2d8187f0b334f7f6c3a787b2971c8ae2b23fadf9a293dcf64404d9242af"
+    },
+    "soft-clay/chaemeter_night_three_quarter.png": {
+      "bytes": 54503,
+      "sha256": "83e0930931c706fac2dffcaa1ab019b0f6603827fb06e762d87291d8dbb57d62"
+    },
+    "soft-clay/menheragong_day_board_front.png": {
+      "bytes": 20078,
+      "sha256": "f5f99276a5acdd8816c8a0f862e9dbffb54ab50bad4745fcd7cffa316b6b35b8"
+    },
+    "soft-clay/menheragong_day_board_three_quarter.png": {
+      "bytes": 19681,
+      "sha256": "0702b094e2c63f86932b653d7eb51e147d30950103cfd037cc57d7557c974a89"
+    },
+    "soft-clay/menheragong_day_front.png": {
+      "bytes": 69503,
+      "sha256": "c5971d93a68bb3723814f71384d5e83eba758fb84e6b2b8c767ed65a9f39dd7b"
+    },
+    "soft-clay/menheragong_day_three_quarter.png": {
+      "bytes": 66377,
+      "sha256": "5322818ff6de05ee575c6ab4f7dc3764dffd76842759dc339df17242fbccb798"
+    },
+    "soft-clay/menheragong_night_board_front.png": {
+      "bytes": 18563,
+      "sha256": "5eeeec145b49d2accf945189381ea97632a14ef366927508733d1e76e7540d9f"
+    },
+    "soft-clay/menheragong_night_board_three_quarter.png": {
+      "bytes": 18421,
+      "sha256": "1bf1f55338ce9c828002547778d95b0d809c5360952001905f7c67d9e440ae95"
+    },
+    "soft-clay/menheragong_night_front.png": {
+      "bytes": 61112,
+      "sha256": "7fbfab68a043ca3453cdc9b384ea408c1866b43833abe48ba0c579007e3447a8"
+    },
+    "soft-clay/menheragong_night_three_quarter.png": {
+      "bytes": 59576,
+      "sha256": "2579efe3e04ad94344cd994847d382bf6daad446917158c5fab3ded7edf729c4"
+    },
+    "soft-clay/settings.json": {
+      "bytes": 2844,
+      "sha256": "b2d0c4819325af56df7c60b6b8b83f5b589c21de96ad49dfdfa5a7a386b8dddc"
+    },
+    "soft-clay/yupolon_day_board_front.png": {
+      "bytes": 19067,
+      "sha256": "ffcf41f7376b402b31665034a4cc3a2e16a7089cfe0d6660f090d25a4c6d55f8"
+    },
+    "soft-clay/yupolon_day_board_three_quarter.png": {
+      "bytes": 18711,
+      "sha256": "5fe531806d96b4510254c887d37b46d590c3a986c806397ae7572e42ce03351a"
+    },
+    "soft-clay/yupolon_day_front.png": {
+      "bytes": 63133,
+      "sha256": "fc291b0e93661d7a74037184a612671f8b24f73eac605199412a6aa4c04c6e42"
+    },
+    "soft-clay/yupolon_day_three_quarter.png": {
+      "bytes": 61147,
+      "sha256": "dce9f49c89df2a56e2b689527a5754c24fd8820d36190507ef698d3d30a103b7"
+    },
+    "soft-clay/yupolon_night_board_front.png": {
+      "bytes": 17761,
+      "sha256": "aa6597528ff59ccb3fcdeefbd1ac9706bb88cb3a6524b2b4b20754476ff5279e"
+    },
+    "soft-clay/yupolon_night_board_three_quarter.png": {
+      "bytes": 17677,
+      "sha256": "da97e3de9c4b540175cdad4f767c8a249dbdcb4b66180ef9396a3cc29c1ac1a8"
+    },
+    "soft-clay/yupolon_night_front.png": {
+      "bytes": 56255,
+      "sha256": "1dba5b799e153a7b3a1d77548259f373f326ec6fc46ce8ba98489bda6010a007"
+    },
+    "soft-clay/yupolon_night_three_quarter.png": {
+      "bytes": 55231,
+      "sha256": "e36ea3ca37ef2bb0d23bbdd7c140adc26842644c122d0f939b833002909e9c63"
+    },
+    "textures/BaseColor.png": {
+      "bytes": 1309918,
+      "sha256": "4429697706ced681023e58f10368a28e6f8af2fb418c999753984da44b603a1a"
+    },
+    "textures/Normal.png": {
+      "bytes": 499522,
+      "sha256": "d41713a20cf7b03814603e0720c116d159a7ccaa649266561c3f67c637028402"
+    },
+    "textures/RoughnessMetallic.png": {
+      "bytes": 847976,
+      "sha256": "72ed5840c46ba73d67401194116f2cb50ada5c76a35caffccb6a9919c0547525"
+    },
+    "Yupolon_Candidate01.fbx": {
+      "bytes": 2040508,
+      "sha256": "d0d07a5ea87ff41bcde8bfb980b3755b97c7e1589bfef861734fe84119da9dff"
+    },
+    "Yupolon_Candidate01.glb": {
+      "bytes": 2851268,
+      "sha256": "23a84f7ba8528041e08d7b80a62259d2609159347f2e56c8e13df464ac3f2fa3"
+    }
+  }
+}

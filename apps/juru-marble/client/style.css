@@ -73,7 +73,7 @@ h1, h2, h3 { margin: 0; font-weight: normal; }
 .badge.bot { background: #8A7FB8; }
 .dot { width: 18px; height: 18px; border-radius: 50%; background: #59B85C; box-shadow: 0 0 0 4px rgba(89,184,92,.25); display: inline-block; }
 .dot.off { background: #C9473F; box-shadow: 0 0 0 4px rgba(201,71,63,.25); }
-.char-pick { display: flex; gap: 16px; }
+.char-pick { display: flex; flex-wrap: wrap; gap: 16px; }
 .char-pick .opt { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 24px; padding: 10px; border-radius: 18px; border: 3px solid transparent; cursor: pointer; background: rgba(255,255,255,.5); transition: transform .1s; }
 .char-pick .opt:hover { transform: translateY(-4px); }
 .char-pick .opt.sel { border-color: var(--red); background: #FFE7E3; }
